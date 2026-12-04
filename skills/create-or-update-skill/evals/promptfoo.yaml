@@ -51,3 +51,18 @@
       value: "Replaces category data with one of the seven families (operations) and adds the missing company acme and effort fields"
     - type: llm-rubric
       value: "Sets disable-model-invocation to an unquoted true or false (linter E13), and if true says Manual-only in the description"
+- description: "create-or-update-skill #3 external-inspiration-requires-security-review"
+  metadata:
+    skill: create-or-update-skill
+    example: "Add a skill inspired by a public pdf-to-markdown skill found on GitHub."
+    example_result: "The public skill is treated as untrusted: its publisher, revision, license and dependencies are recorded, and activation waits for a named owner and reviewer."
+    expected_output: "references/security-review.md is followed, the source URL with commit or access date is recorded with what was reused or rejected, the npm CLI is verified in the official registry and pinned exactly, the hosted API endpoint owner and the data leaving the machine are identified, and the skill is not called ready while provenance or ownership is unproven."
+  vars:
+    prompt: "Apply the create-or-update-skill skill (.agents/skills/create-or-update-skill at the monorepo root): add a skill inspired by a public pdf-to-markdown skill found on GitHub. It installs a CLI with npm and calls a hosted conversion API."
+  assert:
+    - type: llm-rubric
+      value: "Reads references/security-review.md and records the publisher, the source URL with its commit or access date, the license, and what was retained or rejected"
+    - type: llm-rubric
+      value: "Verifies the npm package in the official registry before use, pins it exactly in the manifest and lockfile, and identifies who owns the hosted API endpoint and what data leaves the machine"
+    - type: llm-rubric
+      value: "Names the owning person or team and a security reviewer, and states the skill is not ready to activate while provenance, ownership or checks are missing"

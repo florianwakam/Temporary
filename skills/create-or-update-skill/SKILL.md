@@ -10,6 +10,12 @@ company: acme
 
 Standardize every SKILL.md of the monorepo on the Anthropic Agent Skills frontmatter (`anthropics/skills`) plus the Acme `category`, `company` and `effort` fields, so a skill reads and triggers the same in every context and every runtime.
 
+## Security review — every creation or update
+
+Before using external inspiration or activating a changed skill, follow [references/security-review.md](references/security-review.md). Review the whole skill and its dependencies, not only the diff; record sources, internal owner, checks and remaining risks in the PR. Missing evidence or unresolved security findings block activation.
+
+A line-based pre-commit gate only screens newly staged skill lines; it never replaces this review.
+
 ## Where the skill lives
 
 | Place   | Path                                       | For                                                         |
@@ -142,6 +148,7 @@ The `../` count is the depth from `references/` to the monorepo root: 4 for a ro
 - [ ] tier fields set; optional fields only when they serve
 - [ ] placed at the right level; no copy of a root skill in a context
 - [ ] references symlinked and resolving; body < 200 lines
+- [ ] security review done: external inspiration, tools, endpoints, permissions and owner recorded
 - [ ] linter green: `python3 scripts/validate-skills.py <skills dir>`
 
 ## External references

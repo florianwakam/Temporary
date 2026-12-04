@@ -15,7 +15,7 @@ Source: a private monorepo, commit `17d7c52b2e`, 2026-12-04.
 
 **`create-presentation`** — turns a topic into a timed talk deck: sourced figures, cited studies, a hook, an AI parallel, speaker notes, fact-checking, then the archived `slides.html`, one WebP per slide and the README.
 
-**`create-or-update-skill`** — the monorepo's skill-authoring standard: where a skill lives, the five mandatory frontmatter fields and why each is weighed by its use, the three tiers, the reference-symlinking rule and the validation checklist.
+**`create-or-update-skill`** — the monorepo's skill-authoring standard: where a skill lives, the five mandatory frontmatter fields and why each is weighed by its use, the three tiers, the reference-symlinking rule, the source, dependency, endpoint and ownership review required before activation, and the validation checklist.
 
 **`create-pr`** — opens every Billing pull request the same way: strategy badge (Ship / Show / Ask), Why, four scores computed from the diff against written thresholds (Impact, Safety, Confidence, Debt), Review focus, Next steps, details folds, labels.
 
