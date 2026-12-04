@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le skill create-pr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --navy: #17223b;
+  --cream: #ece5dc;
+  --paper: #f5f3ee;
+  --orange: #b5521b;
+  --orange-light: #f2a04b;
+  --muted: #4a5468;
+  --muted-dark: #c9d0de;
+  --rule: #d6cfc5;
+  --green: #217a5a;
+  --yellow: #a67c00;
+  --red: #c1441e;
+  --sans: 'IBM Plex Sans', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+body { margin: 0; background: #888; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; font-family: var(--sans); }
+body > section { width: 1920px; height: 1080px; overflow: hidden; box-sizing: border-box; position: relative; color: var(--navy); }
+section.dark { background: var(--navy); color: #f5efe6; }
+section.cream { background: var(--cream); }
+section.paper { background: var(--paper); }
+section.orange { background: #b3541b; color: #fff; }
+h1, h2, h3, p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 26px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: var(--orange); }
+.lang { font-family: var(--mono); font-size: 24px; color: var(--orange); }
+.split { position: absolute; left: 128px; right: 128px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 98px; }
+.split::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--rule); transform: translateX(-1px); }
+.list h2 { font-size: 56px; font-weight: 700; line-height: 1.04; margin-top: 18px; padding-bottom: 22px; border-bottom: 2px solid var(--navy); min-height: 0; }
+.list .item { padding: 24px 0 18px; border-bottom: 1px solid var(--rule); }
+.list .item h3 { font-size: 30px; font-weight: 600; line-height: 1.25; }
+.list .item h3 b { color: var(--orange); font-weight: 600; }
+.list .item p { font-size: 24px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
+.callout { background: var(--navy); color: #fff; border-radius: 18px; padding: 30px 32px; }
+.callout .big { font-family: var(--mono); font-size: 30px; color: var(--orange-light); }
+.callout p { font-size: 26px; margin-top: 8px; }
+.punch { font-size: 30px; font-weight: 600; color: var(--orange); line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<section id="s1" aria-label="Couverture : connaître le risque d'une PR avant de la lire" class="dark">
+  <p class="eyebrow" style="position:absolute;left:128px;top:110px;color:var(--orange-light);">[AI] · Agent harness · Acme</p>
+  <div class="split" style="top:352px;height:412px;">
+    <div lang="en">
+      <p class="lang" style="color:#9aa3b8;">EN</p>
+      <h1 style="font-size:72px;font-weight:700;line-height:1.1;margin-top:20px;">Know the risk of a PR before reading it</h1>
+      <p style="font-size:30px;line-height:1.45;color:var(--muted-dark);margin-top:32px;">create-pr: one PR shape, four predicted scores, automatic labels</p>
+    </div>
+    <div>
+      <p class="lang" style="color:#9aa3b8;">FR</p>
+      <h1 style="font-size:72px;font-weight:700;line-height:1.1;margin-top:20px;">Connaître le risque d'une PR avant de la lire</h1>
+      <p style="font-size:30px;line-height:1.45;color:var(--muted-dark);margin-top:32px;">create-pr : une forme de PR, quatre scores prédits, labels automatiques</p>
+    </div>
+  </div>
+  <p style="position:absolute;left:128px;top:936px;font-family:var(--mono);font-size:28px;color:#e6e9f0;">/create-pr · Billing/.agents/skills/create-pr/SKILL.md</p>
+</section>
+
+<section id="s2" aria-label="Pourquoi un skill de PR dans Billing" class="cream">
+  <div class="split list" style="top:110px;height:830px;">
+    <div lang="en" style="display:flex;flex-direction:column;">
+      <p class="lang">EN</p>
+      <h2>Why a PR skill in Billing</h2>
+      <div class="item"><h3><b>01</b> Agents open PRs too</h3><p>More PRs, written faster: review is the bottleneck.</p></div>
+      <div class="item"><h3><b>02</b> One shape for every PR</h3><p>Same sections, same order, whoever opens it.</p></div>
+      <div class="item"><h3><b>03</b> Risk before reading</h3><p>Four scores tell where to look, in the folded headings.</p></div>
+      <div class="item"><h3><b>04</b> Labelled for you</h3><p>At worst, every PR gets its type and strategy labels.</p></div>
+      <div class="item"><h3><b>05</b> Same shape for humans and AI</h3><p>An agent's PR reads like a human's.</p></div>
+      <div class="callout" style="margin-top:auto;"><p class="big">49 scored PRs in 8 days</p><p>Among the last 500 PRs of the repo, 4–12 Nov 2026.</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;">
+      <p class="lang">FR</p>
+      <h2>Pourquoi un skill de PR dans Billing</h2>
+      <div class="item"><h3><b>01</b> Les agents ouvrent aussi des PR</h3><p>Plus de PR, plus vite : la review devient le goulot d'étranglement.</p></div>
+      <div class="item"><h3><b>02</b> Une forme pour chaque PR</h3><p>Mêmes sections, même ordre, quel que soit l'auteur.</p></div>
+      <div class="item"><h3><b>03</b> Le risque avant la lecture</h3><p>Quatre scores disent où regarder, dès les titres pliés.</p></div>
+      <div class="item"><h3><b>04</b> Des labels posés pour toi</h3><p>Au pire, chaque PR reçoit ses labels de type et de stratégie.</p></div>
+      <div class="item"><h3><b>05</b> Même forme, humains et IA</h3><p>La PR d'un agent se lit comme celle d'un humain.</p></div>
+      <div class="callout" style="margin-top:auto;"><p class="big">49 PR scorées en 8 jours</p><p>Parmi les 500 dernières PR du repo, du 4 au 12 nov. 2026.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3" aria-label="Pourquoi le posséder, pour tout agent" class="paper">
+  <p class="eyebrow" style="position:absolute;left:128px;top:70px;">Ownership · <span lang="en">Agent-agnostic</span> · Agent-agnostique</p>
+  <div class="split list" style="top:132px;height:790px;">
+    <div lang="en">
+      <p class="lang">EN</p>
+      <h2>Why own it, for every agent</h2>
+      <div class="item"><h3><b>01</b> Every vendor, its own variant</h3><p>Claude Code: Summary + Test plan · Codex Cloud: its own body · Copilot: the repo template.</p></div>
+      <div class="item"><h3><b>02</b> Not built in</h3><p>None predicts the risk: no scores, thresholds, scopes or labels.</p></div>
+      <div class="item"><h3><b>03</b> Comes with the clone</h3><p>Billing/.agents/skills/: Codex and Gemini read it, Claude through a symlink.</p></div>
+      <div class="item"><h3><b>04</b> No onboarding question</h3><p>No “which skills or connectors do you have?”: it is already there.</p></div>
+      <div class="item"><h3><b>05</b> Same result as your colleagues</h3><p>Whatever agent, plan or connector: it serves everyone.</p></div>
+    </div>
+    <div>
+      <p class="lang">FR</p>
+      <h2>Pourquoi le posséder, pour tout agent</h2>
+      <div class="item"><h3><b>01</b> Chaque éditeur, sa variante</h3><p>Claude Code : Summary + Test plan · Codex Cloud : son propre corps · Copilot : le template du repo.</p></div>
+      <div class="item"><h3><b>02</b> Pas fourni de base</h3><p>Aucun ne prédit le risque : ni scores, ni seuils, ni scopes, ni labels.</p></div>
+      <div class="item"><h3><b>03</b> Livré avec le clone</h3><p>Billing/.agents/skills/ : Codex et Gemini le lisent, Claude via un lien.</p></div>
+      <div class="item"><h3><b>04</b> Pas de question à l’onboarding</h3><p>Plus de « tu as quels skills ou connecteurs ? » : c’est déjà là.</p></div>
+      <div class="item"><h3><b>05</b> Le même résultat que tes collègues</h3><p>Quel que soit l’agent, l’abonnement ou le connecteur : ça sert à tous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="s4" aria-label="Du diff à une PR scorée" class="paper">
+  <style>
+    #s4 .steps { position:absolute; left:128px; right:128px; top:353px; height:380px; display:grid; grid-template-columns:repeat(6,1fr); gap:19px; }
+    #s4 .step { background:#fff; border:1px solid var(--rule); border-radius:14px; padding:26px 20px 24px 22px; display:flex; flex-direction:column; }
+    #s4 .step.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+    #s4 .n { font-size:46px; font-weight:700; color:var(--orange); line-height:1; }
+    #s4 .on .n { color:var(--orange-light); }
+    #s4 .t { font-size:32px; font-weight:600; margin-top:28px; }
+    #s4 .s { font-size:26px; font-style:italic; color:var(--muted); margin-top:6px; }
+    #s4 .on .s { color:var(--muted-dark); }
+    #s4 .c { font-family:var(--mono); font-size:24px; line-height:1.35; color:var(--muted); margin-top:auto; }
+    #s4 .on .c { color:var(--muted-dark); }
+  </style>
+  <p class="eyebrow" style="position:absolute;left:128px;top:110px;"><span lang="en">How it works</span> · Comment ça marche</p>
+  <h2 lang="en" style="position:absolute;left:128px;top:160px;font-size:56px;font-weight:700;">From the diff to a scored PR</h2>
+  <p style="position:absolute;left:128px;top:232px;font-size:34px;color:var(--muted);">Du diff à une PR scorée</p>
+  <div class="steps" role="img" aria-label="Six étapes : le diff, les types de fichiers, les 4 scores, la description, les labels, l'ouverture de la PR">
+    <div class="step"><p class="n">1</p><p class="t" lang="en">Diff</p><p class="s">Le diff</p><p class="c">git diff origin/main...HEAD</p></div>
+    <div class="step"><p class="n">2</p><p class="t" lang="en">File kinds</p><p class="s">Types de fichiers</p><p class="c">prod · agent · test · docs · config · generated</p></div>
+    <div class="step on"><p class="n">3</p><p class="t" lang="en">4 scores</p><p class="s">4 scores</p><p class="c">Impact · Safety · Confidence · Debt</p></div>
+    <div class="step"><p class="n">4</p><p class="t" lang="en">Body</p><p class="s">Description</p><p class="c">badge, Why, folds, Details</p></div>
+    <div class="step"><p class="n">5</p><p class="t">Labels</p><p class="s">Labels</p><p class="c">type and strategy, set automatically</p></div>
+    <div class="step"><p class="n">6</p><p class="t" lang="en">Open the PR</p><p class="s">Ouvrir la PR</p><p class="c">self-assigned, ready to review</p></div>
+  </div>
+  <div class="split" style="top:822px;height:40px;">
+    <p class="punch" lang="en">A prediction of the risk, never a review verdict.</p>
+    <p class="punch">Une prédiction du risque, jamais un verdict de review.</p>
+  </div>
+</section>
+
+<section id="s5" aria-label="Anatomie d'une PR : pliée, elle dit déjà le risque" class="cream">
+  <style>
+    #s5 .pr { position:absolute; left:110px; top:68px; width:900px; display:flex; flex-direction:column; gap:10px; }
+    #s5 .pills { display:flex; align-items:center; gap:10px; font-size:24px; color:var(--muted); }
+    #s5 .pill { background:#fff; border:1px solid var(--rule); border-radius:24px; padding:6px 16px; font-size:24px; font-weight:600; color:var(--navy); }
+    #s5 .box { background:#fff; border:1px solid var(--rule); border-radius:8px; padding:12px 20px; }
+    #s5 .h { font-size:26px; font-weight:600; }
+    #s5 .h::before { content:'▸'; display:inline-block; width:24px; font-size:24px; }
+    #s5 .open .h::before { content:'▾'; }
+    #s5 .box p.b { font-size:24px; line-height:1.35; color:var(--muted); margin:6px 0 2px 22px; }
+    #s5 .det { font-size:26px; font-weight:600; margin-top:2px; }
+    #s5 .sm .h { font-size:24px; }
+    #s5 .sm .h span { font-weight:500; }
+    #s5 .notes { position:absolute; left:1080px; top:178px; width:730px; }
+    #s5 .note { padding:14px 0 18px; border-bottom:1px solid var(--rule); }
+    #s5 .note h3 { font-size:30px; font-weight:600; }
+    #s5 .note p { font-size:24px; color:var(--muted); margin-top:6px; }
+  </style>
+  <div class="pr" lang="en" role="img" aria-label="Une vraie PR, pliée : labels bug et ask, Why ouvert, quatre scores pliés avec couleur et valeur, Review focus, Next steps, puis les plis Details">
+    <div class="pills"><span class="pill">🏷️ bug</span><span class="pill">🏷️ ask</span><span>· assignee: author</span></div>
+    <div class="box open"><p class="h">🎯 Why</p><p class="b">The Graph session scheduler did nothing since the Refit 16 upgrade: 170 of 191 quote 504s are Graph timeouts.</p></div>
+    <div class="box"><p class="h">📦 Impact — 🟡 5/10</p></div>
+    <div class="box"><p class="h">🛡️ Safety — 🟡 5/10</p></div>
+    <div class="box"><p class="h">🔍 Confidence — 🟢 8/10</p></div>
+    <div class="box"><p class="h">🧾 Debt — 🟡 7/10</p></div>
+    <div class="box open"><p class="h">🧐 Review focus</p><p class="b">Refit.Reflection vs a generated client · check renewal spans in Datadog after deploy.</p></div>
+    <div class="box open"><p class="h">⏭️ Next steps</p><p class="b">Cold Dagger cache times out the first hook run.</p></div>
+    <p class="det">🔽 Details</p>
+    <div class="box sm"><p class="h">🧭 Approach <span>— add Refit.Reflection, test the real wiring</span></p></div>
+    <div class="box sm"><p class="h">🪝 Commit hooks <span>— 2 commits · 5 steps green</span></p></div>
+    <div class="box sm"><p class="h">📏 Score legend <span>— thresholds and criteria</span></p></div>
+  </div>
+  <p class="eyebrow" style="position:absolute;left:1080px;top:176px;"><span lang="en">Anatomy of a PR</span> · Anatomie d'une PR</p>
+  <div class="notes" style="top:226px;">
+    <h2 lang="en" style="font-size:50px;font-weight:700;">Closed, it still tells the risk</h2>
+    <p style="font-size:36px;font-weight:500;color:var(--muted);margin:4px 0 30px;">Pliée, elle dit déjà le risque</p>
+    <div class="note"><h3>Labels</h3><p><span lang="en">set automatically</span> · posés automatiquement</p></div>
+    <div class="note"><h3 lang="en">Why</h3><p><span lang="en">the trigger, the problem</span> · le déclencheur, le problème</p></div>
+    <div class="note"><h3 lang="en">4 score folds</h3><p><span lang="en">colour and value in the heading</span> · couleur et valeur dans le titre</p></div>
+    <div class="note"><h3 lang="en">Review focus</h3><p><span lang="en">≤ 3 points to look at</span> · ≤ 3 points à regarder</p></div>
+    <div class="note"><h3 lang="en">Details</h3><p><span lang="en">approach, hook timings, legend</span> · approche, hooks, légende</p></div>
+    <p lang="en" style="font-family:var(--mono);font-size:24px;color:var(--muted);margin-top:22px;">Real PR: fix(sessions) #5432</p>
+  </div>
+</section>
+
+<section id="s6" aria-label="Quatre scores prédits, sur 10, plus c'est haut, mieux c'est" class="paper">
+  <style>
+    #s6 .cards { position:absolute; left:110px; right:110px; top:242px; height:420px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+    #s6 .card { background:#fff; border:1px solid var(--rule); border-radius:16px; padding:34px 26px 28px; display:flex; flex-direction:column; }
+    #s6 .ico { font-size:46px; line-height:1; }
+    #s6 .card h3 { font-size:36px; font-weight:700; margin-top:18px; }
+    #s6 .en { font-size:26px; line-height:1.3; margin-top:12px; }
+    #s6 .fr { font-size:24px; font-style:italic; color:var(--muted); line-height:1.3; margin-top:10px; }
+    #s6 .k { font-family:var(--mono); font-size:24px; color:var(--orange); margin-top:auto; }
+    #s6 .bands { position:absolute; left:110px; right:110px; top:712px; height:160px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    #s6 .band { background:#fff; border-left:8px solid; border-radius:6px; padding:28px 28px; }
+    #s6 .band .r { font-size:34px; font-weight:700; }
+    #s6 .band p { font-size:26px; margin-top:6px; }
+    #s6 .band p.i { font-size:24px; font-style:italic; color:var(--muted); margin-top:2px; }
+  </style>
+  <p class="eyebrow" style="position:absolute;left:110px;top:100px;"><span lang="en">Four predicted scores</span> · Quatre scores prédits</p>
+  <h2 style="position:absolute;left:110px;top:148px;font-size:50px;font-weight:700;"><span lang="en">Out of 10, the higher the better</span> <span style="font-weight:500;color:var(--muted);">· sur 10, plus c'est haut, mieux c'est</span></h2>
+  <div class="cards">
+    <div class="card"><span class="ico" aria-hidden="true">📦</span><h3>Impact</h3><p class="en" lang="en">How much existing code it reaches</p><p class="fr">Quelle part du code existant est touchée</p><p class="k" lang="en">files · scope · callers</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🛡️</span><h3 lang="en">Safety</h3><p class="en" lang="en">How little can go wrong once merged</p><p class="fr">À quel point elle est sûre une fois mergée</p><p class="k" lang="en">security · at deploy</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🔍</span><h3>Confidence</h3><p class="en" lang="en">How sure the reviewer can be</p><p class="fr">À quel point le relecteur peut être sûr</p><p class="k" lang="en">tests added · what ran</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🧾</span><h3 lang="en">Debt</h3><p class="en" lang="en">How little extra accidental debt we introduce</p><p class="fr">À quel point nous n’introduisons pas de dette accidentelle supplémentaire</p><p class="k" lang="en">debt_score.py, computed</p></div>
+  </div>
+  <div class="bands">
+    <div class="band" style="border-color:var(--green);"><p class="r" style="color:var(--green);">🟢 8–10</p><p lang="en">Read as usual</p><p class="i">Relire normalement</p></div>
+    <div class="band" style="border-color:var(--yellow);"><p class="r" style="color:var(--yellow);">🟡 5–7</p><p lang="en">Read the Why, then the flagged part</p><p class="i">Lire le Why, puis la zone signalée</p></div>
+    <div class="band" style="border-color:var(--red);"><p class="r" style="color:var(--red);">🔴 0–4</p><p lang="en">Start the review there</p><p class="i">Commencer la review par là</p></div>
+  </div>
+</section>
+
+<section id="s7" aria-label="Chaque point a une règle écrite" class="cream">
+  <style>
+    #s7 .cols { position:absolute; left:110px; right:110px; top:206px; display:grid; grid-template-columns:repeat(3,1fr); gap:46px; }
+    #s7 h3 { font-size:32px; font-weight:700; }
+    #s7 .sub { font-size:24px; font-style:italic; color:var(--muted); margin:8px 0 14px; line-height:1.25; }
+    #s7 .row { display:grid; grid-template-columns:66px 1fr; padding:14px 0; border-bottom:1px solid var(--rule); font-size:26px; line-height:1.25; }
+    #s7 .row b { color:var(--orange); font-weight:600; }
+  </style>
+  <p class="eyebrow" style="position:absolute;left:110px;top:70px;"><span lang="en">Thresholds, from the diff</span> · Des seuils, depuis le diff</p>
+  <h2 style="position:absolute;left:110px;top:118px;font-size:48px;font-weight:700;"><span lang="en">Every point has a written rule</span> <span style="font-weight:500;color:var(--muted);">· chaque point a une règle écrite</span></h2>
+  <div class="cols" lang="en">
+    <div>
+      <h3>📦 Impact</h3>
+      <p class="sub">widest existing code touched · <span lang="fr">la plus large zone existante touchée</span></p>
+      <div class="row"><b>10</b><span>new files or docs only</span></div>
+      <div class="row"><b>8</b><span>existing tests only</span></div>
+      <div class="row"><b>6</b><span>production, one file</span></div>
+      <div class="row"><b>5</b><span>production, one project</span></div>
+      <div class="row"><b>3</b><span>several projects, shared CI or tooling</span></div>
+      <div class="row"><b>1</b><span>contract read outside the repo</span></div>
+      <div class="row"><b>−1</b><span>&gt; 10 prod files · &gt; 10 callers (−2 &gt; 50)</span></div>
+    </div>
+    <div>
+      <h3>🛡️ Safety</h3>
+      <p class="sub">10, then deductions · <span lang="fr">10, puis des retraits</span></p>
+      <div class="row"><b>−3</b><span>security surface: entry point, secret, role, new dependency</span></div>
+      <div class="row"><b>−3</b><span>production data, schema, no way back</span></div>
+      <div class="row"><b>−2</b><span>public signature changed</span></div>
+      <div class="row"><b>−2</b><span>behaviour changes at deploy, no flag</span></div>
+      <div class="row"><b>−1</b><span>&gt; 200 production lines (−2 &gt; 1,000)</span></div>
+    </div>
+    <div>
+      <h3>🔍 Confidence</h3>
+      <p class="sub">10, then deductions · <span lang="fr">10, puis des retraits</span></p>
+      <div class="row"><b>−3</b><span>production lines without a test in the diff</span></div>
+      <div class="row"><b>−2</b><span>per caller neither tested nor read</span></div>
+      <div class="row"><b>−2</b><span>usages you cannot grep: reflection, config keys</span></div>
+      <div class="row"><b>−3</b><span>per outside consumer not confirmed by its owner</span></div>
+    </div>
+  </div>
+  <div class="split" style="left:110px;right:110px;top:780px;height:40px;">
+    <p class="punch" style="font-size:28px;" lang="en">Below 🟢, the PR says how to raise it: “add a flag (+2)”.</p>
+    <p class="punch" style="font-size:28px;">Sous 🟢, la PR dit comment remonter : « ajouter un flag (+2) ».</p>
+  </div>
+</section>
+
+<section id="s8" aria-label="La dette se calcule, elle ne se devine pas" class="paper">
+  <style>#s8 .list .item h3 { font-size:30px; }</style>
+  <div class="split list" style="top:110px;height:886px;">
+    <div lang="en" style="display:flex;flex-direction:column;">
+      <p class="lang">EN</p>
+      <h2>Debt is computed, not guessed</h2>
+      <div class="item"><h3>debt_score.py</h3><p>Reads the added and removed lines of the diff.</p></div>
+      <div class="item"><h3>Technical debt: −3 at most</h3><p>TODO without backlog item, #pragma, NOSONAR, skipped test.</p></div>
+      <div class="item"><h3>Accidental debt: capped by reach</h3><p>One module ≤ 7 · several projects ≤ 5 · other teams ≤ 4.</p></div>
+      <div class="item"><h3>Mitigated by the diff</h3><p>3 subclasses, a CODEOWNERS line, an ADR.</p></div>
+      <div class="item"><h3>Essential complexity is free</h3><p>Domain rules and tables never count.</p></div>
+      <div class="callout" style="margin-top:auto;"><p class="big">44 unit tests</p><p>test_debt_score.py locks every detector.</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;">
+      <p class="lang">FR</p>
+      <h2>La dette se calcule, elle ne se devine pas</h2>
+      <div class="item"><h3>debt_score.py</h3><p>Lit les lignes ajoutées et retirées du diff.</p></div>
+      <div class="item"><h3>Dette technique : −3 au plus</h3><p>TODO sans item de backlog, #pragma, NOSONAR, test ignoré.</p></div>
+      <div class="item"><h3>Dette accidentelle : plafonnée selon sa portée</h3><p>Un module ≤ 7 · plusieurs projets ≤ 5 · autres équipes ≤ 4.</p></div>
+      <div class="item"><h3>Atténuée par le diff</h3><p>3 sous-classes, une ligne CODEOWNERS, une ADR.</p></div>
+      <div class="item"><h3>La complexité essentielle est gratuite</h3><p>Les règles et tables du domaine ne comptent jamais.</p></div>
+      <div class="callout" style="margin-top:auto;"><p class="big">44 tests unitaires</p><p>test_debt_score.py verrouille chaque détecteur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="s9" aria-label="Une vraie PR scorée : #5432" class="paper">
+  <style>
+    #s9 .cards { position:absolute; left:110px; right:110px; top:241px; height:540px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+    #s9 .card { background:#fff; border:1px solid var(--rule); border-top:8px solid; border-radius:14px; padding:28px 22px 22px; display:flex; flex-direction:column; }
+    #s9 h3 { font-size:28px; font-weight:600; }
+    #s9 .score { font-size:46px; font-weight:700; margin-top:8px; }
+    #s9 .lbl { font-family:var(--mono); font-size:24px; color:var(--orange); margin-top:26px; }
+    #s9 .card p.t { font-size:24px; line-height:1.3; margin-top:8px; }
+    #s9 .bottom { margin-top:auto; }
+  </style>
+  <p class="eyebrow" style="position:absolute;left:110px;top:70px;"><span lang="en">Real PR</span> · Une vraie PR — #5432</p>
+  <h2 lang="en" style="position:absolute;left:110px;top:116px;font-size:46px;font-weight:700;">fix(sessions): restore the Graph session renewal</h2>
+  <p lang="en" style="position:absolute;left:110px;top:178px;font-size:28px;color:var(--muted);">Refit 16 broke the scheduler silently: 170 of 191 quote 504s in 7 days were Graph timeouts.</p>
+  <div class="cards" lang="en">
+    <div class="card" style="border-top-color:var(--yellow);"><h3>📦 Impact</h3><p class="score" style="color:var(--yellow);">🟡 5/10</p><p class="lbl">WHY</p><p class="t">5: production lines in one project</p><div class="bottom"><p class="lbl">TO RAISE</p><p class="t">none, structural</p></div></div>
+    <div class="card" style="border-top-color:var(--yellow);"><h3>🛡️ Safety</h3><p class="score" style="color:var(--yellow);">🟡 5/10</p><p class="lbl">WHY</p><p class="t">−3: new dependency Refit.Reflection</p><p class="t">−2: renewal starts at deploy, no flag</p><div class="bottom"><p class="lbl">TO RAISE</p><p class="t">kill switch already in config</p></div></div>
+    <div class="card" style="border-top-color:var(--green);"><h3>🔍 Confidence</h3><p class="score" style="color:var(--green);">🟢 8/10</p><p class="lbl">WHY</p><p class="t">−2: Refit builds requests by reflection</p><div class="bottom"><p class="lbl">TO RAISE</p><p class="t">generated client (+2)</p></div></div>
+    <div class="card" style="border-top-color:var(--yellow);"><h3>🧾 Debt</h3><p class="score" style="color:var(--yellow);">🟡 7/10</p><p class="lbl">WHY</p><p class="t">−3: accidental, one module: new PackageReference</p><p class="t">capped at 7</p><div class="bottom"><p class="lbl">TO RAISE</p><p class="t">drop Refit.Reflection (+3)</p></div></div>
+  </div>
+  <div class="split" style="left:110px;right:110px;top:814px;height:80px;">
+    <p class="punch" lang="en">The reviewer knows in 10 s: read the dependency and the deploy.</p>
+    <p class="punch">Le relecteur sait en 10 s : lire la dépendance et le déploiement.</p>
+  </div>
+</section>
+
+<section id="s10" aria-label="En pratique, 49 PR : l'impact varie, la dette reste basse" class="cream">
+  <style>
+    #s10 .chart { position:absolute; left:128px; right:128px; top:304px; display:flex; flex-direction:column; gap:34px; }
+    #s10 .r { display:grid; grid-template-columns:284px 1206px 1fr; align-items:center; height:80px; }
+    #s10 .name { font-size:32px; font-weight:600; }
+    #s10 .bar { display:flex; height:80px; border-radius:8px; overflow:hidden; }
+    #s10 .bar span { flex-basis:0 !important; min-width:84px; white-space:nowrap; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px; font-weight:600; }
+    #s10 .g { background:var(--green); } #s10 .y { background:var(--yellow); } #s10 .d { background:var(--red); }
+    #s10 .avg { font-family:var(--mono); font-size:32px; text-align:right; }
+  </style>
+  <p class="eyebrow" style="position:absolute;left:128px;top:76px;"><span lang="en">In practice</span> · En pratique — 49 PRs, 4–12 Nov 2026</p>
+  <h2 lang="en" style="position:absolute;left:128px;top:126px;font-size:50px;font-weight:700;">Impact spreads, Debt stays low</h2>
+  <p style="position:absolute;left:128px;top:194px;font-size:34px;color:var(--muted);">L'impact varie, la dette reste basse</p>
+  <div class="chart" lang="en" role="img" aria-label="Répartition des scores de 49 PR. Impact : 14 verts, 14 jaunes, 21 rouges, moyenne 5,5. Safety : 32 verts, 17 jaunes, moyenne 8,0. Confidence : 26 verts, 22 jaunes, 1 rouge, moyenne 8,2. Debt : 48 verts, 1 jaune, moyenne 9,9.">
+    <div class="r"><span class="name">📦 Impact</span><div class="bar"><span class="g" style="flex:14;">🟢 14</span><span class="y" style="flex:14;">🟡 14</span><span class="d" style="flex:21;">🔴 21</span></div><span class="avg">avg 5.5</span></div>
+    <div class="r"><span class="name">🛡️ Safety</span><div class="bar"><span class="g" style="flex:32;">🟢 32</span><span class="y" style="flex:17;">🟡 17</span></div><span class="avg">avg 8.0</span></div>
+    <div class="r"><span class="name">🔍 Confidence</span><div class="bar"><span class="g" style="flex:26;">🟢 26</span><span class="y" style="flex:22;">🟡 22</span><span class="d" style="flex:1;">🔴 1</span></div><span class="avg">avg 8.2</span></div>
+    <div class="r"><span class="name">🧾 Debt</span><div class="bar"><span class="g" style="flex:48;">🟢 48</span><span class="y" style="flex:1;">🟡 1</span></div><span class="avg">avg 9.9</span></div>
+  </div>
+  <div class="split" style="top:766px;height:110px;">
+    <p lang="en" style="font-size:26px;line-height:1.4;">21 PRs in 🔴 Impact reach shared tooling, several projects or shared infrastructure: exactly where the reviewer must look. Only 1 🔴 Confidence.</p>
+    <p style="font-size:26px;line-height:1.4;color:var(--muted);">21 PR en 🔴 Impact touchent de l'outillage partagé, plusieurs projets ou de l'infrastructure partagée : là où le relecteur doit regarder. Une seule 🔴 Confiance.</p>
+  </div>
+</section>
+
+<section id="s11" aria-label="Pourquoi faire confiance aux scores" class="cream">
+  <div class="split list" style="top:110px;height:830px;">
+    <div lang="en" style="display:flex;flex-direction:column;">
+      <p class="lang">EN</p>
+      <h2>Why trust the scores</h2>
+      <div class="item"><h3><b>01</b> Written thresholds</h3><p>The Score legend fold ships in every PR.</p></div>
+      <div class="item"><h3><b>02</b> Every point justified</h3><p>Each point states its reason; debt cites file and line.</p></div>
+      <div class="item"><h3><b>03</b> Evals lock known diffs</h3><p>4 promptfoo scenarios, 25 rubrics, expected scores.</p></div>
+      <div class="item"><h3><b>04</b> Hooks recap</h3><p>Every commit's hook steps and timings, in a fold.</p></div>
+      <div class="item"><h3><b>05</b> Improved by PR</h3><p>30 commits on the skill so far.</p></div>
+      <p class="punch" style="margin-top:auto;">A score you disagree with? Fix the legend, not the PR.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;">
+      <p class="lang">FR</p>
+      <h2>Pourquoi faire confiance aux scores</h2>
+      <div class="item"><h3><b>01</b> Des seuils écrits</h3><p>La légende des scores est dans chaque PR.</p></div>
+      <div class="item"><h3><b>02</b> Chaque point justifié</h3><p>Chaque point donne sa raison ; la dette cite fichier et ligne.</p></div>
+      <div class="item"><h3><b>03</b> Des evals sur des diffs connus</h3><p>4 scénarios promptfoo, 25 rubriques, scores attendus.</p></div>
+      <div class="item"><h3><b>04</b> Récap des hooks</h3><p>Étapes et durées des hooks de chaque commit, pliées.</p></div>
+      <div class="item"><h3><b>05</b> Amélioré par PR</h3><p>30 commits sur le skill à ce jour.</p></div>
+      <p class="punch" style="margin-top:auto;">Un score faux ? Corrige la légende, pas la PR.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s12" aria-label="À retenir : lis le score, puis le code là où il pointe" class="orange">
+  <p class="eyebrow" style="position:absolute;left:128px;top:110px;color:#fff;"><span lang="en">Takeaway</span> · À retenir</p>
+  <div class="split" style="top:372px;height:262px;">
+    <div lang="en">
+      <h1 style="font-size:64px;font-weight:700;line-height:1.1;">Read the score, then read the code where it points.</h1>
+      <p style="font-size:30px;line-height:1.45;margin-top:40px;">Ask your agent: “<span lang="fr">crée la PR</span>”. Improve it? A PR on the skill.</p>
+    </div>
+    <div>
+      <h1 style="font-size:64px;font-weight:700;line-height:1.1;">Lis le score, puis le code là où il pointe.</h1>
+      <p style="font-size:30px;line-height:1.45;margin-top:40px;">Demande à ton agent : « crée la PR ». L'améliorer ? Une PR sur le skill.</p>
+    </div>
+  </div>
+  <p style="position:absolute;left:128px;top:936px;font-family:var(--mono);font-size:28px;">/create-pr</p>
+</section>
+
+<style>
+  #s12 .split::before { background:#f2a04b; }
+  section.dark .split::before { background:#3a4560; }
+</style>
+<style>
+  @media screen {
+    html.present,
+    html.present body {
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 100%;
+      overflow: hidden;
+      background: #000 !important;
+    }
+    html.present body > section,
+    html.present body > main > section {
+      position: fixed !important;
+      left: 50%;
+      top: 50%;
+      margin: 0 !important;
+      transform-origin: center;
+    }
+    html.present body > section:not(.current),
+    html.present body > main > section:not(.current) {
+      visibility: hidden;
+    }
+    html.present .fragment {
+      transition: opacity 0.3s;
+    }
+    html.present .fragment:not(.visible) {
+      opacity: 0 !important;
+    }
+  }
+</style>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll("body > section, body > main > section")];
+    if (!slides.length) return;
+    document.documentElement.classList.add("present");
+    let index = 0;
+    let step = 0;
+    const fragments = () => [...slides[index].querySelectorAll(".fragment")];
+    const fit = () => {
+      const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+      slides.forEach((s) => (s.style.transform = `translate(-50%, -50%) scale(${scale})`));
+    };
+    const show = (target, revealAll) => {
+      index = Math.max(0, Math.min(slides.length - 1, target));
+      slides.forEach((s, i) => {
+        s.classList.toggle("current", i === index);
+        s.setAttribute("aria-hidden", i !== index);
+      });
+      step = revealAll ? fragments().length : 0;
+      fragments().forEach((f, i) => f.classList.toggle("visible", i < step));
+      history.replaceState(null, "", `#s${index + 1}`);
+    };
+    const next = () => {
+      const f = fragments();
+      if (step < f.length) f[step++].classList.add("visible");
+      else if (index < slides.length - 1) show(index + 1, false);
+    };
+    const previous = () => {
+      const f = fragments();
+      if (step > 0) f[--step].classList.remove("visible");
+      else if (index > 0) show(index - 1, true);
+    };
+    const keys = {
+      ArrowRight: next,
+      ArrowDown: next,
+      PageDown: next,
+      " ": next,
+      Enter: next,
+      ArrowLeft: previous,
+      ArrowUp: previous,
+      PageUp: previous,
+      Backspace: previous,
+      Home: () => show(0, false),
+      End: () => show(slides.length - 1, true),
+      f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
+    };
+    addEventListener("keydown", (e) => {
+      const action = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!action || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      action();
+    });
+    addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      (e.clientX < innerWidth / 3 ? previous : next)();
+    });
+    const fromHash = () => /^#s(\d+)$/.exec(location.hash);
+    addEventListener("hashchange", () => {
+      const match = fromHash();
+      if (match && +match[1] - 1 !== index) show(+match[1] - 1, true);
+    });
+    addEventListener("resize", fit);
+    fit();
+    const match = fromHash();
+    show(match ? +match[1] - 1 : 0, !!match);
+  })();
+</script>
+</body>
+</html>

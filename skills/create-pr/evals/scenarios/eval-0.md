@@ -11,13 +11,13 @@ You are validating the `create-pr` skill. Apply it to the scenario below.
 `git diff --name-status origin/main...HEAD`:
 
 ```text
-M  Pricing/PricingApi/docs/domain/glossary.md
-A  Pricing/docs/guides/quote-lifecycle.md
+M  Billing/BillingApi/docs/domain/glossary.md
+A  Billing/docs/guides/quote-lifecycle.md
 ```
 
 `git diff --shortstat origin/main...HEAD`: `2 files changed, 84 insertions(+), 6 deletions(-)`.
 
-The branch holds one commit, `d4e5f6a docs(pricingapi/domain): explain the quote lifecycle`, and its lefthook output is not in this session.
+The branch holds one commit, `d4e5f6a docs(billingapi/domain): explain the quote lifecycle`, and its lefthook output is not in this session.
 
 `python3 .agents/skills/create-pr/scripts/debt_score.py origin/main` prints:
 

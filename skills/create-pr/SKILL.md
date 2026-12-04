@@ -1,9 +1,9 @@
 ---
 name: create-pr
-description: "[Wakam] Create a Pull Request with a structured description (why, impact, safety, confidence and debt scores, next steps, approach in details) and apply Ship/Show/Ask; PRs from AI workflow skills are always Ask. Use when the user asks to open a PR, create a pull request, or push for review."
+description: "[Acme] Create a Pull Request with a structured description (why, impact, safety, confidence and debt scores, next steps, approach in details) and apply Ship/Show/Ask; PRs from AI workflow skills are always Ask. Use when the user asks to open a PR, create a pull request, or push for review."
 effort: low
 category: delivery
-company: wakam
+company: acme
 ---
 
 # Create PR
@@ -19,7 +19,7 @@ company: wakam
 
 Follow the Conventional Commits format: `type(project/area): description`.
 
-Example: `feat(pricingapi/domain): add premium calculation`
+Example: `feat(billingapi/domain): add premium calculation`
 
 ## Labels
 
@@ -31,7 +31,7 @@ Add a label to identify the PR's nature at a glance :
 - `build` → `tool`
 - scope `standards` → `standard`
 
-No match? Skip the label. Only labels that already exist on wakam/Wakam (`GH_HOST=wakam.ghe.com gh label list`) are listed here: `gh pr create` fails on an unknown label, so never add one that is not in that list. The caller can pass extra labels with additional `--label` flags.
+No match? Skip the label. Only labels that already exist on acme/monorepo (`GH_HOST=github.example.com gh label list`) are listed here: `gh pr create` fails on an unknown label, so never add one that is not in that list. The caller can pass extra labels with additional `--label` flags.
 
 Always add the strategy label, on top of the nature label: `ship`, `show` or `ask`. It records the strategy chosen when the PR is opened and is never changed afterwards, even if the PR ends up merged differently.
 
@@ -43,7 +43,7 @@ This skill merges **Ship** and **Show** PRs right after creating them, without a
 
 **Merge only a finished implementation (Ship and Show).** The gate is local, not GitHub's: the pre-commit hook already built and tested every commit. Merge right after `gh pr create` when the implementation is done — every commit pushed, the work complete, nothing left to add on the branch. Not done yet → keep committing on the branch and merge once it is. Don't wait for the PR status checks (`main` requires none, see `references/ship-show-ask.md`); if one turns red after the merge, fix it forward with a new PR.
 
-Merge with `GH_HOST=wakam.ghe.com gh pr merge <number> --squash --delete-branch` — `--delete-branch` removes the branch on the remote and locally.
+Merge with `GH_HOST=github.example.com gh pr merge <number> --squash --delete-branch` — `--delete-branch` removes the branch on the remote and locally.
 
 ## Strategy badge
 
@@ -105,20 +105,20 @@ Four predicted scores out of 10, right after Why, set from the diff of the branc
 | 🧾 Debt       | how little debt the change adds             | the fold `scripts/debt_score.py` prints, as is: one line per technical or accidental debt added, and the debt removed                               |
 
 - One folded heading per score, never a table: the colour and the value stand in the heading (`<summary><h3>📦 Impact — 🟡 5/10</h3></summary>`), so a closed fold still tells the score.
-- Unfolded, the fold opens with `**Why <n>/10**`: one nested bullet per point it sets or deducts, with its reason (`5: production lines modified in PricingApi`), never one long line; then the facts of its row above.
+- Unfolded, the fold opens with `**Why <n>/10**`: one nested bullet per point it sets or deducts, with its reason (`5: production lines modified in BillingApi`), never one long line; then the facts of its row above.
 - A score below 🟢 adds **To raise the score** right after its Why: one action per actionable point, with the points it gives back (`add a test covering the new branch (+3)`); when every point is structural, one line `none, structural: <reason>`.
 - Classify each changed file with the **File kinds** of `references/score-legend.md` first: the scores count production, agent instruction, test and configuration lines, never generated files.
-- Debt is computed, never guessed: from `Pricing/`, run `python3 .agents/skills/create-pr/scripts/debt_score.py origin/main`, with one `--accidental <module|projects|teams>[+irreversible] "<file:line>: <reason>"` per judged item of the Score legend's checklist the diff proves, and paste the fold it prints as is, then add **To raise the score** below 🟢. Technical debt (task tags, bypasses) stays local and costs 3 points at most; accidental debt spreads beyond the change and caps the score by its reach.
+- Debt is computed, never guessed: from `Billing/`, run `python3 .agents/skills/create-pr/scripts/debt_score.py origin/main`, with one `--accidental <module|projects|teams>[+irreversible] "<file:line>: <reason>"` per judged item of the Score legend's checklist the diff proves, and paste the fold it prints as is, then add **To raise the score** below 🟢. Technical debt (task tags, bypasses) stays local and costs 3 points at most; accidental debt spreads beyond the change and caps the score by its reach.
 - Inside `<details>`, leave a blank line after `</summary>` and before `</details>`: GitHub renders Markdown only then.
 
 ```markdown
 <details><summary><h3>📦 Impact — 🟡 5/10</h3></summary>
 
 - **Why 5/10**:
-  - 5: production lines modified in one project (`PricingApi`)
-- **To raise the score**: none, structural: the rule lives in `PricingApi`
+  - 5: production lines modified in one project (`BillingApi`)
+- **To raise the score**: none, structural: the rule lives in `BillingApi`
 - **Files**: 4 changed (1 added, 3 modified), +240 / −35 lines
-- **Scope**: `PricingApi` quote validation
+- **Scope**: `BillingApi` quote validation
 - **Callers**: 1 file calls the changed code (`QuotesController`)
 
 </details>
@@ -146,9 +146,9 @@ Four predicted scores out of 10, right after Why, set from the diff of the branc
 <details><summary><h3>🧾 Debt — 🟡 4/10</h3></summary>
 
 - **Why 4/10**:
-  - −1: tracked: `Pricing/PricingApi/Quotes/QuoteValidator.cs:12` `// TODO: partner limit, docs/backlog/todo/2026-11-03-partner-quote-limit.md`
-  - −2: bypass: `Pricing/PricingApi/Quotes/QuoteValidator.cs:30` `#pragma warning disable S1192`
-  - −3: accidental, one module: inheritance: `Pricing/PricingApi/Quotes/QuoteRule.cs:5` `public abstract class QuoteRule`
+  - −1: tracked: `Billing/BillingApi/Quotes/QuoteValidator.cs:12` `// TODO: partner limit, docs/backlog/todo/2026-11-03-partner-quote-limit.md`
+  - −2: bypass: `Billing/BillingApi/Quotes/QuoteValidator.cs:30` `#pragma warning disable S1192`
+  - −3: accidental, one module: inheritance: `Billing/BillingApi/Quotes/QuoteRule.cs:5` `public abstract class QuoteRule`
 - **To raise the score**:
   - keep the rules as plain classes until a third one needs the base class (+3)
   - fix the S1192 finding and drop the `#pragma` (+2)
@@ -189,7 +189,7 @@ A fold of its own under 🔽 Details, never a line inside another fold: the comm
 ### 1. Prepare the branch
 
 The branch should already be pushed (the post-commit git hook runs `git push -u origin HEAD`). If it is not — no hook for this project, or an amend — push it: `git push -u origin HEAD`. Never open a PR from `main`.
-GitHub Enterprise: prefix `gh` commands with `GH_HOST=wakam.ghe.com`.
+GitHub Enterprise: prefix `gh` commands with `GH_HOST=github.example.com`.
 Self-assign the PR creator: every `gh pr create` includes `--assignee @me` (resolves to the authenticated GitHub user) so the PR author appears in Assignees.
 
 ### 2. Draft PR description
@@ -212,7 +212,7 @@ Write the body to a file with a heredoc (`cat > <file> <<'EOF'`) and pass `--bod
 All three strategies open the PR the same way; `PR_FROM_SKILL=1` lets it past the hook that refuses a raw `gh pr create`:
 
 ```bash
-PR_FROM_SKILL=1 GH_HOST=wakam.ghe.com gh pr create \
+PR_FROM_SKILL=1 GH_HOST=github.example.com gh pr create \
   --title "type(project/area): description" \
   --body "<generated PR description following the structure>" \
   --base main \
@@ -224,13 +224,13 @@ PR_FROM_SKILL=1 GH_HOST=wakam.ghe.com gh pr create \
 #### **Ship** — open, merge right away
 
 1. Create the PR (above), no reviewer.
-2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `GH_HOST=wakam.ghe.com gh pr merge <number> --squash --delete-branch`.
+2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `GH_HOST=github.example.com gh pr merge <number> --squash --delete-branch`.
 3. No Slack message — Ship draws no attention to the change.
 
 #### **Show** — open, merge right away, share
 
 1. Create the PR (above), no reviewer.
-2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `GH_HOST=wakam.ghe.com gh pr merge <number> --squash --delete-branch`.
+2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `GH_HOST=github.example.com gh pr merge <number> --squash --delete-branch`.
 3. Generate a Slack message sharing the merged PR for after-the-fact feedback:
 
    ```text
@@ -253,12 +253,12 @@ PR_FROM_SKILL=1 GH_HOST=wakam.ghe.com gh pr create \
 
 1. Create the PR (above) — no default reviewer team (see note below). Do not merge it, even once its checks are green — it waits for a manual review, and the user merges it.
 
-2. Add a reviewer only when one is actually resolvable — a named individual, or a team confirmed (via `gh api orgs/wakam/teams` and `gh api orgs/wakam/teams/<slug>/repos`) to have access to this repo:
-   - Team: `--reviewer wakam/<team-slug>`
+2. Add a reviewer only when one is actually resolvable — a named individual, or a team confirmed (via `gh api orgs/acme/teams` and `gh api orgs/acme/teams/<slug>/repos`) to have access to this repo:
+   - Team: `--reviewer acme/<team-slug>`
    - Individual: `--reviewer <username>`
-   - Multiple: `--reviewer user1,user2,wakam/team`
+   - Multiple: `--reviewer user1,user2,acme/team`
 
-   No default team is hardcoded here — `wakam/software` doesn't exist as a team, and guessing a replacement is unsafe (e.g. `ent:squad_digital_office` looked plausible but only has access to `wakam/claims-mgmt-proto`, not `wakam/Wakam`). If the user hasn't named a reviewer, leave the PR without one rather than guess.
+   No default team is hardcoded here — `acme/software` doesn't exist as a team, and guessing a replacement is unsafe (e.g. `ent:squad_digital_office` looked plausible but only has access to `acme/claims-mgmt-proto`, not `acme/monorepo`). If the user hasn't named a reviewer, leave the PR without one rather than guess.
 
 3. Generate Slack message (link first, then Context + Why + Review):
 

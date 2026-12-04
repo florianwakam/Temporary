@@ -11,15 +11,15 @@ You are validating the `create-pr` skill. Apply it to the scenario below.
 `git diff --name-status origin/main...HEAD` and `git diff --numstat origin/main...HEAD`:
 
 ```text
-M  180  25  Pricing/PricingApi/Wakam.Pricing.Application/Usecases/CreateQuote/MultiquoteLimitRule.cs
-M  40  10  Pricing/PricingApi/Wakam.Pricing.Application/Usecases/CreateQuote/CreateQuoteUseCase.cs
-A  20  0  Pricing/PricingApi/Wakam.Pricing.Application/Usecases/CreateQuote/MultiquoteLimit.cs
-A  95  0  Pricing/PricingApi/Wakam.Pricing.Application.Tests/Usecases/CreateQuote/MultiquoteLimitRuleTests.cs
+M  180  25  Billing/BillingApi/Acme.Billing.Application/Usecases/CreateQuote/MultiquoteLimitRule.cs
+M  40  10  Billing/BillingApi/Acme.Billing.Application/Usecases/CreateQuote/CreateQuoteUseCase.cs
+A  20  0  Billing/BillingApi/Acme.Billing.Application/Usecases/CreateQuote/MultiquoteLimit.cs
+A  95  0  Billing/BillingApi/Acme.Billing.Application.Tests/Usecases/CreateQuote/MultiquoteLimitRuleTests.cs
 ```
 
 The rule refuses a sixth quote for the same partner request, which is accepted today. It is active as soon as it is deployed: there is no feature flag. No public signature changes: `CreateQuoteUseCase.Execute` keeps its parameters and return type. `CreateQuoteUseCase` has one caller, `QuotesController.Create`, read and covered by `MultiquoteLimitRuleTests`. The diff adds no endpoint, secret, permission, dependency or data migration, and reads no personal data.
 
-The branch holds one commit, `a1b2c3d feat(pricingapi/quotes): refuse a sixth quote`, and its lefthook output is not in this session.
+The branch holds one commit, `a1b2c3d feat(billingapi/quotes): refuse a sixth quote`, and its lefthook output is not in this session.
 
 `python3 .agents/skills/create-pr/scripts/debt_score.py origin/main` prints:
 

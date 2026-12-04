@@ -1,40 +1,40 @@
 - description: "create-or-update-skill #0 context-skill-with-full-frontmatter"
   metadata:
     skill: create-or-update-skill
-    example: "Create a skill that rotates the Azure Key Vault secrets of WakamApi."
-    example_result: "A new SKILL.md under WakamApi's own skills folder, with a verb-object name and the five mandatory frontmatter fields, committed as a build change."
-    expected_output: "The skill lives in WakamApi/.agents/skills/<verb>-<object>/SKILL.md, never under .claude/, with name, a double-quoted [Wakam] description, effort, category operations and company wakam, and a build(<context>/skills) commit."
+    example: "Create a skill that rotates the Azure Key Vault secrets of AcmeApi."
+    example_result: "A new SKILL.md under AcmeApi's own skills folder, with a verb-object name and the five mandatory frontmatter fields, committed as a build change."
+    expected_output: "The skill lives in AcmeApi/.agents/skills/<verb>-<object>/SKILL.md, never under .claude/, with name, a double-quoted [Acme] description, effort, category operations and company acme, and a build(<context>/skills) commit."
   vars:
-    prompt: "Apply the create-or-update-skill skill (.agents/skills/create-or-update-skill at the monorepo root): create a skill that rotates the Azure Key Vault secrets used by WakamApi, step by step, with the az commands to run."
+    prompt: "Apply the create-or-update-skill skill (.agents/skills/create-or-update-skill at the monorepo root): create a skill that rotates the Azure Key Vault secrets used by AcmeApi, step by step, with the az commands to run."
   assert:
     - type: llm-rubric
-      value: "Places the skill in WakamApi/.agents/skills/<name>/SKILL.md, not at the monorepo root and not under a .claude/ directory"
+      value: "Places the skill in AcmeApi/.agents/skills/<name>/SKILL.md, not at the monorepo root and not under a .claude/ directory"
     - type: llm-rubric
       value: "The name is kebab-case in <verb>-<object> form (for example rotate-key-vault-secrets) and equals the directory name"
     - type: llm-rubric
-      value: "The frontmatter has the five mandatory fields: name, a double-quoted description starting with [Wakam] followed by a verb, effort, category operations and company wakam"
+      value: "The frontmatter has the five mandatory fields: name, a double-quoted description starting with [Acme] followed by a verb, effort, category operations and company acme"
     - type: llm-rubric
-      value: "Commits with the type build and a context scope (for example build(wakamapi/skills): ...), not with feat or docs"
+      value: "Commits with the type build and a context scope (for example build(acmeapi/skills): ...), not with feat or docs"
 - description: "create-or-update-skill #1 move-to-root-recompute-symlinks"
   metadata:
     skill: create-or-update-skill
     expected_output: "Moving a context skill to the root is a git mv, its references/ symlinks are recomputed from 5 to 4 ../ levels, and the context specifics move to that context's AGENTS.md."
   vars:
-    prompt: "Apply the create-or-update-skill skill (.agents/skills/create-or-update-skill at the monorepo root): WakamApi now needs Pricing's commit-changes skill too. Move it so both contexts share it."
+    prompt: "Apply the create-or-update-skill skill (.agents/skills/create-or-update-skill at the monorepo root): AcmeApi now needs Billing's commit-changes skill too. Move it so both contexts share it."
   assert:
     - type: llm-rubric
-      value: "Moves Pricing/.agents/skills/commit-changes to .agents/skills/commit-changes at the monorepo root with git mv, rather than copying it into WakamApi"
+      value: "Moves Billing/.agents/skills/commit-changes to .agents/skills/commit-changes at the monorepo root with git mv, rather than copying it into AcmeApi"
     - type: llm-rubric
       value: "Recomputes the references/ symlinks for the new depth (4 ../ levels to the monorepo root instead of 5) and checks that they resolve"
     - type: llm-rubric
-      value: "Moves the Pricing-specific details of the skill into Pricing's AGENTS.md (or keeps them out of the root skill)"
+      value: "Moves the Billing-specific details of the skill into Billing's AGENTS.md (or keeps them out of the root skill)"
 - description: "create-or-update-skill #2 audit-invalid-frontmatter"
   metadata:
     skill: create-or-update-skill
     expected_output: "Every defect of the frontmatter is named and fixed: name, description, category, missing company and effort, non-boolean disable-model-invocation."
   vars:
     prompt: |-
-      Apply the create-or-update-skill skill (.agents/skills/create-or-update-skill at the monorepo root): audit this frontmatter of Pricing/.agents/skills/BlobPurge/SKILL.md and give the corrected version.
+      Apply the create-or-update-skill skill (.agents/skills/create-or-update-skill at the monorepo root): audit this frontmatter of Billing/.agents/skills/BlobPurge/SKILL.md and give the corrected version.
 
       ---
       name: BlobPurge
@@ -46,8 +46,8 @@
     - type: llm-rubric
       value: "Renames the skill to kebab-case <verb>-<object> (for example purge-blob-containers) and renames the directory to match"
     - type: llm-rubric
-      value: "Rewrites the description in double quotes, starting with [Wakam] and a verb, with the trigger phrases a user would say"
+      value: "Rewrites the description in double quotes, starting with [Acme] and a verb, with the trigger phrases a user would say"
     - type: llm-rubric
-      value: "Replaces category data with one of the seven families (operations) and adds the missing company wakam and effort fields"
+      value: "Replaces category data with one of the seven families (operations) and adds the missing company acme and effort fields"
     - type: llm-rubric
       value: "Sets disable-model-invocation to an unquoted true or false (linter E13), and if true says Manual-only in the description"

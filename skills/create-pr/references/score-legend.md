@@ -23,7 +23,7 @@ The last fold of every `create-pr` description, under 🔽 Details, after Commit
   - 10 no existing production or test line: only new files (code or tests), or documentation;
   - 8 existing test lines only;
   - 6 production lines in one file · 5 in one project;
-  - 3 several projects, shared tooling (an agent skill or tool referenced from several top-level folders of the monorepo, such as `Pricing/` and `WakamApi/`; one used only by the skills of one folder is one project), CI or configuration shared by several projects;
+  - 3 several projects, shared tooling (an agent skill or tool referenced from several top-level folders of the monorepo, such as `Billing/` and `AcmeApi/`; one used only by the skills of one folder is one project), CI or configuration shared by several projects;
   - 1 a contract read outside the repository: public API, database schema, message, partner, shared infrastructure;
   - −1 more than 10 production files modified;
   - −1 more than 10 production files calling a public symbol whose signature or default behaviour the diff changes, −2 more than 50 (`git grep` of those symbols); documentation and test files are not callers, an addition (a new flag, overload or optional parameter) has none, and the deduction is not applied on top of 3 or 1, which already count the reach;

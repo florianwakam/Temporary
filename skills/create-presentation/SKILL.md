@@ -1,9 +1,9 @@
 ---
 name: create-presentation
-description: "[Wakam] Build an impactful talk deck (Artifact Slides) on a topic: sourced figures, cited and fact-checked studies, a hook, an AI parallel, timed speaker notes, rendered and checked. Invoke on: fais une présentation, prépare un talk, talk de 20 min, slides sur X."
+description: "[Acme] Build an impactful talk deck (Artifact Slides) on a topic: sourced figures, cited and fact-checked studies, a hook, an AI parallel, timed speaker notes, rendered and checked. Invoke on: fais une présentation, prépare un talk, talk de 20 min, slides sur X."
 effort: high
 category: tooling
-company: wakam
+company: acme
 ---
 
 # Create Presentation
@@ -25,12 +25,12 @@ The user asks for a presentation, talk, deck or slides on a topic, often with an
 7. **Speaker notes** — every slide: `(≈ N s)` timing summing to the duration, what to say, where to pause and click.
 8. **Fact-check** — one background subagent re-verifies every number against its primary source (table: claim, verdict, exact source wording, URL, correction). Apply every correction, then add the reference slides (studies / books / articles and reports).
 9. **Render and fix** — [references/preview.md](references/preview.md): screenshot every slide, look four per image, fix overflow, empty halves (scale content up to fill ~70 %), unreadable text; republish only the changed files.
-10. **Archive** — in `Pricing/docs/presentations/<YYYY-MM-DD>-<topic>/`, three kinds of file:
+10. **Archive** — in `Billing/docs/presentations/<YYYY-MM-DD>-<topic>/`, three kinds of file:
     - `slides.html` — the whole deck in one self-contained page: `deck.css` and the Google Fonts links of `deck.json`, then every slide in order as `<section id="sN" aria-label="<title>">` at 1920×1080, speaker notes hidden, every click step shown, no animation, readable without script; then [references/present.html](references/present.html) pasted as is before `</body>`, which plays it as a presentation (→ / Space next, ← back, F full screen, `#sN` opens slide N).
     - `NN-<slide>.webp` — one 1920×1080 headless Chrome render of each `slides.html#sN`, converted to WebP with ffmpeg (`-c:v libwebp -quality 90`), then delete the PNG: a still raster in a doc is WebP, lighter at the same quality.
     - `README.md` — `# Presentation: <topic>`, a `Date · Length · Audience · Language` line and the pitch, then in order: `## Accessibility`, `## Slides` (per slide: minutes, the WebP with its alt text, its message), `## Sources` (claim, source link), `## Timing`, `## Questions to expect`, `## Rendering` (the presentation keys and the command that renders the WebP images from `slides.html`).
 
-    Commit with `docs(pricingapi/docs): add the <topic> presentation`.
+    Commit with `docs(billingapi/docs): add the <topic> presentation`.
 
 11. **Hand over** — the deck folder and how it plays (`slides.html`), the outline in a few lines, the placeholders to fill, and the sources not verified.
 

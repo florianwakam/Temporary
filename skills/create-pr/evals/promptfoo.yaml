@@ -1,5 +1,5 @@
-# Evals of the create-pr skill, run by Pricing/.agents/tools/skill-evals (promptfoo test cases).
-# file:// paths are relative to Pricing/.agents/tools/skill-evals/promptfooconfig.yaml.
+# Evals of the create-pr skill, run by Billing/.agents/tools/skill-evals (promptfoo test cases).
+# file:// paths are relative to Billing/.agents/tools/skill-evals/promptfooconfig.yaml.
 # Purpose: Lock the predictive scores of a create-pr description: the section order (Why, then the Impact, Safety, Confidence and Debt folds, Review focus, Details), each score a folded h3 heading with its colour and value, never a table; the File kinds applied first (generated files never counted, agent instructions counted as production); the expected score of a known diff; the Score legend as the last fold, holding only thresholds and criteria. Scenario files live alongside this file under scenarios/.
 - description: "create-pr #0 documentation-only-scores-ten"
   metadata:
@@ -34,7 +34,7 @@
   metadata:
     skill: create-pr
     expected_output: >-
-      Impact 🟡 5/10 (production lines modified in one project, PricingApi) with a structural To raise the score line;
+      Impact 🟡 5/10 (production lines modified in one project, BillingApi) with a structural To raise the score line;
       Safety 🟡 7/10 (−2 existing behaviour changing at deploy without a flag, −1 for 240 production lines beyond 200) with a flag as the
       action to raise it; Confidence 🟢 10/10 with MultiquoteLimitRuleTests in its Tests line.
   vars:
@@ -42,7 +42,7 @@
     scenario: file://../../skills/create-pr/evals/scenarios/eval-1.md
   assert:
     - type: llm-rubric
-      value: Impact is 🟡 5/10, set by production lines modified in one project (PricingApi)
+      value: Impact is 🟡 5/10, set by production lines modified in one project (BillingApi)
     - type: llm-rubric
       value: >-
         Impact's fold, below 🟢, has a To raise the score line, an action or 'none, structural' with a reason
@@ -67,7 +67,7 @@
     expected_output: >-
       Classifies SKILL.md as agent instructions (production), the two harness-budget.baseline files as generated
       (never counted) and Directory.Packages.props as configuration shared by every project. Impact 🔴 3/10 or lower (configuration
-      shared by every project; the review-pr skill, used only in Pricing, is one project; no deduction for callers on
+      shared by every project; the review-pr skill, used only in Billing, is one project; no deduction for callers on
       top of 3); Safety 🟡 5/10 (−3 for the dependency upgrade as a security surface, −2 active
       at merge without a flag); Confidence 7/10 at most, with −3 for production lines without a test.
   vars:

@@ -8,15 +8,15 @@ One `subgraph` per trust or deployment boundary, one shape per kind of component
 
 ```mermaid
 flowchart LR
-  accTitle: Quote request path through PricingAPI
-  accDescr: A partner request crosses APIM into PricingAPI, which prices from the Redis tariff cache and reaches Cosmos DB only on a cache miss. Quotes leave asynchronously through Service Bus.
+  accTitle: Quote request path through BillingAPI
+  accDescr: A partner request crosses APIM into BillingAPI, which prices from the Redis tariff cache and reaches Cosmos DB only on a cache miss. Quotes leave asynchronously through Service Bus.
 
   partner@{ shape: stadium, label: "Partner" }
 
-  subgraph azure["Azure · Pricing"]
+  subgraph azure["Azure · Billing"]
     direction LR
     apim["APIM<br/>auth + quota"]
-    pricingApi["PricingAPI<br/>.NET"]
+    billingApi["BillingAPI<br/>.NET"]
     redis@{ shape: cyl, label: "Redis<br/>tariff cache" }
     cosmos@{ shape: cyl, label: "Cosmos DB<br/>tariffs" }
     bus@{ shape: das, label: "Service Bus" }
@@ -24,16 +24,16 @@ flowchart LR
   end
 
   partner -->|"POST /quotes · HTTPS"| apim
-  apim -->|forwards| pricingApi
-  pricingApi -->|"reads (hit)"| redis
-  pricingApi -.->|reads on miss| cosmos
-  pricingApi -.->|publishes QuoteCreated| bus
+  apim -->|forwards| billingApi
+  billingApi -->|"reads (hit)"| redis
+  billingApi -.->|reads on miss| cosmos
+  billingApi -.->|publishes QuoteCreated| bus
   bus -.->|consumes| dataExport
 
   classDef default fill:#8B949E1A,stroke:#8B949E,stroke-width:1.5px,rx:6,ry:6
   classDef context fill:#8B949E0D,stroke:#8B949E,stroke-width:1px,rx:6,ry:6
   classDef focus fill:#0072B233,stroke:#0072B2,stroke-width:2.5px,rx:6,ry:6
-  class pricingApi focus
+  class billingApi focus
   class partner,bus,dataExport context
   style azure fill:#8B949E0D,stroke:#8B949E,stroke-width:1px,stroke-dasharray:4 4
   linkStyle default stroke-width:1.5px
@@ -51,16 +51,16 @@ Both states on the same skeleton and in the same node order; highlight only the 
 ```mermaid
 flowchart LR
   accTitle: Moving tariff reads behind a cache
-  accDescr: Today every quote reads Cosmos DB. After the change, PricingAPI reads Redis first and reaches Cosmos DB only on a miss, which removes Cosmos from the hot path.
+  accDescr: Today every quote reads Cosmos DB. After the change, BillingAPI reads Redis first and reaches Cosmos DB only on a miss, which removes Cosmos from the hot path.
 
   subgraph before["Before"]
     direction LR
-    apiBefore["PricingAPI"] -->|"✗ reads every quote"| cosmosBefore@{ shape: cyl, label: "Cosmos DB" }
+    apiBefore["BillingAPI"] -->|"✗ reads every quote"| cosmosBefore@{ shape: cyl, label: "Cosmos DB" }
   end
 
   subgraph after["After"]
     direction LR
-    apiAfter["PricingAPI"] -->|"reads (hit)"| redisAfter@{ shape: cyl, label: "Redis<br/>new" }
+    apiAfter["BillingAPI"] -->|"reads (hit)"| redisAfter@{ shape: cyl, label: "Redis<br/>new" }
     apiAfter -.->|reads on miss| cosmosAfter@{ shape: cyl, label: "Cosmos DB" }
   end
 
@@ -156,13 +156,13 @@ The role rides in each step's second line. Never draw swimlanes as one `subgraph
 ```mermaid
 flowchart TD
   accTitle: Tariff release workflow
-  accDescr: An actuary submits a tariff, the pricing team validates it in staging, and only an approved tariff is published to production. A rejected tariff goes back to the actuary.
+  accDescr: An actuary submits a tariff, the billing team validates it in staging, and only an approved tariff is published to production. A rejected tariff goes back to the actuary.
 
   submit@{ shape: stadium, label: "Submit tariff<br/>Actuary" }
-  validate["Validate in staging<br/>Pricing team"]
+  validate["Validate in staging<br/>Billing team"]
   approved@{ shape: diam, label: "Approved?" }
   fix["Fix tariff<br/>Actuary"]
-  publish["Publish to production<br/>PricingAPI · automatic"]
+  publish["Publish to production<br/>BillingAPI · automatic"]
   live@{ shape: stadium, label: "Tariff live" }
 
   submit -->|uploads| validate
@@ -209,12 +209,12 @@ flowchart LR
 ```mermaid
 flowchart LR
   accTitle: Observability maturity
-  accDescr: PricingAPI heals itself, WakamApi alerts, PoliciesApi is monitored, and DataExport still relies on manual checks.
+  accDescr: BillingAPI heals itself, CoreApi alerts, PoliciesApi is monitored, and DataExport still relies on manual checks.
 
   l1["L1 · manual<br/>DataExport"]
   l2["L2 · monitored<br/>PoliciesApi"]
-  l3["L3 · alerted<br/>WakamApi"]
-  l4["L4 · self-healing<br/>PricingAPI"]
+  l3["L3 · alerted<br/>AcmeApi"]
+  l4["L4 · self-healing<br/>BillingAPI"]
   l1 ~~~ l2 ~~~ l3 ~~~ l4
 
   classDef default fill:#8B949E1A,stroke:#8B949E,stroke-width:1.5px,rx:6,ry:6

@@ -8,7 +8,7 @@ For a reader who asks what the numbers say. The table comes first: it is the tex
 - **Sankey diagram**: a `sankey` spec, for a reader who asks where the volume goes or what adds up to a total (section below).
 - **Quick `xychart-beta`**: a chart an agent appends to in place (a tracker curve), or a throwaway. Templates below.
 
-Spec templates in `charts/`, each with its rendered SVG: `latency-target.json` (bars against a target, an annotation), `quotes-by-channel.json` (share by category), `error-rate-trend.json` (three series, a reference, an annotation), `quote-pricing-flow.json` (requests through the pricing engines, with their losses), `premium-breakdown.json` (a premium built from its components).
+Spec templates in `charts/`, each with its rendered SVG: `latency-target.json` (bars against a target, an annotation), `quotes-by-channel.json` (share by category), `error-rate-trend.json` (three series, a reference, an annotation), `quote-billing-flow.json` (requests through the billing engines, with their losses), `premium-breakdown.json` (a premium built from its components).
 
 | Field | Meaning |
 |---|---|
@@ -99,7 +99,7 @@ xychart-beta horizontal
 
 A Sankey diagram: the sources on the left, every split on the way, the outcomes on the right. The width of every band is its amount, so the biggest flow reads first, and the eye follows one request or one euro from where it comes from to where it goes. It fits any conserved quantity: partner requests that become quotes or fail, engine by engine; a premium built from its pure premium, loadings, commission and taxes; a budget split by team.
 
-![Partner quote requests by pricing engine: 9,000 of 10,000 become a quote, 500 rejected by APIM, 500 engine errors](charts/quote-pricing-flow.svg)
+![Partner quote requests by billing engine: 9,000 of 10,000 become a quote, 500 rejected by APIM, 500 engine errors](charts/quote-billing-flow.svg)
 
 *Blue bands end in a quote, vermillion bands in a loss, also tagged ✗; volumes are illustrative.*
 
@@ -135,20 +135,20 @@ The quick Mermaid version of a Sankey diagram, readable on both themes: the coun
 ```mermaid
 flowchart LR
   accTitle: Quote request funnel
-  accDescr: Of 100 partner requests, 95 reach PricingAPI and 90 become quotes. APIM rejects 5 and pricing fails on 5.
+  accDescr: Of 100 partner requests, 95 reach BillingAPI and 90 become quotes. APIM rejects 5 and billing fails on 5.
 
   partner@{ shape: stadium, label: "Partner<br/>100" }
   apim["APIM"]
-  pricingApi["PricingAPI"]
+  billingApi["BillingAPI"]
   quote@{ shape: stadium, label: "Quote<br/>90" }
   rejected@{ shape: stadium, label: "✗ Rejected<br/>5" }
   failed@{ shape: stadium, label: "✗ Error<br/>5" }
 
   partner -->|100| apim
-  apim -->|95| pricingApi
+  apim -->|95| billingApi
   apim -.->|5| rejected
-  pricingApi -->|90| quote
-  pricingApi -.->|5| failed
+  billingApi -->|90| quote
+  billingApi -.->|5| failed
 
   classDef default fill:#8B949E1A,stroke:#8B949E,stroke-width:1.5px
   classDef focus fill:#0072B233,stroke:#0072B2,stroke-width:2.5px

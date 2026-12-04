@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre skill create-or-update-skill</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#888;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+body>section{width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;position:relative}
+section *{box-sizing:border-box}
+section p,section h1,section h2{margin:0}
+aside{display:none}
+</style>
+</head>
+<body>
+<section id="s1" aria-label="One skill to write every skill" style="background:#14213D;color:#F6F5F0;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#F2A65A;letter-spacing:2px;text-transform:uppercase">[AI] · Agent harness · Acme</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:32px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#8E9BB5">EN</p>
+<h1 style="font-size:72px;font-weight:700;line-height:1.1;color:#F6F5F0">One skill to write every skill</h1>
+<p style="font-size:30px;line-height:1.4;color:#C9D3E6">create-or-update-skill: what it does, and why we keep our own</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:32px;border-left:2px solid #33456E;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#8E9BB5">FR</p>
+<h1 style="font-size:72px;font-weight:700;line-height:1.1;color:#F6F5F0">Un skill pour écrire tous les skills</h1>
+<p style="font-size:30px;line-height:1.4;color:#C9D3E6">create-or-update-skill : ce qu’il fait, et pourquoi on a le nôtre</p>
+</div>
+</div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#C9D3E6">/create-or-update-skill · .agents/skills/create-or-update-skill/SKILL.md</p>
+<aside>On parle du skill qui sert à créer et modifier tous les autres skills du monorepo. Deux questions : qu’est-ce qu’il fait, et pourquoi on maintient le nôtre au lieu de prendre celui d’Anthropic ou un skill de la communauté.</aside>
+</section>
+<section id="s2" aria-label="The skill market is crowded" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">The skill market is crowded</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:16px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600">Anthropic’s skill-creator</p><p style="font-size:24px;line-height:1.4;color:#4A5568">The reference: authoring, evals, description tuning. Built for Claude.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:16px 0px;border-top:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Community skills</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Hundreds of them, each with its own frontmatter and conventions.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:16px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Personal copies</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Everyone tweaks theirs and keeps the lessons to themselves.</p></div>
+</div>
+<div style="flex:1"></div>
+<p style="font-size:30px;line-height:1.4;font-weight:600;color:#B4531A">Every new skill, the same question: which one to follow?</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Le marché des skills foisonne</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:16px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600">skill-creator d’Anthropic</p><p style="font-size:24px;line-height:1.4;color:#4A5568">La référence : rédaction, evals, réglage de la description. Pensé pour Claude.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:16px 0px;border-top:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Skills de la communauté</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Des centaines, chacun avec son frontmatter et ses conventions.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:16px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Copies personnelles</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Chacun adapte la sienne et garde ses leçons pour lui.</p></div>
+</div>
+<div style="flex:1"></div>
+<p style="font-size:30px;line-height:1.4;font-weight:600;color:#B4531A">À chaque nouveau skill, la même question : lequel suivre ?</p>
+</div>
+<aside>Il existe déjà beaucoup de skills pour écrire des skills. Celui d’Anthropic est la référence, mais il vise Claude. La communauté en publie des dizaines, avec des formats qui divergent. Et chez nous, chacun finissait par avoir sa copie locale. Conséquence : des débats répétés et des skills hétérogènes.</aside>
+</section>
+<section id="s3" aria-label="What create-or-update-skill does" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">What create-or-update-skill does</h2>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Create or edit a SKILL.md anywhere in the monorepo, in six steps.</p>
+<div style="display:flex;flex-direction:column">
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:2px solid #14213D"><b>Place</b>: the root, or one context</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Name</b>: verb-object, equal to the folder</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Describe</b>: [Acme], triggers, ~300 chars</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Classify</b>: a tier, a family and an effort</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Write</b>: body under 200 lines</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><b>Validate</b>: checklist, linter, build commit</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Ce que fait create-or-update-skill</h2>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Créer ou modifier un SKILL.md n’importe où dans le monorepo, en six étapes.</p>
+<div style="display:flex;flex-direction:column">
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:2px solid #14213D"><b>Placer</b> : la racine, ou un contexte</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Nommer</b> : verbe-objet, égal au dossier</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Décrire</b> : [Acme], déclencheurs, ~300 car.</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Classer</b> : un tier, une famille et un effort</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8"><b>Écrire</b> : corps sous 200 lignes</p>
+<p style="font-size:26px;line-height:1.4;padding:12px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><b>Valider</b> : checklist, linter, commit build</p>
+</div>
+</div>
+<aside>Le skill couvre tout le cycle : où mettre le skill, comment le nommer, comment écrire la description qui le déclenche, quel tier choisir, comment structurer le corps, et comment le valider et le committer. Il se lance avec /create-or-update-skill, ou l’agent le charge seul quand on lui demande de créer ou modifier un skill.</aside>
+</section>
+<section id="s4" aria-label="Why our own: five reasons" style="background:#ECE8DD;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Why our own: five reasons</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">01</span> Convergence</p><p style="font-size:24px;line-height:1.4;color:#4A5568">One answer instead of ten rival skills.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">02</span> Acme context</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Monorepo, root and contexts, standards, budget.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">03</span> Collaboration</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Reviewed in PRs, improved by everyone.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">04</span> Proven frontmatter</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Five mandatory fields, each proven and useful.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2;border-bottom:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">05</span> Agent-agnostic</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Not Claude? The agent still understands it.</p></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-left:2px solid #B9B2A2;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Pourquoi le nôtre : cinq raisons</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">01</span> Convergence</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Une réponse au lieu de dix skills concurrents.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">02</span> Contexte Acme</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Monorepo, racine et contextes, standards, budget.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">03</span> Collaboration</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Relu en PR, amélioré par tous.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">04</span> Frontmatter éprouvé</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Cinq champs obligatoires, chacun avéré et utile.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2;border-bottom:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600"><span style="color:#B4531A">05</span> Agent-agnostique</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Pas Claude ? L’agent le comprend quand même.</p></div>
+</div>
+</div>
+<aside>Cinq raisons, qu’on détaille une par une. En résumé : on arrête de choisir entre des skills concurrents, on adapte au monorepo Acme, on améliore ensemble, on s’appuie sur un frontmatter qui a fait ses preuves, et on reste lisible par n’importe quel agent.</aside>
+</section>
+<section id="s5" aria-label="Convergence: a mix, not a choice" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Convergence: a mix, not a choice</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:2px solid #14213D"><p style="font-size:26px;font-weight:600">Agent Skills spec</p><p style="font-size:24px;line-height:1.4;color:#4A5568">The portable frontmatter</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:1px solid #DCD6C8"><p style="font-size:26px;font-weight:600">Anthropic’s skill-creator</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Authoring, evals, description tuning</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:1px solid #DCD6C8"><p style="font-size:26px;font-weight:600">Claude Code docs</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Lazy loading, skill listing budget</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><p style="font-size:26px;font-weight:600">Acme feedback</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Skills audit, budget ADR, agent-agnostic guide</p></div>
+</div>
+<div style="flex:1"></div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#14213D;border-radius:16px;padding:28px 32px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;color:#F2A65A">create-or-update-skill</p>
+<p style="font-size:24px;line-height:1.4;color:#F6F5F0">One convention that cites its sources.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Convergence : un mix, pas un choix</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:2px solid #14213D"><p style="font-size:26px;font-weight:600">Spec Agent Skills</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Le frontmatter portable</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:1px solid #DCD6C8"><p style="font-size:26px;font-weight:600">skill-creator d’Anthropic</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Rédaction, evals, réglage de la description</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:1px solid #DCD6C8"><p style="font-size:26px;font-weight:600">Docs Claude Code</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Chargement paresseux, budget du listing</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><p style="font-size:26px;font-weight:600">Retours Acme</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Audit des skills, ADR du budget, guide agent-agnostique</p></div>
+</div>
+<div style="flex:1"></div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#14213D;border-radius:16px;padding:28px 32px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;color:#F2A65A">create-or-update-skill</p>
+<p style="font-size:24px;line-height:1.4;color:#F6F5F0">Une seule convention, qui cite ses sources.</p>
+</div>
+</div>
+<aside>On ne choisit plus entre les skills du marché : on prend le meilleur de chacun. La spec Agent Skills donne le frontmatter portable. Le skill-creator d’Anthropic reste notre référence pour la rédaction et le réglage des descriptions. Les docs Claude Code expliquent les champs de chargement paresseux et le budget. Et nos retours, l’audit d’octobre, l’ADR 0005 sur le budget et le guide agent-agnostique, fixent ce qui marche chez nous.</aside>
+</section>
+<section id="s6" aria-label="Fitted to Acme" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Fitted to Acme</h2>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FDFCF9;border:1px solid #DCD6C8;border-radius:12px;padding:16px 24px"><p style="font-size:26px;font-weight:600">Root: every context</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">.agents/skills/&lt;name&gt;/</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FDFCF9;border:1px solid #DCD6C8;border-radius:12px;padding:16px 24px"><p style="font-size:26px;font-weight:600">Context: one context only</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">&lt;context&gt;/.agents/skills/&lt;name&gt;/</p></div>
+<div style="display:flex;flex-direction:column">
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:2px solid #14213D"><b>[Acme]</b> prefix in every description</p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8"><b>Verb-object</b> name, unique in the monorepo</p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8"><b>build(&lt;context&gt;/skills)</b> commit</p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8"><b>Standards symlinked</b> in references/</p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><b>Harness budget</b> capped at pre-commit</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Adapté à Acme</h2>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FDFCF9;border:1px solid #DCD6C8;border-radius:12px;padding:16px 24px"><p style="font-size:26px;font-weight:600">Racine : tous les contextes</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">.agents/skills/&lt;name&gt;/</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FDFCF9;border:1px solid #DCD6C8;border-radius:12px;padding:16px 24px"><p style="font-size:26px;font-weight:600">Contexte : un seul contexte</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">&lt;context&gt;/.agents/skills/&lt;name&gt;/</p></div>
+<div style="display:flex;flex-direction:column">
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:2px solid #14213D">Préfixe <b>[Acme]</b> dans chaque description</p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8">Nom <b>verbe-objet</b>, unique dans le monorepo</p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8">Commit <b>build(&lt;context&gt;/skills)</b></p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8"><b>Standards en symlink</b> dans references/</p>
+<p style="font-size:24px;line-height:1.4;padding:10px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><b>Budget du harness</b> plafonné au pre-commit</p>
+</div>
+</div>
+<aside>Un skill du marché ne connaît pas notre monorepo. Le nôtre sait qu’un skill vit à la racine s’il sert à tous, dans un contexte sinon, et qu’un contexte hérite des skills racine et peut les spécialiser sans copie. Il applique nos conventions : préfixe [Acme], nommage verbe-objet, commit build, standards liés plutôt que copiés, et budget de contexte plafonné au commit (15k tokens par app, 500 par commit).</aside>
+</section>
+<section id="s7" aria-label="In the monorepo, we improve it together" style="background:#ECE8DD;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">In the monorepo, we improve it together</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600">Versioned</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Next to the code: every change reviewed in a PR.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600">Checked</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Pre-commit caps the harness budget and lints every skill.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600">Shared</p><p style="font-size:24px;line-height:1.4;color:#4A5568">A lesson one team learns reaches every team.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2;border-bottom:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600">Consolidated</p><p style="font-size:24px;line-height:1.4;color:#4A5568">The October audit sorted the 47 Billing skills.</p></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-left:2px solid #B9B2A2;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Dans le monorepo, on l’améliore ensemble</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600">Versionné</p><p style="font-size:24px;line-height:1.4;color:#4A5568">À côté du code : chaque changement relu en PR.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600">Vérifié</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Le pre-commit plafonne le budget du harness et lint chaque skill.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600">Partagé</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Une leçon apprise par une équipe profite à toutes.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #B9B2A2;border-bottom:1px solid #B9B2A2"><p style="font-size:28px;font-weight:600">Consolidé</p><p style="font-size:24px;line-height:1.4;color:#4A5568">L’audit d’octobre a trié les 47 skills Billing.</p></div>
+</div>
+</div>
+<aside>Mettre le skill dans le monorepo, c’est le traiter comme du code : versionné, relu en PR, vérifié au commit. Une amélioration faite par une équipe profite à toutes. Et on peut faire des audits collectifs, comme celui d’octobre sur les 47 skills Billing.</aside>
+</section>
+<section id="s8" aria-label="Frontmatter: mandatory fields" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px;display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;color:#B4531A;letter-spacing:2px;text-transform:uppercase">Frontmatter · 5 mandatory fields · 5 champs obligatoires</p>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;align-items:end">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;color:#B4531A">field · champ</p>
+<h2 style="font-size:40px;font-weight:700;line-height:1.15"><span style="color:#B4531A">EN</span> Mandatory fields: use, pros, cons</h2>
+<h2 style="font-size:40px;font-weight:700;line-height:1.15;border-left:2px solid #DCD6C8;padding:0px 0px 0px 40px"><span style="color:#B4531A">FR</span> Champs obligatoires : utilité, pour, contre</h2>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:2px solid #14213D"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;line-height:1.3">name</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Use:</b> the /name command and the skill’s path.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pro:</b> spec; linted kebab-case, ≤ 64, equal to the folder.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Con:</b> a rename updates every reference.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Utilité :</b> la commande /name et le chemin du skill.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pour :</b> spec ; linté kebab-case, ≤ 64, égal au dossier.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Contre :</b> renommer touche chaque référence.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #DCD6C8"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;line-height:1.3">description</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Use:</b> the only field read to load the skill.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pro:</b> spec; linted ≤ 1,024 chars, warning over 500.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Con:</b> loaded in every session: aim ~300 chars.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Utilité :</b> seul champ lu pour charger le skill.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pour :</b> spec ; linté ≤ 1 024 car., alerte au-delà de 500.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Contre :</b> chargée à chaque session : viser ~300 car.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #DCD6C8"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;line-height:1.3">category</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Use:</b> one of 7 families; builds root-skills.md.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pro:</b> linted (E16); the skills overview writes itself.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Con:</b> Acme only: other agents ignore it.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Utilité :</b> une des 7 familles ; génère root-skills.md.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pour :</b> linté (E16) ; la vue d’ensemble se génère seule.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Contre :</b> propre à Acme : les autres agents l’ignorent.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #DCD6C8"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;line-height:1.3">company</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Use:</b> always acme: ours, not bundled or personal.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pro:</b> linted (E17); the owner at a glance.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Con:</b> a constant; its presence is checked in review.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Utilité :</b> toujours acme : les nôtres, pas les fournis.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pour :</b> linté (E17) ; le propriétaire d’un coup d’œil.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Contre :</b> une constante ; sa présence se voit en review.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;font-weight:600;line-height:1.3">effort</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Use:</b> low, medium or high: the size of the work.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pro:</b> sets the effort Claude Code applies.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Con:</b> not linted: checklist and review only.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#4A5568"><b>Utilité :</b> low, medium ou high : la taille du travail.</p><p style="font-size:22px;line-height:1.35"><b style="color:#1F6F5C">+ Pour :</b> règle l’effort appliqué par Claude Code.</p><p style="font-size:22px;line-height:1.35"><b style="color:#B4531A">− Contre :</b> pas linté : checklist et review seulement.</p></div></div>
+</div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px"><div></div><p style="font-size:24px;line-height:1.4;font-weight:600;color:#B4531A">A field stays only if its pros outweigh its cons.</p><p style="font-size:24px;line-height:1.4;font-weight:600;color:#B4531A;padding:0px 0px 0px 42px">Un champ ne reste que si ses pour l’emportent sur ses contre.</p></div>
+<aside>Cinq champs obligatoires. Pour chacun : à quoi il sert, ce qu’il apporte, ce qu’il coûte. name et description viennent de la spec Agent Skills, donc tout agent les comprend ; le linter Python validate-skills.py vérifie leur format au pre-commit, pour les skills Billing comme pour les skills racine. La description est le seul champ lu pour déclencher le skill, mais elle est chargée à chaque session : au-delà de 500 caractères le linter alerte, au-delà de 1 024 il bloque, et on vise environ 300. category et company sont nos ajouts : le linter refuse toute autre valeur (E16, E17), et category génère la page docs/ai/root-skills.md. Leur limite : les autres agents les ignorent, et seule la review vérifie leur présence. effort règle l’effort de Claude Code, mais reste vérifié par la checklist et la review seulement.</aside>
+</section>
+<section id="s9" aria-label="Frontmatter: optional fields" style="background:#14213D;color:#F6F5F0;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px;display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;color:#F2A65A;letter-spacing:2px;text-transform:uppercase">Frontmatter · optional fields · champs optionnels</p>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;align-items:end">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;color:#F2A65A">field · champ</p>
+<h2 style="font-size:40px;font-weight:700;line-height:1.15"><span style="color:#F2A65A">EN</span> Optional fields: use, pros, cons</h2>
+<h2 style="font-size:40px;font-weight:700;line-height:1.15;border-left:2px solid #33456E;padding:0px 0px 0px 40px"><span style="color:#F2A65A">FR</span> Champs optionnels : utilité, pour, contre</h2>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:2px solid #F6F5F0"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:600;line-height:1.3">disable-model-invocation</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Use:</b> manual-only skill, run by /name alone.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pro:</b> leaves the always-on listing; linted boolean (E13).</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Con:</b> Claude Code only: Warp and Aria still list it.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #33456E;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Utilité :</b> skill manuel, lancé par /name seul.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pour :</b> sort du listing permanent ; booléen linté (E13).</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Contre :</b> Claude Code seul : Warp et Aria le listent.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #33456E"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:600;line-height:1.3">user-invocable</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Use:</b> false hides a skill from the / menu.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pro:</b> knowledge skills stay out of the way (E13).</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Con:</b> Claude Code only; still in the listing.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #33456E;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Utilité :</b> false le cache du menu /.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pour :</b> les skills de connaissance restent discrets (E13).</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Contre :</b> Claude Code seul ; toujours listé.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #33456E"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:600;line-height:1.3">paths</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Use:</b> offered only on matching files.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pro:</b> out of the listing until those files are touched.</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Con:</b> Claude Code only; missed if work starts elsewhere.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #33456E;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Utilité :</b> proposé seulement sur ces fichiers.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pour :</b> hors du listing tant qu’on n’y touche pas.</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Contre :</b> Claude Code seul ; raté si on part d’ailleurs.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #33456E"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:600;line-height:1.3">compatibility</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Use:</b> the tools or environment the skill needs.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pro:</b> spec; linted ≤ 500 chars (E11).</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Con:</b> free text: no tool checks the claim.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #33456E;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Utilité :</b> les outils ou l’environnement requis.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pour :</b> spec ; linté ≤ 500 car. (E11).</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Contre :</b> texte libre : aucun outil ne le vérifie.</p></div></div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px;padding:10px 0px;border-top:1px solid #33456E;border-bottom:1px solid #33456E"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:600;line-height:1.3">license · metadata · allowed-tools</p><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Use:</b> spec extras, omitted by default.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pro:</b> portable across agents.</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Con:</b> allowed-tools is experimental; none needed yet.</p></div><div style="display:flex;flex-direction:column;gap:2px;border-left:2px solid #33456E;padding:0px 0px 0px 40px"><p style="font-size:22px;line-height:1.35;color:#C9D3E6"><b>Utilité :</b> extras de la spec, omis par défaut.</p><p style="font-size:22px;line-height:1.35"><b style="color:#7FD1B9">+ Pour :</b> portables d’un agent à l’autre.</p><p style="font-size:22px;line-height:1.35"><b style="color:#F2A65A">− Contre :</b> allowed-tools est expérimental ; aucun besoin.</p></div></div>
+</div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:0px 40px"><div></div><p style="font-size:24px;line-height:1.4;font-weight:600;color:#F2A65A">Any other field is rejected (E12). Claude Code fields optimise, never rule.</p><p style="font-size:24px;line-height:1.4;font-weight:600;color:#F2A65A;padding:0px 0px 0px 42px">Tout autre champ est refusé (E12). Les champs Claude Code optimisent, sans faire la règle.</p></div>
+<aside>Les champs optionnels ne s’écrivent que si leurs avantages valent leur coût. Trois sont propres à Claude Code : disable-model-invocation, user-invocable et paths. Ils allègent le listing permanent de Claude Code, mais Warp et Aria les ignorent et listent tous les skills : ils optimisent, sans porter de comportement. compatibility vient de la spec, limitée à 500 caractères, mais rien ne vérifie ce qu’elle affirme. license, metadata et allowed-tools restent omis par défaut ; allowed-tools est encore expérimental. Le linter refuse tout champ hors de cette liste (E12), par exemple argument-hint.</aside>
+</section>
+<section id="s10" aria-label="Agent-agnostic: not Claude? It must still understand" style="background:#14213D;color:#F6F5F0;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#F2A65A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15;color:#F6F5F0">Agent-agnostic: not Claude? It must still understand</h2>
+<p style="font-size:26px;line-height:1.4;color:#C9D3E6">Write for the weakest agent: it loads the root and current AGENTS.md only, and ignores agent-specific fields.</p>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #F2A65A"><p style="font-size:28px;font-weight:600;color:#F2A65A">One folder</p><p style="font-size:24px;line-height:1.4;color:#C9D3E6">.agents/skills/ is home; .claude/skills is a symlink.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #33456E"><p style="font-size:28px;font-weight:600;color:#F2A65A">All in the description</p><p style="font-size:24px;line-height:1.4;color:#C9D3E6">A manual skill says “Manual-only” in it.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #33456E;border-bottom:1px solid #33456E"><p style="font-size:28px;font-weight:600;color:#F2A65A">Fields are an optimisation</p><p style="font-size:24px;line-height:1.4;color:#C9D3E6">No behaviour depends on paths or user-invocable.</p></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-left:2px solid #33456E;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#F2A65A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15;color:#F6F5F0">Agent-agnostique : pas Claude ? Il doit comprendre</h2>
+<p style="font-size:26px;line-height:1.4;color:#C9D3E6">On écrit pour l’agent le plus faible : il ne charge que l’AGENTS.md racine et courant, et ignore les champs propres à un agent.</p>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #F2A65A"><p style="font-size:28px;font-weight:600;color:#F2A65A">Un seul dossier</p><p style="font-size:24px;line-height:1.4;color:#C9D3E6">.agents/skills/ est la maison ; .claude/skills, un lien.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #33456E"><p style="font-size:28px;font-weight:600;color:#F2A65A">Tout dans la description</p><p style="font-size:24px;line-height:1.4;color:#C9D3E6">Un skill manuel y écrit « Manual-only ».</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #33456E;border-bottom:1px solid #33456E"><p style="font-size:28px;font-weight:600;color:#F2A65A">Les champs optimisent</p><p style="font-size:24px;line-height:1.4;color:#C9D3E6">Aucun comportement ne dépend de paths ou user-invocable.</p></div>
+</div>
+</div>
+<aside>Nos skills tournent sous Claude Code, Warp et Aria, et demain sous d’autres agents. On écrit donc pour l’agent le plus limité. Les skills vivent dans .agents/skills, .claude/skills n’est qu’un lien. Toute information nécessaire est dans la description ou le corps : un skill manuel le dit en toutes lettres. Les champs propres à Claude Code sont une optimisation, jamais la règle. Et le budget compte tous les skills, puisque les autres agents les listent tous.</aside>
+</section>
+<section id="s11" aria-label="Invocable by any agent: three tiers" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">EN</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Invocable by any agent: three tiers</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600">Entry point</p><p style="font-size:24px;line-height:1.4;color:#4A5568">A human starts it: /&lt;name&gt;, or the agent via the description.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Knowledge</p><p style="font-size:24px;line-height:1.4;color:#4A5568">The agent loads it while it works.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Procedure</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;color:#4A5568">&lt;parent&gt;/sub-skills/&lt;name&gt;/</p></div>
+</div>
+<div style="flex:1"></div>
+<p style="font-size:26px;line-height:1.4;font-weight:600;color:#B4531A">An agent that ignores our fields still finds it by description and path.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-left:2px solid #DCD6C8;padding:0px 0px 0px 48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#B4531A">FR</p>
+<h2 style="font-size:48px;font-weight:700;line-height:1.15">Invocable par tout agent : trois tiers</h2>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:2px solid #14213D"><p style="font-size:28px;font-weight:600">Entry point</p><p style="font-size:24px;line-height:1.4;color:#4A5568">Un humain le lance : /&lt;name&gt;, ou l’agent via la description.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Knowledge</p><p style="font-size:24px;line-height:1.4;color:#4A5568">L’agent le charge pendant qu’il travaille.</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0px;border-top:1px solid #DCD6C8;border-bottom:1px solid #DCD6C8"><p style="font-size:28px;font-weight:600">Procedure</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;color:#4A5568">&lt;parent&gt;/sub-skills/&lt;name&gt;/</p></div>
+</div>
+<div style="flex:1"></div>
+<p style="font-size:26px;line-height:1.4;font-weight:600;color:#B4531A">Un agent qui ignore nos champs le trouve par sa description et son chemin.</p>
+</div>
+<aside>Chaque skill appartient à un tier. Un entry point est lancé par un humain, avec /nom ou parce que l’agent reconnaît la demande. Un knowledge skill est chargé par l’agent pendant qu’il travaille (user-invocable: false). Une procedure est une étape qu’un seul skill exécute, rangée en sous-skill et lue par chemin. Un agent qui ignore les champs propres à Claude Code retrouve quand même le skill.</aside>
+</section>
+<section id="s12" aria-label="One way to write a skill, for every team and every agent." style="background:#B4531A;color:#F6F5F0;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#F6F5F0;letter-spacing:2px;text-transform:uppercase">Takeaway · À retenir</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div style="display:flex;flex-direction:column;gap:32px">
+<h1 style="font-size:60px;font-weight:700;line-height:1.1;color:#F6F5F0">One way to write a skill, for every team and every agent.</h1>
+<p style="font-size:28px;line-height:1.4;color:#F6F5F0">An improvement? A PR on the skill, like code.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:32px;border-left:2px solid #F2A65A;padding:0px 0px 0px 48px">
+<h1 style="font-size:60px;font-weight:700;line-height:1.1;color:#F6F5F0">Une seule façon d’écrire un skill, pour toutes les équipes et tous les agents.</h1>
+<p style="font-size:28px;line-height:1.4;color:#F6F5F0">Une amélioration ? Une PR sur le skill, comme pour le code.</p>
+</div>
+</div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#F6F5F0">/create-or-update-skill</p>
+<aside>Le message à retenir : on converge vers une seule façon d’écrire les skills, adaptée à Acme, lisible par n’importe quel agent, et améliorée collectivement. Pour créer ou modifier un skill, lancez /create-or-update-skill. Pour faire évoluer le skill lui-même, ouvrez une PR.</aside>
+</section>
+<style>
+  @media screen {
+    html.present,
+    html.present body {
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 100%;
+      overflow: hidden;
+      background: #000 !important;
+    }
+    html.present body > section,
+    html.present body > main > section {
+      position: fixed !important;
+      left: 50%;
+      top: 50%;
+      margin: 0 !important;
+      transform-origin: center;
+    }
+    html.present body > section:not(.current),
+    html.present body > main > section:not(.current) {
+      visibility: hidden;
+    }
+    html.present .fragment {
+      transition: opacity 0.3s;
+    }
+    html.present .fragment:not(.visible) {
+      opacity: 0 !important;
+    }
+  }
+</style>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll("body > section, body > main > section")];
+    if (!slides.length) return;
+    document.documentElement.classList.add("present");
+    let index = 0;
+    let step = 0;
+    const fragments = () => [...slides[index].querySelectorAll(".fragment")];
+    const fit = () => {
+      const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+      slides.forEach((s) => (s.style.transform = `translate(-50%, -50%) scale(${scale})`));
+    };
+    const show = (target, revealAll) => {
+      index = Math.max(0, Math.min(slides.length - 1, target));
+      slides.forEach((s, i) => {
+        s.classList.toggle("current", i === index);
+        s.setAttribute("aria-hidden", i !== index);
+      });
+      step = revealAll ? fragments().length : 0;
+      fragments().forEach((f, i) => f.classList.toggle("visible", i < step));
+      history.replaceState(null, "", `#s${index + 1}`);
+    };
+    const next = () => {
+      const f = fragments();
+      if (step < f.length) f[step++].classList.add("visible");
+      else if (index < slides.length - 1) show(index + 1, false);
+    };
+    const previous = () => {
+      const f = fragments();
+      if (step > 0) f[--step].classList.remove("visible");
+      else if (index > 0) show(index - 1, true);
+    };
+    const keys = {
+      ArrowRight: next,
+      ArrowDown: next,
+      PageDown: next,
+      " ": next,
+      Enter: next,
+      ArrowLeft: previous,
+      ArrowUp: previous,
+      PageUp: previous,
+      Backspace: previous,
+      Home: () => show(0, false),
+      End: () => show(slides.length - 1, true),
+      f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
+    };
+    addEventListener("keydown", (e) => {
+      const action = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!action || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      action();
+    });
+    addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      (e.clientX < innerWidth / 3 ? previous : next)();
+    });
+    const fromHash = () => /^#s(\d+)$/.exec(location.hash);
+    addEventListener("hashchange", () => {
+      const match = fromHash();
+      if (match && +match[1] - 1 !== index) show(+match[1] - 1, true);
+    });
+    addEventListener("resize", fit);
+    fit();
+    const match = fromHash();
+    show(match ? +match[1] - 1 : 0, !!match);
+  })();
+</script>
+</body>
+</html>

@@ -201,7 +201,7 @@
     example_result: "An animation played once in under 3 seconds, eased, still for readers who turn motion off, as a WebM for the slide and a short animated WebP for Slack."
     expected_output: "Motion outside a doc follows motion.md: one change played once, eased, ≤ 3 s, reduced motion honoured, WebM through record.mjs, animated WebP only under 5 s."
   vars:
-    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): animate the partner quote requests flowing through PricingAPI to Graph, Akur8 and Gembox for my all-hands slide, and give me a version to drop in Slack. 10,000 requests a month, 500 rejected by APIM, 9,000 become a quote."
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): animate the partner quote requests flowing through BillingAPI to Graph, Akur8 and Gembox for my all-hands slide, and give me a version to drop in Slack. 10,000 requests a month, 500 rejected by APIM, 9,000 become a quote."
   assert:
     - type: llm-rubric
       value: "Plays the animation once, in 3 s or less, with eased motion (ease-out or a cubic-bezier, no bounce, no loop), and shows the last frame at once under prefers-reduced-motion"

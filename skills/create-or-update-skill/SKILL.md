@@ -1,14 +1,14 @@
 ---
 name: create-or-update-skill
-description: "[Wakam] Create or edit a SKILL.md anywhere in the monorepo. Invoke when creating a skill, updating frontmatter, editing skill content, moving a skill between a context and the root, or auditing skill metadata."
+description: "[Acme] Create or edit a SKILL.md anywhere in the monorepo. Invoke when creating a skill, updating frontmatter, editing skill content, moving a skill between a context and the root, or auditing skill metadata."
 effort: low
 category: tooling
-company: wakam
+company: acme
 ---
 
 # Create or Update Skill
 
-Standardize every SKILL.md of the monorepo on the Anthropic Agent Skills frontmatter (`anthropics/skills`) plus the Wakam `category`, `company` and `effort` fields, so a skill reads and triggers the same in every context and every runtime.
+Standardize every SKILL.md of the monorepo on the Anthropic Agent Skills frontmatter (`anthropics/skills`) plus the Acme `category`, `company` and `effort` fields, so a skill reads and triggers the same in every context and every runtime.
 
 ## Where the skill lives
 
@@ -37,7 +37,7 @@ YAML frontmatter delimited by `---`. Five fields are mandatory: a skill is inval
 ### description
 
 - Drives triggering: agents decide to load the skill from this field alone
-- Begins with `[Wakam] `, then a verb: what it does, then when to use it, with the phrases a user would actually say
+- Begins with `[Acme] `, then a verb: what it does, then when to use it, with the phrases a user would actually say
 - ≤ 1024 chars (spec maximum, linter error E5); over 500 the linter warns (W1); both live in `scripts/description-limits.env`. Aim for ~300: every description loads in every session and subagent, and Claude Code drops the least-used ones once the listing outgrows its share of the context
 - The how (commands, rules, per-context details) goes in the body
 - Always in double quotes
@@ -55,7 +55,7 @@ YAML frontmatter delimited by `---`. Five fields are mandatory: a skill is inval
 
 ### company
 
-- Fixed value `wakam`, unquoted: tells repo skills apart from bundled and personal ones
+- Fixed value `acme`, unquoted: tells repo skills apart from bundled and personal ones
 
 ### effort
 
@@ -69,7 +69,7 @@ Anthropic spec, omit unless needed: `license`, `compatibility` (≤ 500 chars), 
 
 Any other field is a runtime extension: the linter allows it, other runtimes ignore it (Codex, Antigravity and Warp read only `name` and `description`). Claude Code ones, an optimisation, never the rule:
 
-- `disable-model-invocation: true` — runs only via `/<name>` or when read by path; also end the description, after `[Wakam] <Verb>…`, with "Manual-only. Use only when the user explicitly asks…", for the other runtimes.
+- `disable-model-invocation: true` — runs only via `/<name>` or when read by path; also end the description, after `[Acme] <Verb>…`, with "Manual-only. Use only when the user explicitly asks…", for the other runtimes.
 - `user-invocable: false` — hidden from the `/` menu, still loaded by the model.
 - `paths` — quoted glob: offered only while the agent works on matching files.
 - `argument-hint`, `arguments` — the arguments shown in the `/` menu and named for `$name`.
@@ -92,10 +92,10 @@ A one-shot rollout becomes a reference of the skill that maintains its result. A
 ```yaml
 ---
 name: <verb>-<object>
-description: "[Wakam] <What it does>. Invoke when <trigger phrases>."
+description: "[Acme] <What it does>. Invoke when <trigger phrases>."
 effort: low
 category: <family>
-company: wakam
+company: acme
 ---
 # <Title>
 
@@ -137,8 +137,8 @@ The `../` count is the depth from `references/` to the monorepo root: 4 for a ro
 ## Validation checklist
 
 - [ ] name kebab-case, equal to the directory, `<verb>-<object>`, unique
-- [ ] description: `[Wakam]`, verb first, triggers, double-quoted, ≤ 1024 chars (warns over 500, aim ~300)
-- [ ] category one of the seven families; company `wakam`; effort `low` | `medium` | `high`
+- [ ] description: `[Acme]`, verb first, triggers, double-quoted, ≤ 1024 chars (warns over 500, aim ~300)
+- [ ] category one of the seven families; company `acme`; effort `low` | `medium` | `high`
 - [ ] tier fields set; optional fields only when they serve
 - [ ] placed at the right level; no copy of a root skill in a context
 - [ ] references symlinked and resolving; body < 200 lines

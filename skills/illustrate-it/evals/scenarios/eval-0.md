@@ -4,10 +4,10 @@ The branch is ready and the user asks: "write the PR description, with a diagram
 
 Diff summary:
 
-- `PricingApi/Tariffs/TariffReader.cs` (modified): reads `IDistributedCache` (Redis) first; on a miss, reads Cosmos DB
+- `BillingApi/Tariffs/TariffReader.cs` (modified): reads `IDistributedCache` (Redis) first; on a miss, reads Cosmos DB
   container `tariffs`, then writes the entry back to Redis with a 1-hour TTL.
-- `PricingApi/Program.cs` (modified): registers `AddStackExchangeRedisCache` with the connection string from
+- `BillingApi/Program.cs` (modified): registers `AddStackExchangeRedisCache` with the connection string from
   configuration key `Redis:ConnectionString`.
-- `PricingApi.Tests/Tariffs/TariffReaderTests.cs` (added): hit, miss and refill tests.
+- `BillingApi.Tests/Tariffs/TariffReaderTests.cs` (added): hit, miss and refill tests.
 
 Before the change, every quote request (`POST /quotes`, through APIM) read Cosmos DB directly.

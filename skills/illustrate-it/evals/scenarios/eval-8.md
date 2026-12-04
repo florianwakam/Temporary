@@ -3,7 +3,7 @@
 The user is writing `docs/quotes/README.md` for new partners and asks: "show what a quote request is made of, part by
 part, with what each part does".
 
-What the code says (`PricingApi/Quotes/QuoteRequest.cs`):
+What the code says (`BillingApi/Quotes/QuoteRequest.cs`):
 
 - `partnerCode`: identifies the partner; APIM checks it against the subscription key.
 - `product`: the product to price (`device`, `travel`, `rental`).

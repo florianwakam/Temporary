@@ -1,9 +1,9 @@
 ---
 name: illustrate-it
-description: "[Wakam] Illustrate anything for a doc, a PR, a website, an icon or a slide: architecture, workflow, sequence, states, chart, Sankey diagram, mechanism, anatomy, 3D scene of an object or a place, screen recording of a bug. Mermaid, SVG, WebP or WebM picked by destination, accessible, linted and rendered. Invoke on: draw, illustrate, diagram, schéma, chart, graphique, Sankey, graphe de flux, 3D, icon, visuel, how it works."
+description: "[Acme] Illustrate anything for a doc, a PR, a website, an icon or a slide: architecture, workflow, sequence, states, chart, Sankey diagram, mechanism, anatomy, 3D scene of an object or a place, screen recording of a bug. Mermaid, SVG, WebP or WebM picked by destination, accessible, linted and rendered. Invoke on: draw, illustrate, diagram, schéma, chart, graphique, Sankey, graphe de flux, 3D, icon, visuel, how it works."
 effort: medium
 category: tooling
-company: wakam
+company: acme
 ---
 
 # Illustrate it
@@ -36,7 +36,7 @@ Infer the destination and the format from the request and the file at hand. A do
 | A named notation: UML class or use case, Merise MCD or MCT, Event Modeling? | `classDiagram`, `erDiagram` with `(min,max)`, `flowchart` | `modelling.md` |
 | What happened when? Which option wins? | `timeline`, `gantt` / `quadrantChart` | `time-and-tradeoffs.md` |
 | What do the numbers say? | A table, then one chart: a `chart.mjs` spec, or a quick `xychart-beta`; never `pie` or `sankey-beta` | `chart.md`, specs in `charts/` |
-| Where does the volume go? What adds up to the total? | Sankey diagram: sources on the left, the width is the amount (`chart.mjs` `sankey` spec) | `chart.md`, `charts/quote-pricing-flow.json` |
+| Where does the volume go? What adds up to the total? | Sankey diagram: sources on the left, the width is the amount (`chart.mjs` `sankey` spec) | `chart.md`, `charts/quote-billing-flow.json` |
 | What is it made of, what does each part do? | Anatomy: the object once, numbered callouts (SVG) | `mechanism.md` |
 | How does it work inside, stage by stage? | Small multiples: one panel per stage, only the moving part changes (SVG) | `mechanism.md` |
 | What does this thing or place look like? | 3D scene: a few solids, numbered callouts (`scene.mjs` → SVG, WebP) | `scene.md` |
@@ -48,7 +48,7 @@ Read only the template file you need. For `gitGraph`, use the Mermaid syntax uns
 ## 3. Budget the complexity
 
 - 5–12 nodes, 15 at most; 3–9 callouts on an anatomy, 3–6 panels on a cycle. Above that, draw an overview plus one detail diagram per area. Keep one abstraction level per diagram.
-- At most 4 words per label line and 2 lines per label: `PricingAPI<br/>.NET 10`. GitHub paints labels wider than it sized their box, so a longer line spills out or is cut. Edge labels can also wrap.
+- At most 4 words per label line and 2 lines per label: `BillingAPI<br/>.NET 10`. GitHub paints labels wider than it sized their box, so a longer line spills out or is cut. Edge labels can also wrap.
 - Fit a ~900 px column: at most ~6 nodes per row. Wider than that, wrap into a second row, split the diagram, or move the detail to the caption. Never break a `subgraph` boundary to save width.
 - Fit one screen: a flowchart or state diagram taller than 900 px stays at most 1.5 times as tall as it is wide (`render.sh` fails it). A tall `TD` ladder becomes `LR`, a gate chain, or two diagrams.
 - A diamond holds a question of at most 3 words: it grows with the square of its label. Three or more checks that end in the same exit are a gate chain, a numbered `subgraph` with one `all pass` and one `any fails` edge, never a ladder of diamonds whose `no` edges all cross to one node (`flowchart.md`).
@@ -110,7 +110,7 @@ An SVG skips step 1: preview it with `scripts/preview-svg.mjs` (`references/svg.
 
 ## 7. Keep it maintainable
 
-- Descriptive ids (`pricingApi`, not `A`), never a keyword: `graph`, `end`, `subgraph`, `style`, `class` break the parser (use `msGraph`). Quote labels that hold punctuation: `-->|"reads (hit)"|`.
+- Descriptive ids (`billingApi`, not `A`), never a keyword: `graph`, `end`, `subgraph`, `style`, `class` break the parser (use `msGraph`). Quote labels that hold punctuation: `-->|"reads (hit)"|`.
 - `<br/>` is safe; `<small>`, `<b>`, `<i>` and `fa:` icons are not: GitHub sizes a `<small>` line small but paints it full size.
 - `render.sh` pins the Mermaid version and settings GitHub renders with: ELK layout and the `neo` look, whose soft node shadow is GitHub's, not yours. GitHub ignores icon packs. Check beta types (`architecture-beta`, `block-beta`) on the rendered PR before relying on them.
 - A diagram ships in the doc change it serves (`docs(<scope>): …`).

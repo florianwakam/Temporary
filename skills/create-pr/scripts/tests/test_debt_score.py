@@ -77,8 +77,8 @@ class DebtScoreTest(unittest.TestCase):
         self.assertEqual(len(score(diff("tests/t.txt", *lines)).findings), len(lines))
 
     def test_given_a_markdown_or_generated_file_when_scored_then_it_is_skipped(self):
-        text = diff("Pricing/.agents/skills/x/SKILL.md", "+- a TODO tag costs two points") + diff(
-            "Pricing/.agents/harness-budget.baseline", "+# TODO"
+        text = diff("Billing/.agents/skills/x/SKILL.md", "+- a TODO tag costs two points") + diff(
+            "Billing/.agents/harness-budget.baseline", "+# TODO"
         ) + diff("package-lock.json", "+  // TODO")
         self.assertEqual(score(text).findings, [])
 
@@ -202,14 +202,14 @@ class DebtScoreTest(unittest.TestCase):
         self.assertEqual(score(diff("src/Quote.Tests/FixtureBase.cs", "+public abstract class FixtureBase")).findings, [])
 
     def test_given_a_public_type_in_shared_code_when_scored_then_it_is_accidental_debt_across_projects(self):
-        for path in ("src/Common/Clock.cs", "src/Wakam.Pricer.Shared/Clock.cs"):
+        for path in ("src/Common/Clock.cs", "src/Acme.Pricer.Shared/Clock.cs"):
             with self.subTest(path=path):
                 result = score(diff(path, "+public static class Clock"))
                 self.assertEqual([(f.kind, f.scope) for f in result.findings], [("shared-code", "projects")])
                 self.assertEqual(result.value, 5)
 
     def test_given_shared_code_with_an_owner_added_in_the_diff_when_scored_then_it_is_mitigated(self):
-        text = diff("src/Common/Clock.cs", "+public static class Clock") + diff(".github/CODEOWNERS", "+/src/Common/ @wakam/pricing")
+        text = diff("src/Common/Clock.cs", "+public static class Clock") + diff(".github/CODEOWNERS", "+/src/Common/ @acme/billing")
         self.assertEqual([f.kind for f in score(text).findings], ["mitigated"])
 
     def test_given_a_helper_type_when_scored_then_it_is_accidental_debt_in_one_module(self):

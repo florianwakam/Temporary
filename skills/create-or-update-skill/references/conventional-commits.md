@@ -74,7 +74,7 @@ __People Perspective:__
 * __build__ — Changes to the system used to develop and build the software, not to what runs for the user: build configuration, analyzers, formatters, git hooks, dependency-management setup, AI agent configuration and skills (`AGENTS.md`, `.agents/skills/`). Dependency version bumps are `chore`, not `build`.
 * __ci__ — Changes to CI/CD configuration files and scripts.
 * __ops__ — Operational changes: infrastructure, deployment, monitoring, backup, recovery.
-* __chore__ — Miscellaneous maintenance that fits no other type. Includes dependency and toolchain version bumps, Renovate or manual (`chore(wakamapi/deps): update dependency wolverinefx to v6`).
+* __chore__ — Miscellaneous maintenance that fits no other type. Includes dependency and toolchain version bumps, Renovate or manual (`chore(acmeapi/deps): update dependency wolverinefx to v6`).
 * __revert__ — Reverts a previous commit.
 
 #### `build` vs `chore`
@@ -89,7 +89,7 @@ Scope provides additional contextual information about the area of change. It is
 
 Examples:
 * `feat(auth): add OAuth integration`
-* `fix(pricing): correct premium calculation`
+* `fix(billing): correct premium calculation`
 * `ci(docker): update base image`
 * `feat(portfolio-monitoring): assess a partner`
 
@@ -102,22 +102,22 @@ Two separators are used with distinct, complementary meanings:
 
 | Pattern | Meaning | Example |
 |---|---|---|
-| `(context/area)` | One area inside one context | `feat(pricingapi/commissions): ...` |
-| `(context1,context2/area)` | Same area across multiple contexts | `feat(pricingapi,wakamapi/commissions): ...` |
-| `(context/area1,area2)` | Multiple areas inside one context | `feat(pricingapi/commissions,taxes): ...` |
+| `(context/area)` | One area inside one context | `feat(billingapi/commissions): ...` |
+| `(context1,context2/area)` | Same area across multiple contexts | `feat(billingapi,acmeapi/commissions): ...` |
+| `(context/area1,area2)` | Multiple areas inside one context | `feat(billingapi/commissions,taxes): ...` |
 
 ```
-# Feature on commissions within the pricingapi context
-feat(pricingapi/commissions): add sliding scale support
+# Feature on commissions within the billingapi context
+feat(billingapi/commissions): add sliding scale support
 
-# Same feature spanning pricingapi and wakamapi contexts
-feat(pricingapi,wakamapi/commissions): align commission model
+# Same feature spanning billingapi and acmeapi contexts
+feat(billingapi,acmeapi/commissions): align commission model
 
-# Feature touching both commissions and taxes within pricingapi
-feat(pricingapi/commissions,taxes): harmonize rate application
+# Feature touching both commissions and taxes within billingapi
+feat(billingapi/commissions,taxes): harmonize rate application
 ```
 
-> **Recommended**: Prefix the scope with the application context (e.g. `pricingapi`, `wakamapi`) to make cross-team impact immediately visible — especially valuable in a monorepo. This is not mandatory; omit it when the context is obvious or the change is truly cross-cutting.
+> **Recommended**: Prefix the scope with the application context (e.g. `billingapi`, `acmeapi`) to make cross-team impact immediately visible — especially valuable in a monorepo. This is not mandatory; omit it when the context is obvious or the change is truly cross-cutting.
 >
 > **Note**: Scope is for human readability only — no tool in our stack currently parses or enforces it. AI tools (Warp, Copilot, etc.) and automated tools like Renovate may not follow this convention when generating commit messages; correct them when reviewing.
 
@@ -127,7 +127,7 @@ Breaking changes MUST be indicated by:
 
 * Adding `!` after type/scope, and **always after the scope parentheses** when a scope is present:
   * Without scope: `feat!: remove deprecated API endpoint`
-  * With scope: `feat(wakamapi,auth)!: remove deprecated API endpoint`
+  * With scope: `feat(acmeapi,auth)!: remove deprecated API endpoint`
 * Including `BREAKING CHANGE:` footer with description
 
 > **`!` placement rule**: `!` is the last element before `:`. `feat!(scope):` is **incorrect** — the correct form is `feat(scope)!:`.
@@ -381,7 +381,7 @@ Comments: —
 
 ### Revision 2026-03-11 — Build type clarification for AI tooling — Approved on 2026-03-12
 
-Comments: Approved in JeuDev (2026-03-12) by Software Engineers and Platform Engineers.
+Comments: Approved in Engineering (2026-03-12) by Software Engineers and Platform Engineers.
 
 | Approved By                  |
 |------------------------------|

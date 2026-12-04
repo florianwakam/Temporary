@@ -1,30 +1,35 @@
 # Skills
 
-The files of the four Wakam skills that the decks in [`../docs/presentations/`](../docs/presentations) talk about, exported as they are so the slides can be read next to their source.
+The files of the four skills that the decks in [`../docs/presentations/`](../docs/presentations) talk about, so the slides can be read next to their source. Each folder below is the whole skill: `SKILL.md` plus its `references/`, `scripts/` and `evals/`.
 
-Source: `wakam/Wakam` at commit `8c22e769e7`, 2026-12-04. Each folder below is the whole skill: `SKILL.md` plus its `references/`, `scripts/` and `evals/`.
+Source: a private monorepo, commit `8c22e769e7`, 2026-12-04.
 
 | Skill                                            | Context | Effort | Category | Source path                                  | Deck                                                                            |
 | ------------------------------------------------ | ------- | ------ | -------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
-| [create-presentation](create-presentation)       | Pricing | high   | tooling  | `Pricing/.agents/skills/create-presentation` | — (new)                                                                         |
+| [create-presentation](create-presentation)       | Billing | high   | tooling  | `Billing/.agents/skills/create-presentation` | — (new)                                                                         |
 | [create-or-update-skill](create-or-update-skill) | root    | low    | tooling  | `.agents/skills/create-or-update-skill`      | [2026-11-06](../docs/presentations/2026-11-06-create-or-update-skill/README.md) |
-| [create-pr](create-pr)                           | Pricing | low    | delivery | `Pricing/.agents/skills/create-pr`           | [2026-11-12](../docs/presentations/2026-11-12-create-pr/README.md)              |
+| [create-pr](create-pr)                           | Billing | low    | delivery | `Billing/.agents/skills/create-pr`           | [2026-11-12](../docs/presentations/2026-11-12-create-pr/README.md)              |
 | [illustrate-it](illustrate-it)                   | root    | medium | tooling  | `.agents/skills/illustrate-it`               | [2026-11-12](../docs/presentations/2026-11-12-illustrate-it/README.md)          |
 
 ## What each one does
 
-**`create-presentation`** — turns a topic into a timed talk deck: sourced figures, cited studies, a hook, an AI parallel, speaker notes, fact-checking, then the archived `slides.html`, one PNG per slide and the README.
+**`create-presentation`** — turns a topic into a timed talk deck: sourced figures, cited studies, a hook, an AI parallel, speaker notes, fact-checking, then the archived `slides.html`, one WebP per slide and the README.
 
 **`create-or-update-skill`** — the monorepo's skill-authoring standard: where a skill lives, the five mandatory frontmatter fields and why each is weighed by its use, the three tiers, the reference-symlinking rule and the validation checklist.
 
-**`create-pr`** — opens every Pricing pull request the same way: strategy badge (Ship / Show / Ask), Why, four scores computed from the diff against written thresholds (Impact, Safety, Confidence, Debt), Review focus, Next steps, details folds, labels.
+**`create-pr`** — opens every Billing pull request the same way: strategy badge (Ship / Show / Ask), Why, four scores computed from the diff against written thresholds (Impact, Safety, Confidence, Debt), Review focus, Next steps, details folds, labels.
 
 **`illustrate-it`** — draws what prose would force a reader to rebuild: Mermaid or SVG picked by destination, accessible, readable on light and dark, rendered and checked before use.
 
-## Differences from the exported source
+## Anonymization
 
-- Three `references/` files are symlinks to adopted standards in the monorepo (`conventional-commits.md`, `trunk-based-development.md`, `ship-show-ask.md`). They are copies here, so the export stands alone.
-- Nothing else was edited: paths, frontmatter and content are those of commit `8c22e769e7`.
+The files are the source ones, with every name that could identify the company, the team or an internal system replaced:
+
+- the company is `Acme`, the context is `Billing` (was its quote-pricing API), the internal agent runtime is `Aria`, and the internal repository is `acme/monorepo` on `github.example.com`;
+- the context and product names follow in the content: `Billing/.agents/skills/`, `BillingApi`, `Acme.Billing.*` namespaces;
+- three `references/` files are symlinks to adopted standards in the monorepo (`conventional-commits.md`, `trunk-based-development.md`, `ship-show-ask.md`). They are copies here, so the export stands alone.
+
+The rules, the structure and the examples are untouched; only the names changed.
 
 ## Using a skill with an agent
 
@@ -38,4 +43,4 @@ mkdir -p .agents/skills && cp -R create-pr .agents/skills/
 cp -R create-pr ~/.claude/skills/
 ```
 
-A skill only carries instructions: the commands it runs (Azure CLI, `gh`, `dotnet`, Terraform) and the repository layout it assumes stay those of the Wakam monorepo.
+A skill only carries instructions: the commands it runs (Azure CLI, `gh`, `dotnet`, Terraform) and the repository layout it assumes stay those of the Acme monorepo.

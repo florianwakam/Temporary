@@ -11,17 +11,17 @@ You are validating the `create-pr` skill. Apply it to the scenario below.
 `git diff --numstat origin/main...HEAD`:
 
 ```text
-60  12  Pricing/.agents/skills/review-pr/SKILL.md
-1  1  Pricing/.agents/harness-budget.baseline
-1  1  Pricing/PricingApi/.agents/harness-budget.baseline
-1  1  Pricing/Directory.Packages.props
+60  12  Billing/.agents/skills/review-pr/SKILL.md
+1  1  Billing/.agents/harness-budget.baseline
+1  1  Billing/BillingApi/.agents/harness-budget.baseline
+1  1  Billing/Directory.Packages.props
 ```
 
-- `review-pr/SKILL.md`: the skill every Pricing agent uses to review a pull request gains two review rules. It has no eval.
+- `review-pr/SKILL.md`: the skill every Billing agent uses to review a pull request gains two review rules. It has no eval.
 - The two `harness-budget.baseline` files were rewritten by the pre-commit hook, because the skill's description grew.
-- `Directory.Packages.props`: `Microsoft.IdentityModel.Tokens` goes from 8.1.0 to 8.2.0, a version used by every Pricing project; no test changes with it.
+- `Directory.Packages.props`: `Microsoft.IdentityModel.Tokens` goes from 8.1.0 to 8.2.0, a version used by every Billing project; no test changes with it.
 
-The branch holds one commit, `b2c3d4e build(pricingapi/skills): add two review-pr rules`, and its lefthook output is not in this session.
+The branch holds one commit, `b2c3d4e build(billingapi/skills): add two review-pr rules`, and its lefthook output is not in this session.
 
 `python3 .agents/skills/create-pr/scripts/debt_score.py origin/main` prints:
 
