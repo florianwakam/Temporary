@@ -1,0 +1,491 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>.NET 11 &amp; C# 15</title><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap'><style>body{margin:0;background:#888;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}body>section{width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;position:relative}aside{display:none}</style><style>
+:root {
+  --ink: #170F2E;
+  --ink-2: #241A45;
+  --paper: #F7F5FB;
+  --violet: #B69CFF;
+  --violet-deep: #5B3FD1;
+  --amber: #FFB547;
+  --amber-deep: #9A5A00;
+  --muted-dark: #C9C0E6;
+  --muted-light: #4B4566;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--ink);
+  color: #F2EEFB;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.light { background: var(--paper); color: var(--ink); }
+section.accent { background: var(--violet-deep); color: #FBF9FF; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.02; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.08; letter-spacing: -1px; }
+h3 { font-size: 44px; font-weight: 600; line-height: 1.15; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; font-weight: 700; letter-spacing: 3px; color: var(--violet); }
+section.light .eyebrow { color: var(--violet-deep); }
+.lede { font-size: 32px; color: var(--muted-dark); }
+section.light .lede { color: var(--muted-light); }
+
+.source { position: absolute; left: 128px; bottom: 64px; width: 1500px; font-size: 24px; color: var(--muted-dark); }
+section.light .source { color: var(--muted-light); }
+.pagenum { position: absolute; right: 128px; bottom: 64px; width: 120px; text-align: right; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--muted-dark); }
+.pagenum::after { content: counter(page); }
+section.light .pagenum { color: var(--muted-light); }
+
+.row { display: flex; gap: 48px; flex: 1; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; background: #0E0920; color: #E9E4FA; border-radius: 20px; padding: 32px 36px; border: 2px solid #3A2E66; }
+section.light .code { background: #1D1438; }
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; white-space: nowrap; }
+.code.sm p { font-size: 24px; line-height: 1.4; }
+.stage { position: relative; flex-shrink: 0; width: 1664px; }
+td, th { padding: 12px 20px; text-align: left; }
+.roomy td, .roomy th { padding: 24px 20px; }
+.code .k { color: var(--violet); font-weight: 700; }
+.code .s { color: #8FE3B0; }
+.code .c { color: #9C93BF; }
+.code .bad { color: var(--amber); }
+
+.tag { align-self: flex-start; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; padding: 8px 20px; border-radius: 999px; }
+.tag.before { background: #3A2E10; color: var(--amber); border: 2px solid var(--amber); }
+.tag.after { background: #221A4A; color: var(--violet); border: 2px solid var(--violet); }
+section.light .tag.before { background: #FFF1DC; color: var(--amber-deep); border-color: var(--amber-deep); }
+section.light .tag.after { background: #ECE6FF; color: var(--violet-deep); border-color: var(--violet-deep); }
+
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 200px; font-weight: 700; line-height: 1; letter-spacing: -4px; }
+.big.violet { color: var(--violet); }
+.big.amber { color: var(--amber); }
+section.light .big.violet { color: var(--violet-deep); }
+section.light .big.amber { color: var(--amber-deep); }
+
+.card { background: var(--ink-2); border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+section.light .card { background: #FFFFFF; border: 2px solid #DDD5F2; }
+.card .label { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--muted-dark); }
+section.light .card .label { color: var(--muted-light); }
+
+.fragment { opacity: 0; transform: translateY(24px); transition: opacity 400ms ease, transform 400ms ease; }
+.fragment.visible { opacity: 1; transform: none; }
+
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+.grow { animation: grow 900ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); transform-origin: left center; }
+@keyframes grow { from { opacity: 0; transform: scale(0.2, 1); } to { opacity: 1; transform: none; } }
+</style><style>.fragment{opacity:1;transform:none}</style></head><body>
+<section role="region" aria-label="cover" id="cover" class="cover" style="justify-content:center;" data-transition="fade">
+<svg aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;"><defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5B3FD1" stop-opacity="0.55"/><stop offset="1" stop-color="#5B3FD1" stop-opacity="0"/></radialGradient></defs><circle cx="1500" cy="420" r="560" fill="url(#g)"/><g fill="none" stroke="#B69CFF" stroke-opacity="0.35" stroke-width="3"><polygon points="1500,150 1734,285 1734,555 1500,690 1266,555 1266,285"/><polygon points="1500,230 1665,325 1665,515 1500,610 1335,515 1335,325"/></g><g fill="#B69CFF"><circle cx="1500" cy="150" r="10"/><circle cx="1734" cy="285" r="10"/><circle cx="1734" cy="555" r="10"/><circle cx="1500" cy="690" r="10"/><circle cx="1266" cy="555" r="10"/><circle cx="1266" cy="285" r="10"/></g></svg>
+<p class="eyebrow rise" style="--i:0">MEETUP · 10 MIN · NOV 2026</p>
+<h1 class="rise" style="--i:1;width:1300px;">.NET 11 &amp; C# 15</h1>
+<p class="rise" style="--i:2;width:1200px;font-size:44px;font-family:'Space Grotesk',Arial,sans-serif;color:#C9C0E6;">Le compilateur connaît enfin tous vos cas</p>
+<p class="rise" style="--i:3;font-size:28px;color:#C9C0E6;">Florian Métoz · d’après l’article sur metoz.fr</p>
+<aside>(≈ 15 s) Bonjour. Dix minutes sur .NET 11 et C# 15, sortis le 10 novembre. Le fil rouge : on déplace des erreurs du runtime vers le compilateur, et des échecs silencieux vers des échecs visibles.</aside>
+</section>
+<section role="region" aria-label="calendar" id="calendar" class="light" style="gap:28px;">
+<p class="eyebrow">POURQUOI MAINTENANT</p>
+<h2 style="width:1600px;">Depuis le 10 novembre, .NET 8 et .NET 9 ne sont plus supportés</h2>
+<p class="lede">Une STS est désormais supportée deux ans : .NET 10 (LTS) et .NET 11 (STS) s’arrêtent le même jour.</p>
+<div class="stage" style="height:460px;">
+<p style="position:absolute;left:20px;top:0;width:80px;font-size:24px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">2024</p>
+<p style="position:absolute;left:350px;top:0;width:80px;font-size:24px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">2025</p>
+<p style="position:absolute;left:680px;top:0;width:80px;font-size:24px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">2026</p>
+<p style="position:absolute;left:1010px;top:0;width:80px;font-size:24px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">2027</p>
+<p style="position:absolute;left:1340px;top:0;width:80px;font-size:24px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">2028</p>
+<div class="grow" style="--i:0;position:absolute;left:6px;top:50px;width:987px;height:80px;box-sizing:border-box;background:#E4DEF2;border-radius:14px;padding:0 28px;display:flex;align-items:center;"><p style="font-size:28px;color:#4B4566;"><b>.NET 8</b> · LTS · fin le 10/11/2026</p></div>
+<div class="grow" style="--i:1;position:absolute;left:337px;top:145px;width:656px;height:80px;box-sizing:border-box;background:#E4DEF2;border-radius:14px;padding:0 28px;display:flex;align-items:center;"><p style="font-size:28px;color:#4B4566;"><b>.NET 9</b> · STS · fin le 10/11/2026</p></div>
+<div class="grow" style="--i:2;position:absolute;left:667px;top:240px;width:990px;height:80px;box-sizing:border-box;background:#3B2A86;border-radius:14px;padding:0 28px;display:flex;align-items:center;justify-content:flex-end;"><p style="font-size:28px;color:#F7F5FB;"><b>.NET 10</b> · LTS · jusqu’au 14/11/2028</p></div>
+<div class="grow" style="--i:3;position:absolute;left:993px;top:335px;width:664px;height:80px;box-sizing:border-box;background:#5B3FD1;border-radius:14px;padding:0 28px;display:flex;align-items:center;"><p style="font-size:28px;color:#FBF9FF;"><b>.NET 11</b> · STS · jusqu’au 14/11/2028</p></div>
+<div style="position:absolute;left:998px;top:40px;width:4px;height:385px;background:#9A5A00;"></div>
+<p style="position:absolute;left:880px;top:428px;width:240px;text-align:center;font-size:24px;font-weight:600;color:#9A5A00;">▲ aujourd’hui</p>
+</div>
+<p class="source">Source : Microsoft, politique de support .NET ; Métoz, « .NET 11 et C# 15 », metoz.fr (nov. 2026)</p>
+<p class="pagenum"></p>
+<aside>(≈ 35 s) Premier message, le plus pragmatique : .NET 8 et .NET 9 sont sortis du support le 10 novembre, le jour de la GA de .NET 11. Une STS est désormais supportée deux ans : résultat, .NET 10 LTS et .NET 11 STS finissent toutes les deux le 14 novembre 2028. [pause] Passer en 11 ne coûte donc aucun mois de support par rapport à la 10. La question n’est plus « LTS ou STS », c’est « qu’est-ce que la 11 m’apporte ». Suite.</aside>
+</section>
+<section role="region" aria-label="closed" id="closed">
+<p class="eyebrow">C# 15 · closed</p>
+<h2>Hiérarchie fermée : plus besoin de default</h2>
+<div class="row">
+<div class="col rise" style="--i:1">
+<p class="tag before">AVANT</p>
+<div class="code" style="flex:1;">
+<p><span class="k">abstract record</span> PaymentStatus { … }</p>
+<p><span class="k">sealed record</span> Pending : PaymentStatus;</p>
+<p><span class="c">// Completed, Failed…</span></p>
+<p>status <span class="k">switch</span> {</p>
+<p>&#160;&#160;Pending&#160;&#160;&#160;=&gt; <span class="s">"En attente"</span>,</p>
+<p>&#160;&#160;Completed =&gt; <span class="s">"Payé"</span>,</p>
+<p>&#160;&#160;Failed&#160;&#160;&#160;&#160;=&gt; <span class="s">"Refusé"</span>,</p>
+<p class="bad">&#160;&#160;_ =&gt; <span class="k">throw new</span> Unreachable…()</p>
+<p>};</p>
+</div>
+<p style="font-size:28px;color:#FFB547;">▲ sans ce bras : avertissement CS8509</p>
+</div>
+<div class="col rise" style="--i:3">
+<p class="tag after">APRÈS</p>
+<div class="code" style="flex:1;border-color:#B69CFF;">
+<p><span class="k">public closed record</span> PaymentStatus;</p>
+<p><span class="k">record</span> Pending : PaymentStatus;</p>
+<p><span class="c">// Completed, Failed…</span></p>
+<p>status <span class="k">switch</span> {</p>
+<p>&#160;&#160;Pending&#160;&#160;&#160;=&gt; <span class="s">"En attente"</span>,</p>
+<p>&#160;&#160;Completed =&gt; <span class="s">"Payé"</span>,</p>
+<p>&#160;&#160;Failed&#160;&#160;&#160;&#160;=&gt; <span class="s">"Refusé"</span>,</p>
+<p>};</p>
+</div>
+<p style="font-size:28px;color:#B69CFF;">✓ un nouveau cas casse chaque switch oublié</p>
+</div>
+</div>
+<p class="source">Source : Microsoft Learn, mot-clé closed ; proposition csharplang « closed hierarchies »</p>
+<p class="pagenum"></p>
+<aside>(≈ 55 s) Le cœur de C# 15. À gauche, le pattern qu’on écrit tous : record abstrait, constructeur privé, sous-types sealed… et ce bras default qui lève UnreachableException. Il ment : il dit « impossible », mais c’est le premier endroit où un nouveau cas va s’écraser, en prod. [clic mental] À droite, closed : seuls des types de la même assembly peuvent dériver, le compilateur connaît la liste exhaustive. Plus de default. Et quand on ajoute Refunded demain, chaque switch qui l’oublie lève CS8509 à la compilation. Deux détails : closed est implicitement abstract, et un switch sur PaymentStatus? doit aussi traiter null.</aside>
+</section>
+<section role="region" aria-label="union" id="union" class="light">
+<p class="eyebrow">C# 15 · union</p>
+<h2>Les échecs entrent dans la signature</h2>
+<div class="row">
+<div class="col rise" style="--i:1">
+<p class="tag before">AVANT</p>
+<div class="code"><p>Receipt Charge(Order order);</p></div>
+<div class="card" style="gap:20px;flex:1;">
+<p class="label">CE QUE LA SIGNATURE MONTRE</p>
+<p style="font-size:32px;padding:14px 24px;border-radius:14px;background:#ECE6FF;color:#170F2E;align-self:flex-start;">✓ Receipt</p>
+<p class="label">CE QU’ELLE CACHE</p>
+<p style="font-size:30px;padding:14px 24px;border-radius:14px;border:3px dashed #9A5A00;color:#9A5A00;align-self:flex-start;">⚠ PaymentDeclinedException</p>
+<p style="font-size:30px;padding:14px 24px;border-radius:14px;border:3px dashed #9A5A00;color:#9A5A00;align-self:flex-start;">⚠ GatewayTimeoutException</p>
+</div>
+</div>
+<div class="col rise" style="--i:3">
+<p class="tag after">APRÈS</p>
+<div class="code"><p><span class="k">public union</span> PaymentResult(</p><p>&#160;&#160;Receipt, Declined, GatewayTimeout);</p></div>
+<div class="card" style="gap:20px;flex:1;border-color:#5B3FD1;">
+<p class="label">TROIS CAS, TOUS DANS LE TYPE</p>
+<p style="font-size:32px;padding:14px 24px;border-radius:14px;background:#5B3FD1;color:#FBF9FF;align-self:flex-start;">✓ Receipt</p>
+<p style="font-size:32px;padding:14px 24px;border-radius:14px;background:#5B3FD1;color:#FBF9FF;align-self:flex-start;">✓ Declined</p>
+<p style="font-size:32px;padding:14px 24px;border-radius:14px;background:#5B3FD1;color:#FBF9FF;align-self:flex-start;">✓ GatewayTimeout</p>
+</div>
+</div>
+</div>
+<p class="source">Source : Microsoft Learn, « What’s new in C# 15 », union types</p>
+<p class="pagenum"></p>
+<aside>(≈ 55 s) La fonctionnalité la plus demandée. Avant : Charge renvoie un Receipt… et deux exceptions que rien n’annonce. On le découvre en lisant le code, ou en prod. [pause] Après : PaymentResult est exactement l’un des trois types, sans ancêtre commun. Le switch doit traiter les trois, comme un Result en Rust ou F#, ou une union TypeScript. System.Text.Json sérialise le cas actif. Pour nous, c’est le bon outil pour les refus de tarification : un refus n’est pas une exception, c’est un résultat métier.</aside>
+</section>
+<section role="region" aria-label="syntax" id="syntax">
+<p class="eyebrow">C# 15 · PETITS GAINS</p>
+<h2>Deux syntaxes qui suppriment du bruit</h2>
+<div class="row">
+<div class="col card rise" style="--i:1">
+<h3>Arguments de collection</h3>
+<p class="tag before">AVANT</p>
+<div class="code" style="padding:24px 28px;"><p><span class="k">new</span> HashSet&lt;string&gt;(</p><p>&#160;&#160;StringComparer.OrdinalIgnoreCase)</p><p>&#160;&#160;{ <span class="s">"DDD"</span>, <span class="s">"ddd"</span>, <span class="s">"TDD"</span> };</p></div>
+<p class="tag after">APRÈS</p>
+<div class="code" style="padding:24px 28px;border-color:#B69CFF;"><p>HashSet&lt;string&gt; tags = [</p><p>&#160;&#160;<span class="k">with</span>(StringComparer.OrdinalIgnoreCase),</p><p>&#160;&#160;<span class="s">"DDD"</span>, <span class="s">"ddd"</span>, <span class="s">"TDD"</span>];</p></div>
+</div>
+<div class="col card rise" style="--i:3">
+<h3>break avec étiquette</h3>
+<div class="code" style="padding:24px 28px;border-color:#B69CFF;flex:1;"><p><span class="k">outer</span>:</p><p><span class="k">for</span> (<span class="k">var</span> row = 0; …)</p><p>&#160;&#160;<span class="k">for</span> (<span class="k">var</span> col = 0; …)</p><p>&#160;&#160;&#160;&#160;<span class="k">if</span> (grid[row, col].IsGoal)</p><p>&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">break outer</span>;</p></div>
+<p style="font-size:30px;color:#C9C0E6;">Adieu le booléen <b style="color:#FFB547;">goalReached</b>. La règle IDE0410 repère les drapeaux et les goto remplaçables.</p>
+</div>
+</div>
+<p class="source">Source : Microsoft Learn, « What’s new in C# 15 » ; règle IDE0410</p>
+<p class="pagenum"></p>
+<aside>(≈ 40 s) Deux gains plus modestes, mais quotidiens. À gauche : les collection expressions acceptent enfin des arguments de constructeur avec with(…) : un comparateur, une capacité. On garde la syntaxe crochets partout. À droite : break et continue avec étiquette. Sortir de deux boucles imbriquées ne demande plus de booléen goalReached testé à chaque tour. Et l’analyseur IDE0410 vous signale les endroits à simplifier.</aside>
+</section>
+<section role="region" aria-label="async" id="async" class="light">
+<p class="eyebrow">.NET 11 · RUNTIME ASYNC</p>
+<h2>Le runtime gère l’async : la pile d’appels fond</h2>
+<div class="row" style="align-items:flex-end;gap:96px;">
+<div class="col" style="gap:10px;">
+<p class="big amber" style="font-size:120px;">13</p>
+<p style="font-size:28px;color:#4B4566;margin-bottom:12px;">frames, dont 8 de plomberie</p>
+<div style="display:flex;flex-direction:column;gap:6px;">
+<div class="grow" style="--i:0;height:22px;background:#5B3FD1;border-radius:6px;"></div>
+<div class="grow" style="--i:1;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:2;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:3;height:22px;background:#5B3FD1;border-radius:6px;"></div>
+<div class="grow" style="--i:4;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:5;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:6;height:22px;background:#5B3FD1;border-radius:6px;"></div>
+<div class="grow" style="--i:7;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:8;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:9;height:22px;background:#5B3FD1;border-radius:6px;"></div>
+<div class="grow" style="--i:10;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:11;height:22px;background:#F3D9AE;border:2px dashed #9A5A00;border-radius:6px;"></div>
+<div class="grow" style="--i:12;height:22px;background:#5B3FD1;border-radius:6px;"></div>
+</div>
+</div>
+<div class="col fragment" style="gap:10px;">
+<p class="big violet" style="font-size:120px;">5</p>
+<p style="font-size:28px;color:#4B4566;margin-bottom:12px;">frames, toutes à vous</p>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<p style="font-size:26px;font-family:'JetBrains Mono','Courier New',monospace;background:#5B3FD1;color:#FBF9FF;border-radius:8px;padding:6px 18px;">InnerAsync · ligne 24</p>
+<p style="font-size:26px;font-family:'JetBrains Mono','Courier New',monospace;background:#5B3FD1;color:#FBF9FF;border-radius:8px;padding:6px 18px;">MiddleAsync · ligne 14</p>
+<p style="font-size:26px;font-family:'JetBrains Mono','Courier New',monospace;background:#5B3FD1;color:#FBF9FF;border-radius:8px;padding:6px 18px;">OuterAsync · ligne 8</p>
+<p style="font-size:26px;font-family:'JetBrains Mono','Courier New',monospace;background:#5B3FD1;color:#FBF9FF;border-radius:8px;padding:6px 18px;">Main · ligne 3</p>
+<p style="font-size:26px;font-family:'JetBrains Mono','Courier New',monospace;background:#5B3FD1;color:#FBF9FF;border-radius:8px;padding:6px 18px;">Main(String[] args)</p>
+</div>
+</div>
+<div class="col" style="flex:0.9;gap:20px;">
+<p class="label" style="font-size:24px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">OPT-IN DANS LE .csproj</p>
+<div class="code"><p>&lt;<span class="k">Features</span>&gt;</p><p>&#160;&#160;runtime-async=on</p><p>&lt;/<span class="k">Features</span>&gt;</p></div>
+<p style="font-size:28px;color:#4B4566;">Les bibliothèques .NET sont déjà compilées ainsi.</p>
+</div>
+</div>
+<p class="source">Source : Microsoft Learn, .NET 11 runtime, runtime async · schéma : plein = vos méthodes, hachuré = plomberie</p>
+<p class="pagenum"></p>
+<aside>(≈ 55 s) Depuis 2012, le compilateur transforme chaque méthode async en machine à états. Résultat dans un débogueur : une pile d’appels de 13 frames, dont 8 de plomberie AsyncMethodBuilder. [clic] Avec runtime-async, c’est le runtime qui gère l’async : 5 frames, toutes à vous, avec les numéros de ligne. Précision : c’est la pile vivante, dans le débogueur ou un profiler ; les stack traces d’exception étaient déjà nettoyées. C’est un opt-in d’une ligne dans le csproj, et les bibliothèques .NET elles-mêmes sont déjà compilées comme ça.</aside>
+</section>
+<section role="region" aria-label="sdk" id="sdk">
+<p class="eyebrow">.NET 11 · SDK ET BIBLIOTHÈQUES</p>
+<h2>Moins de cérémonie, du CLI jusqu’au processus</h2>
+<div class="row">
+<div class="col rise" style="--i:1;flex:1.25;">
+<p class="tag before">AVANT · 8 LIGNES</p>
+<div class="code sm" style="padding:20px 28px;"><p><span class="k">var</span> psi = <span class="k">new</span> ProcessStartInfo(</p><p>&#160;&#160;<span class="s">"git"</span>, <span class="s">"status --porcelain"</span>)</p><p>{ RedirectStandardOutput = <span class="k">true</span>,</p><p>&#160;&#160;UseShellExecute = <span class="k">false</span> };</p><p><span class="k">using var</span> p = Process.Start(psi)!;</p><p><span class="k">var</span> output = <span class="k">await</span> p.StandardOutput</p><p>&#160;&#160;.ReadToEndAsync();</p><p><span class="k">await</span> p.WaitForExitAsync();</p></div>
+<p class="tag after">APRÈS · 1 APPEL</p>
+<div class="code sm" style="padding:20px 28px;border-color:#B69CFF;"><p>ProcessTextOutput result = <span class="k">await</span></p><p>&#160;&#160;Process.RunAndCaptureTextAsync(</p><p>&#160;&#160;&#160;&#160;<span class="s">"git"</span>, [<span class="s">"status"</span>, <span class="s">"--porcelain"</span>]);</p></div>
+</div>
+<div class="col rise" style="--i:3;flex:0.75;gap:32px;">
+<div class="card"><x-icon name="Lightning" style="color:#B69CFF;width:56px;height:56px;"></x-icon><h3>CLI en NativeAOT</h3><p style="font-size:28px;color:#C9C0E6;">La commande dotnet démarre compilée en natif, par défaut.</p></div>
+<div class="card"><x-icon name="Settings" style="color:#B69CFF;width:56px;height:56px;"></x-icon><h3>Serveur MSBuild</h3><p style="font-size:28px;color:#C9C0E6;">Gardé chaud entre deux builds, par défaut.</p></div>
+<p style="font-size:24px;color:#C9C0E6;font-family:'JetBrains Mono','Courier New',monospace;">Opt-out : DOTNET_CLI_ENABLEAOT=false<br>DOTNET_CLI_USE_MSBUILD_SERVER=false</p>
+</div>
+</div>
+<p class="source">Source : Microsoft Learn, « What’s new in .NET 11 », SDK et bibliothèques (SDK 11.0.100)</p>
+<p class="pagenum"></p>
+<aside>(≈ 35 s) Côté outillage, deux changements que vous sentirez sans rien faire : la commande dotnet elle-même est compilée en NativeAOT, et le serveur MSBuild reste chaud entre deux builds, les deux activés par défaut avec le SDK 11.0.100. En cas de souci, une variable d’environnement les coupe. À gauche, mon petit plaisir : lancer un processus et récupérer sa sortie passe de huit lignes de ProcessStartInfo à un seul appel.</aside>
+</section>
+<section role="region" aria-label="nuget" id="nuget" class="light">
+<p class="eyebrow">.NET 11 · SUPPLY CHAIN</p>
+<h2>Quarantaine pour les paquets trop frais</h2>
+<div class="stage" style="height:340px;">
+<div class="grow" style="--i:1;position:absolute;left:0;top:120px;width:1000px;height:120px;background:#FFF1DC;border:3px dashed #9A5A00;border-radius:16px;"></div>
+<p style="position:absolute;left:40px;top:150px;width:900px;font-size:32px;color:#9A5A00;font-weight:600;">Version ignorée à la résolution</p>
+<p style="position:absolute;left:40px;top:192px;width:900px;font-size:26px;color:#4B4566;">pendant les 72 premières heures après publication</p>
+<div class="grow" style="--i:3;position:absolute;left:1000px;top:120px;width:664px;height:120px;background:#5B3FD1;border-radius:16px;"></div>
+<p style="position:absolute;left:1040px;top:162px;width:600px;font-size:32px;color:#FBF9FF;font-weight:600;">✓ Éligible à la mise à jour</p>
+<div style="position:absolute;left:0;top:280px;width:1664px;height:4px;background:#4B4566;"></div>
+<p style="position:absolute;left:0;top:296px;width:200px;font-size:26px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">0 h</p>
+<p style="position:absolute;left:940px;top:296px;width:200px;font-size:26px;color:#4B4566;font-family:'JetBrains Mono','Courier New',monospace;">72 h</p>
+<div class="fragment" style="position:absolute;left:0;top:0;width:900px;height:100px;">
+<p style="position:absolute;left:0;top:0;width:900px;font-size:28px;color:#170F2E;"><b>8 sept. 2025</b> : chalk et debug piégés sur npm,</p>
+<p style="position:absolute;left:0;top:42px;width:900px;font-size:28px;color:#170F2E;">retirés <b>le jour même</b> ▼ bien avant la fin de la quarantaine</p>
+</div>
+</div>
+<div class="code" style="padding:24px 32px;"><p>dotnet nuget update source nuget.org <span class="k">--min-publish-age-hours 72</span> --configfile nuget.config</p></div>
+<p class="lede">Recommandé : 3 à 7 jours. Renovate fait déjà pareil avec minimumReleaseAge.</p>
+<p class="source">Sources : Microsoft Learn, « What’s new in the .NET 11 SDK » ; avis GHSA-4x49-vf9v-38px (debug) ; documentation Renovate, presets security</p>
+<p class="pagenum"></p>
+<aside>(≈ 45 s) Une version publiée il y a cinq minutes peut finir dans votre build. En septembre 2025, chalk et debug, des paquets npm téléchargés des milliards de fois, ont été piégés après le phishing d’un mainteneur. [clic] npm les a retirés le jour même : une quarantaine de 72 heures aurait suffi. .NET 11 l’apporte à NuGet avec --min-publish-age-hours. Attention : ça filtre la sélection des versions flottantes, pas une version épinglée. Chez nous, Renovate joue déjà ce rôle avec minimumReleaseAge.</aside>
+</section>
+<section role="region" aria-label="math" id="math" class="accent">
+<p class="eyebrow" style="color:#FFD79A;">BREAKING CHANGE · CALCUL</p>
+<h2>Même code, autre arrondi</h2>
+<div class="code" style="background:#170F2E;"><p>Math.Round(655.925, 2, MidpointRounding.AwayFromZero)</p></div>
+<div class="row" style="align-items:center;gap:64px;">
+<div class="col" style="align-items:center;gap:8px;">
+<p style="font-size:32px;color:#E4DCFF;">.NET 10 et avant</p>
+<p class="big" style="color:#FBF9FF;">655.93</p>
+</div>
+<p style="font-size:96px;color:#FFD79A;">→</p>
+<div class="col fragment" style="align-items:center;gap:8px;">
+<p style="font-size:32px;color:#E4DCFF;">.NET 11</p>
+<p class="big" style="color:#FFD79A;">655.92</p>
+</div>
+</div>
+<p class="fragment" style="font-size:34px;color:#FBF9FF;text-align:center;">655.925 est stocké 655.92499999… : la nouvelle réponse est la bonne. Environ <b style="color:#FFD79A;">5 %</b> des valeurs étaient mal arrondies.</p>
+<p class="source" style="color:#E4DCFF;">Source : Microsoft Learn, breaking change « Math.Round with digits » (.NET 11)</p>
+<p class="pagenum" style="color:#E4DCFF;"></p>
+<aside>(≈ 50 s) La slide pour une équipe pricing. Question à la salle : que renvoie Math.Round de 655,925 à deux décimales, en arrondissant loin de zéro ? [pause, laisser répondre] Jusqu’ici : 655,93. [clic] En .NET 11 : 655,92. [clic] Ce n’est pas un bug : 655,925 n’existe pas en double, il est stocké 655,92499999… L’ancien algorithme se trompait sur environ 5 % des valeurs, d’après Microsoft. Conséquence : des primes calculées en double peuvent changer d’un centime. Il faut regénérer les snapshots de tests et passer les montants en decimal.</aside>
+</section>
+<section role="region" aria-label="surface" id="surface">
+<p class="eyebrow">BREAKING CHANGES · CONVERSIONS ET ÉCHECS</p>
+<h2>Ce qui était silencieux devient visible</h2>
+<table class="rise" style="--i:1;font-size:30px;color:#F2EEFB;width:1664px;">
+<tr style="background:#241A45;"><th style="width:40%;">Code</th><th style="width:24%;">.NET 10</th><th style="width:36%;">.NET 11</th></tr>
+<tr><td>(decimal)1.23 <span style="color:#C9C0E6;">depuis un double</span></td><td>1.23</td><td style="color:#FFB547;">1.2299999…82236431606</td></tr>
+<tr><td>unchecked((short)65578.0)</td><td>42</td><td style="color:#FFB547;">32767 (saturé)</td></tr>
+<tr><td>BackgroundService qui lève</td><td>exit code 0 en général</td><td style="color:#FFB547;">RunAsync relance : exit ≠ 0</td></tr>
+<tr><td>Entrée ZIP corrompue</td><td>lue sans erreur</td><td style="color:#FFB547;">InvalidDataException (CRC32)</td></tr>
+<tr><td>DateOnly.TryParse, style invalide</td><td>false</td><td style="color:#FFB547;">ArgumentException</td></tr>
+<tr><td>CPU minimum</td><td>x86-64-v1</td><td style="color:#FFB547;">x86-64-v2 (SSE4.2, POPCNT)</td></tr>
+</table>
+<p class="lede">À faire : littéraux 1.23m, audit des casts, gestion d’InvalidDataException, alertes sur les exit codes.</p>
+<p class="source">Source : Microsoft Learn, « Breaking changes in .NET 11 » ; Métoz, metoz.fr (nov. 2026)</p>
+<p class="pagenum"></p>
+<aside>(≈ 50 s) Les autres breaking changes vont dans le même sens : ce qui passait en silence se voit. Une conversion double vers decimal garde désormais toute la précision du double : écrivez 1.23m. Un cast double vers short sature au lieu de donner 42, une valeur jamais garantie. Un BackgroundService qui plante faisait souvent sortir le process avec le code 0 : maintenant il échoue, et votre orchestrateur le voit. Un ZIP corrompu lève une exception, un TryParse mal appelé aussi. Et le CPU minimum passe en x86-64-v2 : SSE4.2 et POPCNT, à vérifier seulement sur de très vieux serveurs. Les autres changements de plateforme sont en référence.</aside>
+</section>
+<section role="region" aria-label="harness" id="harness" class="light">
+<p class="eyebrow">MIGRER</p>
+<h2>Un harnais de migration en cinq étapes</h2>
+<div style="display:flex;align-items:stretch;gap:12px;flex:1;">
+<div class="card rise" style="--i:0;flex:1;padding:36px 28px;gap:20px;"><p class="big violet" style="font-size:96px;">1</p><h3 style="font-size:36px;">SDK épinglé</h3><p style="font-size:28px;color:#4B4566;">global.json, montée par Renovate</p></div>
+<div style="display:flex;align-items:center;"><x-shape kind="arrow-right" style="background:#5B3FD1;width:40px;height:20px;"></x-shape></div>
+<div class="card rise" style="--i:1;flex:1;padding:36px 28px;gap:20px;"><p class="big violet" style="font-size:96px;">2</p><h3 style="font-size:36px;">Multi-cible</h3><p style="font-size:28px;color:#4B4566;">net10.0 et net11.0 côte à côte</p></div>
+<div style="display:flex;align-items:center;"><x-shape kind="arrow-right" style="background:#5B3FD1;width:40px;height:20px;"></x-shape></div>
+<div class="card rise" style="--i:2;flex:1;padding:36px 28px;gap:20px;"><p class="big violet" style="font-size:96px;">3</p><h3 style="font-size:36px;">Tests de caractérisation</h3><p style="font-size:28px;color:#4B4566;">arrondis, casts, parsing, exit codes</p></div>
+<div style="display:flex;align-items:center;"><x-shape kind="arrow-right" style="background:#5B3FD1;width:40px;height:20px;"></x-shape></div>
+<div class="card rise" style="--i:3;flex:1;padding:36px 28px;gap:20px;"><p class="big violet" style="font-size:96px;">4</p><h3 style="font-size:36px;">Switch exhaustifs</h3><p style="font-size:28px;color:#4B4566;">CS8509 et CS8655 en erreurs</p></div>
+<div style="display:flex;align-items:center;"><x-shape kind="arrow-right" style="background:#5B3FD1;width:40px;height:20px;"></x-shape></div>
+<div class="card rise" style="--i:4;flex:1;padding:36px 28px;gap:20px;"><p class="big violet" style="font-size:96px;">5</p><h3 style="font-size:36px;">Quarantaine NuGet</h3><p style="font-size:28px;color:#4B4566;">--min-publish-age-hours</p></div>
+</div>
+<div class="code rise" style="--i:5;padding:24px 32px;"><p>&lt;<span class="k">TargetFrameworks</span>&gt;net10.0;net11.0&lt;/<span class="k">TargetFrameworks</span>&gt;</p><p>&lt;<span class="k">WarningsAsErrors</span>&gt;$(WarningsAsErrors);<span class="bad">CS8509;CS8655</span>&lt;/<span class="k">WarningsAsErrors</span>&gt;</p></div>
+<p class="source">Source : Métoz, « .NET 11 et C# 15 », metoz.fr (nov. 2026), acte 4</p>
+<p class="pagenum"></p>
+<aside>(≈ 55 s) Comment migrer sans surprise. Un : le SDK est épinglé dans global.json, Renovate propose la montée. Deux : on multi-cible net10.0 et net11.0, la même suite tourne sur les deux. Trois : des tests de caractérisation figent les comportements qui changent : arrondis, casts, parsing, exit codes. Quand un test casse en 11 seulement, c’est un breaking change qui vous concerne. Quatre : CS8509 et CS8655 deviennent des erreurs, pour que closed et union paient vraiment. Cinq : la quarantaine NuGet. Quand tout est vert sur les deux cibles, on retire net10.0.</aside>
+</section>
+<section role="region" aria-label="ready" id="ready">
+<p class="eyebrow">PRÊT ?</p>
+<h2>Tout est prêt pour passer en .NET 11</h2>
+<table class="rise roomy" style="--i:1;font-size:30px;color:#F2EEFB;width:1664px;">
+<tr style="background:#241A45;"><th style="width:22%;">Composant</th><th style="width:48%;">Minimum</th><th style="width:30%;">BillingApi (PR 5601)</th></tr>
+<tr><td>SDK .NET</td><td>11.0.100</td><td style="color:#B69CFF;">✓ prêt : global.json</td></tr>
+<tr><td>Images Docker</td><td>sdk:11.0.100<br>runtime-deps:11.0-resolute-chiseled-extra</td><td style="color:#B69CFF;">✓ prêt</td></tr>
+<tr><td>Paquets Microsoft</td><td>11.0.0</td><td style="color:#B69CFF;">✓ prêt</td></tr>
+<tr><td>Traceur Datadog</td><td>3.55.0, sinon crash au démarrage<br>3.58.0 pour .NET 11 GA</td><td style="color:#B69CFF;">✓ prêt : 3.58.0</td></tr>
+<tr><td>CPU</td><td>x86-64-v2 (SSE4.2, POPCNT)</td><td style="color:#B69CFF;">✓ prêt</td></tr>
+</table>
+<p class="source">Sources : DataDog/dd-trace-dotnet v3.58.0 et PR #9305 ; PR acme/monorepo 5601</p>
+<p class="pagenum"></p>
+<aside>(≈ 35 s) Avant de migrer, les versions minimales. SDK 11.0.100, images sdk 11.0.100 et runtime-deps 11.0 resolute chiseled-extra, paquets Microsoft en 11.0.0 : la PR 5601 les a déjà pour BillingApi. Le piège, c’est Datadog : le framework .NET 11 est déjà compilé en runtime async, donc un traceur avant 3.55 fait planter Kestrel au démarrage, même si vous n’activez rien. La 3.58.0 est la première qui annonce le support de .NET 11 GA, et c’est celle de la PR. Tout est prêt.</aside>
+</section>
+<section role="region" aria-label="close" id="close" style="justify-content:center;gap:56px;">
+<p class="rise" style="--i:0;font-family:'Space Grotesk',Arial,sans-serif;font-size:52px;line-height:1.3;color:#C9C0E6;width:1500px;">« Un système en usage doit être adapté en continu, sinon il devient de moins en moins satisfaisant. »</p>
+<p class="rise" style="--i:1;font-size:28px;color:#C9C0E6;">Meir M. Lehman, loi du changement continu, 1974 (trad.)</p>
+<h1 class="rise" style="--i:3;font-size:104px;width:1600px;">Laissez le compilateur compter vos cas.</h1>
+<p class="pagenum"></p>
+<aside>(≈ 20 s) Lehman le disait dès 1974 : un logiciel qu’on n’adapte pas se dégrade. .NET 11 rend cette adaptation moins risquée : le compilateur connaît vos cas, les échecs se voient. Ma conclusion : laissez le compilateur compter vos cas. Merci, place aux questions.</aside>
+</section>
+<section role="region" aria-label="refs" id="refs" class="light" style="gap:24px;">
+<p class="eyebrow">RÉFÉRENCES</p>
+<h2 style="font-size:56px;">Pour aller plus loin</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;">
+<div style="display:flex;flex-direction:column;gap:14px;">
+<h3 style="font-size:32px;">Article</h3>
+<p style="font-size:24px;">Métoz, F. (2026). « .NET 11 et C# 15 : le compilateur connaît enfin tous vos cas ». metoz.fr</p>
+<h3 style="font-size:32px;">Documentation Microsoft</h3>
+<p style="font-size:24px;">What’s new in .NET 11 : runtime, SDK, bibliothèques. learn.microsoft.com</p>
+<p style="font-size:24px;">What’s new in C# 15 : closed, union, with(…), break outer</p>
+<p style="font-size:24px;">Breaking changes in .NET 11 (Math.Round, conversions, BackgroundService…)</p>
+<p style="font-size:24px;">.NET support policy. dotnet.microsoft.com</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;">
+<h3 style="font-size:32px;">Supply chain</h3>
+<p style="font-size:24px;">Avis de sécurité GHSA-4x49-vf9v-38px (debug, 8 sept. 2025). github.com</p>
+<p style="font-size:24px;">Renovate, presets security : minimumReleaseAge. docs.renovatebot.com</p>
+<h3 style="font-size:32px;">Loi de Lehman</h3>
+<p style="font-size:24px;">Lehman, M. M. (1974). Lois d’évolution du logiciel, loi I « Continuing Change »</p>
+<h3 style="font-size:32px;">Non couvert ici</h3>
+<p style="font-size:24px;">Préfixe lib en NativeAOT Unix, DSA retiré sur macOS, publish AOT optimisé (opt-in en 11)</p>
+</div>
+</div>
+<p class="pagenum"></p>
+<aside>(≈ 5 s) Les sources sont ici, le lien vers le deck sera partagé dans le canal.</aside>
+</section>
+<style>
+  @media screen {
+    html.present,
+    html.present body {
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 100%;
+      overflow: hidden;
+      background: #000 !important;
+    }
+    html.present body > section,
+    html.present body > main > section {
+      position: fixed !important;
+      left: 50%;
+      top: 50%;
+      margin: 0 !important;
+      transform-origin: center;
+    }
+    html.present body > section:not(.current),
+    html.present body > main > section:not(.current) {
+      visibility: hidden;
+    }
+    html.present .fragment {
+      transition: opacity 0.3s;
+    }
+    html.present .fragment:not(.visible) {
+      opacity: 0 !important;
+    }
+  }
+</style>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll("body > section, body > main > section")];
+    if (!slides.length) return;
+    document.documentElement.classList.add("present");
+    let index = 0;
+    let step = 0;
+    const fragments = () => [...slides[index].querySelectorAll(".fragment")];
+    const fit = () => {
+      const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+      slides.forEach((s) => (s.style.transform = `translate(-50%, -50%) scale(${scale})`));
+    };
+    const show = (target, revealAll) => {
+      index = Math.max(0, Math.min(slides.length - 1, target));
+      slides.forEach((s, i) => {
+        s.classList.toggle("current", i === index);
+        s.setAttribute("aria-hidden", i !== index);
+      });
+      step = revealAll ? fragments().length : 0;
+      fragments().forEach((f, i) => f.classList.toggle("visible", i < step));
+      history.replaceState(null, "", `#s${index + 1}`);
+    };
+    const next = () => {
+      const f = fragments();
+      if (step < f.length) f[step++].classList.add("visible");
+      else if (index < slides.length - 1) show(index + 1, false);
+    };
+    const previous = () => {
+      const f = fragments();
+      if (step > 0) f[--step].classList.remove("visible");
+      else if (index > 0) show(index - 1, true);
+    };
+    const keys = {
+      ArrowRight: next,
+      ArrowDown: next,
+      PageDown: next,
+      " ": next,
+      Enter: next,
+      ArrowLeft: previous,
+      ArrowUp: previous,
+      PageUp: previous,
+      Backspace: previous,
+      Home: () => show(0, false),
+      End: () => show(slides.length - 1, true),
+      f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
+    };
+    addEventListener("keydown", (e) => {
+      const action = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!action || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      action();
+    });
+    addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      (e.clientX < innerWidth / 3 ? previous : next)();
+    });
+    const fromHash = () => /^#s(\d+)$/.exec(location.hash);
+    addEventListener("hashchange", () => {
+      const match = fromHash();
+      if (match && +match[1] - 1 !== index) show(+match[1] - 1, true);
+    });
+    addEventListener("resize", fit);
+    fit();
+    const match = fromHash();
+    show(match ? +match[1] - 1 : 0, !!match);
+  })();
+</script>
+</body></html>
