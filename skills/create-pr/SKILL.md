@@ -31,7 +31,7 @@ Add a label to identify the PR's nature at a glance :
 - `build` → `tool`
 - scope `standards` → `standard`
 
-No match? Skip the label. Only labels that already exist on acme/monorepo (`GH_HOST=github.example.com gh label list`) are listed here: `gh pr create` fails on an unknown label, so never add one that is not in that list. The caller can pass extra labels with additional `--label` flags.
+No match? Skip the label. Only labels that already exist on acme/monorepo (`gh label list`) are listed here: `gh pr create` fails on an unknown label, so never add one that is not in that list. The caller can pass extra labels with additional `--label` flags.
 
 Always add the strategy label, on top of the nature label: `ship`, `show` or `ask`. It records the strategy chosen when the PR is opened and is never changed afterwards, even if the PR ends up merged differently.
 
@@ -43,7 +43,7 @@ This skill merges **Ship** and **Show** PRs right after creating them, without a
 
 **Merge only a finished implementation (Ship and Show).** The gate is local, not GitHub's: the pre-commit hook already built and tested every commit. Merge right after `gh pr create` when the implementation is done — every commit pushed, the work complete, nothing left to add on the branch. Not done yet → keep committing on the branch and merge once it is. Don't wait for the PR status checks (`main` requires none, see `references/ship-show-ask.md`); if one turns red after the merge, fix it forward with a new PR.
 
-Merge with `GH_HOST=github.example.com gh pr merge <number> --squash --delete-branch` — `--delete-branch` removes the branch on the remote and locally.
+Merge with `gh pr merge <number> --squash --delete-branch` — `--delete-branch` removes the branch on the remote and locally.
 
 ## Strategy badge
 
@@ -189,7 +189,6 @@ A fold of its own under 🔽 Details, never a line inside another fold: the comm
 ### 1. Prepare the branch
 
 The branch should already be pushed (the post-commit git hook runs `git push -u origin HEAD`). If it is not — no hook for this project, or an amend — push it: `git push -u origin HEAD`. Never open a PR from `main`.
-GitHub Enterprise: prefix `gh` commands with `GH_HOST=github.example.com`.
 Self-assign the PR creator: every `gh pr create` includes `--assignee @me` (resolves to the authenticated GitHub user) so the PR author appears in Assignees.
 
 ### 2. Draft PR description
@@ -212,7 +211,7 @@ Write the body to a file with a heredoc (`cat > <file> <<'EOF'`) and pass `--bod
 All three strategies open the PR the same way; `PR_FROM_SKILL=1` lets it past the hook that refuses a raw `gh pr create`:
 
 ```bash
-PR_FROM_SKILL=1 GH_HOST=github.example.com gh pr create \
+PR_FROM_SKILL=1 gh pr create \
   --title "type(project/area): description" \
   --body "<generated PR description following the structure>" \
   --base main \
@@ -224,13 +223,13 @@ PR_FROM_SKILL=1 GH_HOST=github.example.com gh pr create \
 #### **Ship** — open, merge right away
 
 1. Create the PR (above), no reviewer.
-2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `GH_HOST=github.example.com gh pr merge <number> --squash --delete-branch`.
+2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `gh pr merge <number> --squash --delete-branch`.
 3. No Slack message — Ship draws no attention to the change.
 
 #### **Show** — open, merge right away, share
 
 1. Create the PR (above), no reviewer.
-2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `GH_HOST=github.example.com gh pr merge <number> --squash --delete-branch`.
+2. Implementation done (see _Merging_) → merge it right away, without waiting for the checks: `gh pr merge <number> --squash --delete-branch`.
 3. Generate a Slack message sharing the merged PR for after-the-fact feedback:
 
    ```text
@@ -258,7 +257,7 @@ PR_FROM_SKILL=1 GH_HOST=github.example.com gh pr create \
    - Individual: `--reviewer <username>`
    - Multiple: `--reviewer user1,user2,acme/team`
 
-   No default team is hardcoded here — `acme/software` doesn't exist as a team, and guessing a replacement is unsafe (e.g. `ent:squad_digital_office` looked plausible but only has access to `acme/claims-mgmt-proto`, not `acme/monorepo`). If the user hasn't named a reviewer, leave the PR without one rather than guess.
+   No default team is hardcoded here — `acme/software` doesn't exist as a team, and guessing a replacement is unsafe (a plausible-looking team may only have access to another repository). If the user hasn't named a reviewer, leave the PR without one rather than guess.
 
 3. Generate Slack message (link first, then Context + Why + Review):
 

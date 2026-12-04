@@ -13,7 +13,6 @@ Talks and the skills behind them, shared outside the company. Every name that wo
 | ----------------------- | --------------------------------------------------------- |
 | the company             | `Acme`                                                    |
 | the team and its API    | `Billing`, `BillingApi` (a quote-pricing API)             |
-| the internal agent runtime | `Aria`                                                 |
-| the repository          | `acme/monorepo` on `github.example.com`                   |
+| the repository          | `acme/monorepo`                                           |
 
 The rules, the structure and the examples are untouched; only the names changed. The decks render from their `slides.html` with headless Chrome, then convert to WebP — the command is at the end of each deck README.

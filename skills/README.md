@@ -2,7 +2,7 @@
 
 The files of the four skills that the decks in [`../docs/presentations/`](../docs/presentations) talk about, so the slides can be read next to their source. Each folder below is the whole skill: `SKILL.md` plus its `references/`, `scripts/` and `evals/`.
 
-Source: a private monorepo, commit `8c22e769e7`, 2026-12-04.
+Source: a private monorepo, commit `17d7c52b2e`, 2026-12-04.
 
 | Skill                                            | Context | Effort | Category | Source path                                  | Deck                                                                            |
 | ------------------------------------------------ | ------- | ------ | -------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -25,7 +25,7 @@ Source: a private monorepo, commit `8c22e769e7`, 2026-12-04.
 
 The files are the source ones, with every name that could identify the company, the team or an internal system replaced:
 
-- the company is `Acme`, the context is `Billing` (was its quote-pricing API), the internal agent runtime is `Aria`, and the internal repository is `acme/monorepo` on `github.example.com`;
+- the company is `Acme`, the context is `Billing` (was its quote-pricing API), and the repository is `acme/monorepo`;
 - the context and product names follow in the content: `Billing/.agents/skills/`, `BillingApi`, `Acme.Billing.*` namespaces;
 - three `references/` files are symlinks to adopted standards in the monorepo (`conventional-commits.md`, `trunk-based-development.md`, `ship-show-ask.md`). They are copies here, so the export stands alone.
 
