@@ -1,0 +1,118 @@
+---
+name: illustrate-it
+description: "[Wakam] Illustrate anything for a doc, a PR, a website, an icon or a slide: architecture, workflow, sequence, states, chart, Sankey diagram, mechanism, anatomy, 3D scene of an object or a place, screen recording of a bug. Mermaid, SVG, WebP or WebM picked by destination, accessible, linted and rendered. Invoke on: draw, illustrate, diagram, schéma, chart, graphique, Sankey, graphe de flux, 3D, icon, visuel, how it works."
+effort: medium
+category: tooling
+company: wakam
+---
+
+# Illustrate it
+
+Draw what a cold reader would otherwise rebuild from prose: where data flows, who talks to whom, what an option changes, which states a thing goes through, what the numbers say, how a mechanism works inside, what a thing is made of. If a sentence says it faster, write the sentence.
+
+Medium: a `mermaid` fence in the `.md`, which GitHub renders natively and which diffs. A chart that makes a claim is a JSON spec rendered to SVG by `scripts/chart.mjs`. Hand-written SVG only for a picture Mermaid cannot draw: a mechanism, an anatomy, a layout to scale (`references/svg.md`). Never D2, PlantUML, Graphviz, Excalidraw, Vega-Lite or model-generated images: GitHub does not render them, their exports ignore the dark theme, and they drift from their source (`references/design.md`).
+
+## 0. Know where it goes
+
+Infer the destination and the format from the request and the file at hand. A doc, a PR, an ADR, a spec or any `.md` is a GitHub doc: Mermaid or SVG, straight to section 1, no question. Only a request that names another destination (a website, an icon, a slide, Slack, an email) or asks to **show** a thing rather than explain a claim (a 3D shop, an object, a visual) reads `references/destinations.md`, which picks the lightest lossless format: SVG, else WebP for a still, WebM for a video. When the format is in doubt there, ask the user, with SVG then WebP as the recommendation.
+
+## 1. Find the claim
+
+- Write the takeaway in one sentence (`a cache miss is the only path that reaches Cosmos DB`). It becomes the `accDescr` and the caption. If you cannot write it, ask the user. A **show** image writes what it shows instead (`a shoe shop: counter, shelves, fitting bench`).
+- Draw from the code, Terraform or config, never from memory. Never invent a node, edge or protocol. An element you inferred, including any config that lives outside the repo (App Configuration, Key Vault), gets a `?` in its label and a mention in the caption, unless the user confirms it.
+- Ask before drawing when the answer changes the picture: the reader or the question is unclear, two readings of the request lead to different diagrams, or the doc and the code disagree (draw the code, or fix it first?). One question per decision, your recommendation first; never pick silently. Invoked by another skill, with no user to answer: follow your recommendation and state the choice in the caption or the report.
+
+## 2. Pick the type by the question
+
+| The reader asks | Diagram | Template in `references/patterns/` |
+|---|---|---|
+| What talks to what, what lives where? | `flowchart LR` + `subgraph` per boundary (C4 container) | `flowchart.md` |
+| How does data move through stages? | `flowchart LR`, one `subgraph` per deployable | `flowchart.md` |
+| What does this option change? | Before/after on one skeleton | `flowchart.md` |
+| What are the steps, what decides, who does each? | `flowchart LR` for decisions, `TD` for a workflow, the role on each step's second line | `flowchart.md` |
+| Which checks must pass before it acts? | Gate chain: the checks in one `subgraph`, one exit for any failure | `flowchart.md` |
+| Who calls whom, in what order? | `sequenceDiagram` + `autonumber` | `sequence.md` |
+| Which states does it go through? / How is the data shaped? | `stateDiagram-v2` / `erDiagram` | `state-and-data.md` |
+| A named notation: UML class or use case, Merise MCD or MCT, Event Modeling? | `classDiagram`, `erDiagram` with `(min,max)`, `flowchart` | `modelling.md` |
+| What happened when? Which option wins? | `timeline`, `gantt` / `quadrantChart` | `time-and-tradeoffs.md` |
+| What do the numbers say? | A table, then one chart: a `chart.mjs` spec, or a quick `xychart-beta`; never `pie` or `sankey-beta` | `chart.md`, specs in `charts/` |
+| Where does the volume go? What adds up to the total? | Sankey diagram: sources on the left, the width is the amount (`chart.mjs` `sankey` spec) | `chart.md`, `charts/quote-pricing-flow.json` |
+| What is it made of, what does each part do? | Anatomy: the object once, numbered callouts (SVG) | `mechanism.md` |
+| How does it work inside, stage by stage? | Small multiples: one panel per stage, only the moving part changes (SVG) | `mechanism.md` |
+| What does this thing or place look like? | 3D scene: a few solids, numbered callouts (`scene.mjs` → SVG, WebP) | `scene.md` |
+| How does it behave on screen? (a bug, a journey, a demo) | Screen recording at a human pace (`record.mjs` → WebM), for a PR, an issue or a chat | `recording.md` |
+| How does it change over time? (a website, a slide, a PR, a chat) | Animation played once, eased, in CSS; WebM through `record.mjs` | `motion.md`, `motions/` |
+
+Read only the template file you need. For `gitGraph`, use the Mermaid syntax unstyled.
+
+## 3. Budget the complexity
+
+- 5–12 nodes, 15 at most; 3–9 callouts on an anatomy, 3–6 panels on a cycle. Above that, draw an overview plus one detail diagram per area. Keep one abstraction level per diagram.
+- At most 4 words per label line and 2 lines per label: `PricingAPI<br/>.NET 10`. GitHub paints labels wider than it sized their box, so a longer line spills out or is cut. Edge labels can also wrap.
+- Fit a ~900 px column: at most ~6 nodes per row. Wider than that, wrap into a second row, split the diagram, or move the detail to the caption. Never break a `subgraph` boundary to save width.
+- Fit one screen: a flowchart or state diagram taller than 900 px stays at most 1.5 times as tall as it is wide (`render.sh` fails it). A tall `TD` ladder becomes `LR`, a gate chain, or two diagrams.
+- A diamond holds a question of at most 3 words: it grows with the square of its label. Three or more checks that end in the same exit are a gate chain, a numbered `subgraph` with one `all pass` and one `any fails` edge, never a ladder of diamonds whose `no` edges all cross to one node (`flowchart.md`).
+- Every meaningful edge gets a verb, plus a protocol when it matters (`POST /quotes · HTTPS`). Never write `uses`.
+- One reading direction, one-way arrows. A loop is one labelled back-edge, never a ring.
+- One `focus` element is the point of the picture, and everything else stays neutral. Leave it out when the claim is the whole flow. The outcomes still read apart: `✓` on the success end, `risk` and `✗` on the failure end.
+
+## 4. Readable on black and on white
+
+GitHub shows the same block on `#ffffff` or `#0d1117`, depending on the reader's theme, and swaps the Mermaid theme itself. Every illustration holds on both: text ≥ 4.5:1 against what it sits on, tints included, and every line, arrow or chart mark ≥ 3:1. Background:
+
+- **Mermaid** draws on the page: transparent, never a panel. A chart sets `xyChart.backgroundColor: "transparent"`.
+- **SVG** paints its own `.canvas`, `#ffffff` or `#0d1117` with the theme, so it stays readable in a viewer whose theme and page disagree (IDE preview, Slack, PDF).
+
+Never pin a colour against the theme swap:
+
+| Do | Never |
+|---|---|
+| Translucent 8-digit fills, alpha ≤ `40`: `fill:#0072B233` | Opaque fills: `#ECECFF` glows on black, `#1f2328` vanishes on it |
+| Strokes ≥ 3:1 on both backgrounds: the `references/palette.md` block | `#E69F00` / `#56B4E9` strokes (2.3:1 on white), near-black or near-white strokes |
+| Labels in the theme's text colour | A forced `color:` |
+| `box rgba(…) Label`, `rect rgba(…)` | `box Azure Team`: `Azure` is a CSS colour and becomes the fill |
+| Let GitHub pick the theme; a chart only sets the frontmatter of `chart.md` | `%%{init}%%`, `theme:`, any other `themeVariables`, `look:` |
+
+`scripts/check-illustration.mjs` enforces these rules and section 5's: colours and contrast, theme overrides, chart types, `accTitle`/`accDescr`, image alt text, no legacy raster or video (PNG, JPEG, GIF, BMP, TIFF, ICO, HEIC, AVIF, MP4, MOV, AVI…) embedded in a doc, the flowchart label and diamond budgets, edges that converge on one exit, `<small>`, and the SVG canvas, ink and font size. `render.sh` and `preview-svg.mjs` run it first.
+
+Never let colour carry meaning alone: pair it with a shape (`cyl` store, `das` queue, `stadium` actor, `hex` third party), a line style (`-.->` async) or a text tag (`✗ removed`, `new`). Never let red versus green be the only contrast. Colour answers one question per picture: emphasis by default, else status, order (one hue whose tint deepens) or, for an inventory only, kind (`references/palette.md`).
+
+## 5. Accessible to every reader
+
+- The diagram starts with `accTitle:` (≤ 8 words) and `accDescr:` (the claim, conclusion first, 1–3 sentences, never a list of boxes). An SVG carries the same in `<title>` and `<desc>`, an `<img>` in its `alt`.
+- A sentence before the fence introduces it. After the fence, an italic caption gives the takeaway and the legend of every repeated encoding: `*Dashed arrows are asynchronous; the highlighted node is the one this ADR changes.*`
+- A chart, a diagram of more than 10 nodes, or one that backs a decision (an ADR, an option choice), gets a list or table with the same facts under it.
+- Text is never smaller than 12 px in an SVG, and nothing moves in a doc: no animation. Motion is for a website, a slide, a PR or a chat, played once (`motion.md`).
+- Labels are in English, and acronyms are either common in the team or expanded in the prose.
+
+## 6. Render, look, fix
+
+```bash
+bash .agents/skills/illustrate-it/scripts/render.sh path/to/doc.md [out-dir]   # or a .mmd; writes <name>-<n>-light.png and -dark.png
+```
+
+Read both PNGs of every diagram, the dark one first. Fix in this order:
+
+1. lint and parse errors;
+2. truth against the code;
+3. shape: too tall for one screen, a ladder of diamonds, or a fan of same-label edges (section 3);
+4. crossing edges (reorder declarations, move a node across a `subgraph`, flip `LR`/`TD`);
+5. clipped or overlapping labels;
+6. anything invisible or glowing on either background;
+7. noise that does not serve the claim;
+8. craft, by the design pass of `references/design.md`: hierarchy, type, grid, ink economy, then the squint test.
+
+The PNGs fit every label to its box exactly; GitHub does not (section 3), so a label that fits only just here may spill out on the PR: keep the label budget, which the lint enforces, and look at the diagram on the PR before merging.
+
+A PR description or comment is Markdown too: write the body to a file, run `render.sh` on it, and post it (`gh pr create --body-file`) only once it is green. The PR page is where most readers meet the diagram.
+
+An SVG skips step 1: preview it with `scripts/preview-svg.mjs` (`references/svg.md`) and fix in the same order. A `chart.mjs` SVG is fixed in its spec, then regenerated, never edited by hand. It usually takes 2–4 rounds. Then show the user the final light and dark PNGs. When no user is present (a subagent), report their paths instead.
+
+## 7. Keep it maintainable
+
+- Descriptive ids (`pricingApi`, not `A`), never a keyword: `graph`, `end`, `subgraph`, `style`, `class` break the parser (use `msGraph`). Quote labels that hold punctuation: `-->|"reads (hit)"|`.
+- `<br/>` is safe; `<small>`, `<b>`, `<i>` and `fa:` icons are not: GitHub sizes a `<small>` line small but paints it full size.
+- `render.sh` pins the Mermaid version and settings GitHub renders with: ELK layout and the `neo` look, whose soft node shadow is GitHub's, not yours. GitHub ignores icon packs. Check beta types (`architecture-beta`, `block-beta`) on the rendered PR before relying on them.
+- A diagram ships in the doc change it serves (`docs(<scope>): …`).
+
+Sources: Mermaid accessibility, WCAG 2.2 (SC 1.1.1, 1.4.1, 1.4.3, 1.4.11), the Okabe & Ito palette, Anthropic diagramming guidance, the Excalidraw render-view-fix loop, C4, Tufte's small multiples, technical illustration practice (callouts, cutaways, exploded views).

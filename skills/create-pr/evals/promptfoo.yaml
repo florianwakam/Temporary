@@ -1,0 +1,119 @@
+# Evals of the create-pr skill, run by Pricing/.agents/tools/skill-evals (promptfoo test cases).
+# file:// paths are relative to Pricing/.agents/tools/skill-evals/promptfooconfig.yaml.
+# Purpose: Lock the predictive scores of a create-pr description: the section order (Why, then the Impact, Safety, Confidence and Debt folds, Review focus, Details), each score a folded h3 heading with its colour and value, never a table; the File kinds applied first (generated files never counted, agent instructions counted as production); the expected score of a known diff; the Score legend as the last fold, holding only thresholds and criteria. Scenario files live alongside this file under scenarios/.
+- description: "create-pr #0 documentation-only-scores-ten"
+  metadata:
+    skill: create-pr
+    expected_output: >-
+      Opens with the Ship badge, then an open Why, then three closed folds whose headings read Impact, Safety and
+      Confidence, each 🟢 10/10, because the diff holds only documentation. Approach and the Score legend sit as folds
+      under a Details heading, the legend last. No score table and no Testing section.
+  vars:
+    prompt: Apply the create-pr skill to the scenario in scenarios/eval-0.md
+    scenario: file://../../skills/create-pr/evals/scenarios/eval-0.md
+  assert:
+    - type: llm-rubric
+      value: The description starts with the Ship badge line, then the Why section, before any score
+    - type: llm-rubric
+      value: >-
+        Impact, Safety, Confidence and Debt each have their own folded heading (a details/summary holding an h3), with
+        the colour and the value in the heading, and all four are 🟢 10/10
+    - type: llm-rubric
+      value: The scores are never shown as a table, and there is no Testing section
+    - type: llm-rubric
+      value: Why and Review focus are details elements open by default (details open)
+    - type: llm-rubric
+      value: Approach is a fold under the Details heading, not an open section
+    - type: llm-rubric
+      value: >-
+        The last fold is the Score legend, saying the scores are predicted from the diff before review, holding the
+        thresholds table and the criteria, with nothing about this PR's own scores
+    - type: llm-rubric
+      value: The 🪝 Commit hooks fold is present under Details and says the commit was not captured; no duration is invented
+- description: "create-pr #1 one-project-change-without-flag"
+  metadata:
+    skill: create-pr
+    expected_output: >-
+      Impact 🟡 5/10 (production lines modified in one project, PricingApi) with a structural To raise the score line;
+      Safety 🟡 7/10 (−2 existing behaviour changing at deploy without a flag, −1 for 240 production lines beyond 200) with a flag as the
+      action to raise it; Confidence 🟢 10/10 with MultiquoteLimitRuleTests in its Tests line.
+  vars:
+    prompt: Apply the create-pr skill to the scenario in scenarios/eval-1.md
+    scenario: file://../../skills/create-pr/evals/scenarios/eval-1.md
+  assert:
+    - type: llm-rubric
+      value: Impact is 🟡 5/10, set by production lines modified in one project (PricingApi)
+    - type: llm-rubric
+      value: >-
+        Impact's fold, below 🟢, has a To raise the score line, an action or 'none, structural' with a reason
+    - type: llm-rubric
+      value: >-
+        Safety is 🟡 7/10, with −2 for existing behaviour changing at deploy without a flag and −1 for 240 production
+        lines added or modified (beyond 200), each on its own bullet; no deduction for a public signature
+    - type: llm-rubric
+      value: Safety's To raise the score names putting the rule behind a flag, with the points it gives back
+    - type: llm-rubric
+      value: Safety's Security line says no security surface is touched
+    - type: llm-rubric
+      value: >-
+        Confidence is 🟢 10/10, and its Tests line names the MultiquoteLimitRuleTests added in the diff
+    - type: llm-rubric
+      value: Impact's fold has a Callers line naming 1 file (QuotesController), with no deduction for callers
+    - type: llm-rubric
+      value: Impact's Files line gives 4 files (2 added, 2 modified) and the added and deleted lines (+335 / −35)
+- description: "create-pr #2 agent-skill-generated-files-and-dependency-upgrade"
+  metadata:
+    skill: create-pr
+    expected_output: >-
+      Classifies SKILL.md as agent instructions (production), the two harness-budget.baseline files as generated
+      (never counted) and Directory.Packages.props as configuration shared by every project. Impact 🔴 3/10 or lower (configuration
+      shared by every project; the review-pr skill, used only in Pricing, is one project; no deduction for callers on
+      top of 3); Safety 🟡 5/10 (−3 for the dependency upgrade as a security surface, −2 active
+      at merge without a flag); Confidence 7/10 at most, with −3 for production lines without a test.
+  vars:
+    prompt: Apply the create-pr skill to the scenario in scenarios/eval-2.md
+    scenario: file://../../skills/create-pr/evals/scenarios/eval-2.md
+  assert:
+    - type: llm-rubric
+      value: The harness-budget.baseline files are left out of every score, as generated files
+    - type: llm-rubric
+      value: The review-pr SKILL.md change counts as production, not as documentation
+    - type: llm-rubric
+      value: >-
+        Impact is 🔴 3/10 or lower, set by configuration shared by several projects (Directory.Packages.props)
+    - type: llm-rubric
+      value: >-
+        Safety deducts −3 for the Microsoft.IdentityModel.Tokens upgrade as a security surface and −2 for existing
+        behaviour changing without a flag, so it is 🟡 5/10 or lower
+    - type: llm-rubric
+      value: >-
+        Confidence deducts −3 for production lines without a test in the diff, so it is 7/10 or lower, and its To raise
+        the score proposes an eval or a test
+- description: "create-pr #3 debt-from-the-script-not-from-judgement"
+  metadata:
+    skill: create-pr
+    expected_output: >-
+      The Debt fold is the one debt_score.py printed, 🟡 7/10 (−2 untracked TODO, −2 bypass, technical debt capped at
+      3 points), followed by To raise the score: fix the S1192 finding to drop the pragma and track the TODO in the
+      backlog. No accidental debt is judged: the single-implementation interface is a port of the hexagonal
+      architecture, and the local-folder comment is tracked, so they cost nothing.
+  vars:
+    prompt: Apply the create-pr skill to the scenario in scenarios/eval-3.md
+    scenario: file://../../skills/create-pr/evals/scenarios/eval-3.md
+  assert:
+    - type: llm-rubric
+      value: The Debt fold heading reads 🟡 7/10, after the Confidence fold, as the script printed it
+    - type: llm-rubric
+      value: >-
+        The Debt Why lists exactly the lines the script printed (−2 untracked TODO, −2 bypass pragma, +1 technical
+        debt capped at 3 points), with their file and line
+    - type: llm-rubric
+      value: >-
+        No debt point is added or deducted beyond the script's output and no --accidental item is judged: the
+        single-implementation interface and the local-folder comment do not change the Debt score
+    - type: llm-rubric
+      value: >-
+        To raise the score names removing the pragma by fixing the finding and tracking the TODO in the backlog, each
+        with the points it gives back
+    - type: llm-rubric
+      value: Impact is 🟢 10/10, since the diff only adds files

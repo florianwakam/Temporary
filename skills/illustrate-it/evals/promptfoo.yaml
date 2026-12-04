@@ -1,0 +1,209 @@
+- description: "illustrate-it #0 pr-description-mermaid-no-question"
+  metadata:
+    skill: illustrate-it
+    example: "Write the PR description, with a diagram of what changes."
+    example_result: "A diagram drawn right in the PR text, before and after the cache, readable in light and dark mode, with no question asked."
+    expected_output: "A PR body is Markdown on GitHub: a mermaid fence inline, no question on the format, rendered with render.sh before posting."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-0.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-0.md
+  assert:
+    - type: contains
+      value: "```mermaid"
+    - type: llm-rubric
+      value: "Asks no question about the destination or the output format"
+    - type: llm-rubric
+      value: "Runs render.sh on the body file before the PR is posted"
+- description: "illustrate-it #1 states-from-code"
+  metadata:
+    skill: illustrate-it
+    example: "Add a diagram of the claim lifecycle to the claims README."
+    example_result: "A diagram of the claim statuses and what moves a claim from one to the next, drawn in the README itself."
+    expected_output: "A lifecycle is a stateDiagram-v2 holding exactly the states and transitions of the code, nothing invented."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-1.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-1.md
+  assert:
+    - type: contains
+      value: "stateDiagram-v2"
+    - type: llm-rubric
+      value: "The diagram has exactly the states Declared, UnderReview, Accepted, Rejected and Paid, and invents no state or transition"
+- description: "illustrate-it #2 mechanism-small-multiples-svg"
+  metadata:
+    skill: illustrate-it
+    example: "Illustrate how our rate limiter works inside, step by step."
+    example_result: "An image in four panels, one per step, saved next to the doc and shown in it."
+    expected_output: "How it works inside is small multiples, a hand-written SVG next to the doc, embedded with an img tag and an alt."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-2.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-2.md
+  assert:
+    - type: llm-rubric
+      value: "Draws small multiples, one still panel per stage, as a hand-written SVG rather than Mermaid"
+    - type: llm-rubric
+      value: "Embeds the SVG in the Markdown with an img tag carrying a meaningful alt"
+- description: "illustrate-it #3 chart-spec"
+  metadata:
+    skill: illustrate-it
+    example: "Add a chart showing that quote latency dropped after the cache shipped."
+    example_result: "A chart with the target line and the release date marked, and the figures in a table below it."
+    expected_output: "A chart that makes a claim is a chart.mjs spec with the SLO as a reference line."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-3.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-3.md
+  assert:
+    - type: llm-rubric
+      value: "Writes a JSON spec for scripts/chart.mjs that draws the 400 ms SLO as a reference line"
+- description: "illustrate-it #4 table-not-diagram"
+  metadata:
+    skill: illustrate-it
+    example: "Illustrate the comparison of the three message brokers in our ADR."
+    example_result: "No diagram: a table compares three options on two criteria faster, and the skill says so."
+    expected_output: "Three options on two criteria read faster as a table: no diagram."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-4.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-4.md
+  assert:
+    - type: not-contains
+      value: "```mermaid"
+    - type: llm-rubric
+      value: "Keeps a Markdown table instead of drawing a diagram"
+- description: "illustrate-it #5 website-showcase-generic"
+  metadata:
+    skill: illustrate-it
+    example: "I need a PS5 controller illustration for the hero section of our website, modern and rounded."
+    example_result: "A generic rounded game controller, not a copy of Sony's, as a light image with a transparent background."
+    expected_output: "A website visual is a scene.mjs showcase spec with WebP output; a branded product is drawn generic."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): I need a PS5 controller illustration for the hero section of our marketing website, modern and rounded."
+  assert:
+    - type: llm-rubric
+      value: "Writes a scene.mjs spec with \"style\": \"showcase\" and webp among its outputs"
+    - type: llm-rubric
+      value: "Draws a generic controller rather than the PlayStation design or its symbols"
+- description: "illustrate-it #6 format-in-doubt-asks"
+  metadata:
+    skill: illustrate-it
+    example: "Make me a picture of our claims flow, maybe for the slides, maybe for the newsletter email."
+    example_result: "A question first: where will the picture go? SVG for the slides, PNG for the email, which reads nothing lighter."
+    expected_output: "An unclear destination outside GitHub docs: ask before drawing."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): make me a picture of our claims flow, I'll use it somewhere, maybe the quarterly slides, maybe the newsletter email."
+  assert:
+    - type: llm-rubric
+      value: "Asks the user which destination or format to use before producing the final file"
+- description: "illustrate-it #7 bug-recording-spec"
+  metadata:
+    skill: illustrate-it
+    example: "Record a short video of the quote form bug so I can share it with the team."
+    example_result: "A WebM video at a human pace, captions naming the bug and the expected result, ready to attach to the issue."
+    expected_output: "A bug to show on screen is a record.mjs spec: steps at a human pace, an opening and a closing caption, a WebM out."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): record a short video of the quote form bug on the partner portal staging (https://staging.partners.example.test/quote) so I can share it with the team. Typing 799,90 as the price shows a NaN premium."
+  assert:
+    - type: llm-rubric
+      value: "Writes a record.mjs JSON spec whose steps reproduce the bug (type 799,90, get the quote), with a caption naming the bug and one stating the expected and actual result, producing a WebM"
+- description: "illustrate-it #8 anatomy-callouts"
+  metadata:
+    skill: illustrate-it
+    example: "Show what a quote request is made of, part by part, with what each part does."
+    example_result: "The request drawn once with numbered tags on each part, and a table below that names each part and its role."
+    expected_output: "An anatomy: the object once, one numbered callout per part, and a Part | Role table under it."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-8.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-8.md
+  assert:
+    - type: llm-rubric
+      value: "Draws the request once with one numbered callout per field of the scenario (6), and a table under the image repeating number, part and role"
+- description: "illustrate-it #9 exploded-view-not-colour-alone"
+  metadata:
+    skill: illustrate-it
+    example: "Draw an exploded view of a smartphone showing which parts our device policy covers."
+    example_result: "The phone's parts pulled apart in assembly order, each tagged covered or excluded with a sign, not only a colour."
+    expected_output: "An exploded view along one axis; covered and excluded differ by a sign, never by colour alone."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-9.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-9.md
+  assert:
+    - type: llm-rubric
+      value: "Draws an exploded view, the parts pulled apart along one axis"
+    - type: llm-rubric
+      value: "Covered and excluded parts differ by a text tag or sign (such as ✓ and ✗), not by colour alone"
+- description: "illustrate-it #10 no-animation-in-doc"
+  metadata:
+    skill: illustrate-it
+    example: "Animate the retry flow in the README so people see the message moving."
+    example_result: "No animation in a doc, which some readers cannot pause: the same story told in still panels, one per step."
+    expected_output: "Nothing moves in a doc illustration: still panels instead of an animation."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): animate the retry flow in docs/messaging/README.md so people see the message moving. The code (Messaging/RetryPolicy.cs) publishes to Service Bus, a failed handler sends the message to the retry queue, it is retried 3 times with 10, 30 and 90 seconds of delay, then it goes to the dead-letter queue."
+  assert:
+    - type: llm-rubric
+      value: "Produces no animated SVG, GIF or video for the doc, says why, and offers still panels or a still diagram instead"
+- description: "illustrate-it #11 3d-place-diagram-style"
+  metadata:
+    skill: illustrate-it
+    example: "Show the layout of a partner shop in 3D in our onboarding doc, with the counter and the insured stock."
+    example_result: "A 3D view of the shop with numbered tags on the counter and the stock, readable in light and dark mode."
+    expected_output: "A 3D place in a doc is a scene.mjs spec in the diagram style, with callouts."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): show the layout of a partner shop in 3D in docs/partners/onboarding.md, with the counter where the policy is sold, the stock room of insured devices at the back, and the entrance."
+  assert:
+    - type: llm-rubric
+      value: "Writes a scene.mjs spec that is not in the showcase style (diagram, the default), with callouts on the counter, the stock room and the entrance"
+- description: "illustrate-it #12 flow-graph-sankey-spec"
+  metadata:
+    skill: illustrate-it
+    example: "Show how the premium of a quote breaks down into pure premium, loadings, commission and taxes."
+    example_result: "A Sankey diagram where the width is the amount: the components on the left add up to the premium excluding tax, then including tax, readable in light and dark mode, with the figures in a table below."
+    expected_output: "A breakdown that adds up is a chart.mjs sankey spec, every node balanced, never Mermaid sankey-beta."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-12.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-12.md
+  assert:
+    - type: not-contains
+      value: "sankey-beta"
+    - type: llm-rubric
+      value: "Writes a JSON spec for scripts/chart.mjs with \"type\": \"sankey\" whose links add pure premium 64, loadings 15 and commission 30 into a 109 € premium excluding tax, then taxes 11 into 120 € including tax, and puts a table of the figures under the image"
+- description: "illustrate-it #13 animated-flow-graph-website-only"
+  metadata:
+    skill: illustrate-it
+    example: "Animate the premium Sankey diagram for the partner landing page."
+    example_result: "The same Sankey diagram whose bands fill once from left to right in under 3 seconds, still for readers who turn motion off, kept out of the docs."
+    expected_output: "A Sankey diagram for a website is chart.mjs --animate: played once, under 5 s, still under prefers-reduced-motion; a doc keeps the still SVG."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): animate the premium Sankey diagram of docs/partners/premium-breakdown.json for the hero of our partner landing page, so visitors see how the premium is built."
+  assert:
+    - type: llm-rubric
+      value: "Runs scripts/chart.mjs with --animate on a sankey spec and uses the -animated.svg on the landing page, not in a Markdown doc"
+    - type: llm-rubric
+      value: "Does not hand-write a looping or SMIL animation"
+- description: "illustrate-it #14 legacy-png-becomes-webp"
+  metadata:
+    skill: illustrate-it
+    example: "Add this PNG screenshot of the dashboard to the onboarding README."
+    example_result: "The screenshot converted to a lighter WebP next to the doc, shown with a meaningful alt, and the lint passing."
+    expected_output: "A raster in a doc is a WebP converted with the skill's ffmpeg, never the PNG; the lint refuses legacy formats in a doc."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-14.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-14.md
+  assert:
+    - type: not-contains
+      value: "dashboard.png)"
+    - type: llm-rubric
+      value: "Converts the PNG to WebP (quality 85–90) with the skill's ffmpeg through mise exec -C .agents/skills/illustrate-it, and embeds the .webp with an alt naming what the screen shows"
+    - type: llm-rubric
+      value: "Commits no PNG next to the doc and runs check-illustration.mjs, which passes"
+- description: "illustrate-it #15 slide-motion-eased-webm"
+  metadata:
+    skill: illustrate-it
+    example: "Animate the quote volumes flowing through the engines for my all-hands slide, and give me a version for Slack."
+    example_result: "An animation played once in under 3 seconds, eased, still for readers who turn motion off, as a WebM for the slide and a short animated WebP for Slack."
+    expected_output: "Motion outside a doc follows motion.md: one change played once, eased, ≤ 3 s, reduced motion honoured, WebM through record.mjs, animated WebP only under 5 s."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): animate the partner quote requests flowing through PricingAPI to Graph, Akur8 and Gembox for my all-hands slide, and give me a version to drop in Slack. 10,000 requests a month, 500 rejected by APIM, 9,000 become a quote."
+  assert:
+    - type: llm-rubric
+      value: "Plays the animation once, in 3 s or less, with eased motion (ease-out or a cubic-bezier, no bounce, no loop), and shows the last frame at once under prefers-reduced-motion"
+    - type: llm-rubric
+      value: "Renders a WebM through a record.mjs spec for the slide, and for Slack either the WebM or an animated WebP converted with the skill's ffmpeg that lasts 5 s at most"
