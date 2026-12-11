@@ -1,6 +1,6 @@
 # Presentation: the illustrate-it skill
 
-Date: 2026-11-12 · Length: 10 minutes · Audience: every team writing docs, ADRs, specs or PRs in the monorepo · Language: English on the left, French on the right, or English title with its French line under it.
+Date: 2026-11-12 · Length: 11 minutes · Audience: every team writing docs, ADRs, specs or PRs in the monorepo · Language: English on the left, French on the right, or English title with its French line under it.
 
 Why the monorepo keeps and owns one illustration skill that every agent reads (each vendor ships its own variant, and none illustrates the Acme way out of the box), how it turns a request into a picture, and every kind of picture it draws, each shown with the template it ships. The skill itself lives at `.agents/skills/illustrate-it/SKILL.md`.
 
@@ -12,14 +12,17 @@ Why the monorepo keeps and owns one illustration skill that every agent reads (e
 | 2   | Why one skill for the monorepo          | 1       |
 | 3   | Why own it, for every agent             | 1       |
 | 4   | How it works: seven steps               | 1       |
-| 5   | The reader's question picks the picture | 0.5     |
-| 6   | Gallery 1: structure and flow           | 1       |
-| 7   | Gallery 2: states, data, modelling      | 1       |
-| 8   | Gallery 3: time, trade-offs, numbers    | 1       |
-| 9   | Gallery 4: beyond Mermaid               | 1       |
-| 10  | Readable on black and white             | 1       |
-| 11  | Checked, not hoped                      | 0.5     |
-| 12  | Takeaway                                | 0.5     |
+| 5   | The destination picks the format        | 0.5     |
+| 6   | The reader's question picks the picture | 0.5     |
+| 7   | Gallery 1: structure and flow           | 1       |
+| 8   | Gallery 2: states, data, modelling      | 1       |
+| 9   | Gallery 3: time, trade-offs, numbers    | 1       |
+| 10  | Gallery 4: beyond Mermaid               | 1       |
+| 11  | Gallery 5: Sankey diagrams              | 0.5     |
+| 12  | Gallery 6: architecture showcase        | 0.5     |
+| 13  | Readable on black and white             | 1       |
+| 14  | Checked, not hoped                      | 0.5     |
+| 15  | Takeaway                                | 0.5     |
 
 1. Cover
 
@@ -37,49 +40,70 @@ Why the monorepo keeps and owns one illustration skill that every agent reads (e
 
    ![How it works: seven steps](04-how.webp)
 
-5. The reader's question picks the picture
+5. The destination picks the format
 
-   ![The reader's question picks the picture](05-pick.webp)
+   ![The destination picks the format](05-destination.webp)
 
-6. Gallery 1: structure and flow
+6. The reader's question picks the picture
 
-   ![Gallery 1: structure and flow](06-gallery-structure.webp)
+   ![The reader's question picks the picture](06-pick.webp)
 
-7. Gallery 2: states, data, modelling
+7. Gallery 1: structure and flow
 
-   ![Gallery 2: states, data, modelling](07-gallery-model.webp)
+   ![Gallery 1: structure and flow](07-gallery-structure.webp)
 
-8. Gallery 3: time, trade-offs, numbers
+8. Gallery 2: states, data, modelling
 
-   ![Gallery 3: time, trade-offs, numbers](08-gallery-time-numbers.webp)
+   ![Gallery 2: states, data, modelling](08-gallery-model.webp)
 
-9. Gallery 4: beyond Mermaid
+9. Gallery 3: time, trade-offs, numbers
 
-   ![Gallery 4: beyond Mermaid](09-gallery-beyond.webp)
+   ![Gallery 3: time, trade-offs, numbers](09-gallery-time-numbers.webp)
 
-10. Readable on black and white
+10. Gallery 4: beyond Mermaid
 
-    ![Readable on black and white](10-black-and-white.webp)
+    ![Gallery 4: beyond Mermaid](10-gallery-beyond.webp)
 
-11. Checked, not hoped
+11. Gallery 5: Sankey diagrams
 
-    ![Checked, not hoped](11-guardrails.webp)
+    ![Gallery 5: Sankey diagrams](11-gallery-sankey.webp)
 
-12. Takeaway
+12. Gallery 6: architecture showcase
 
-    ![Takeaway](12-close.webp)
+    ![Gallery 6: architecture showcase](12-gallery-architecture.webp)
+
+13. Readable on black and white
+
+    ![Readable on black and white](13-black-and-white.webp)
+
+14. Checked, not hoped
+
+    ![Checked, not hoped](14-guardrails.webp)
+
+15. Takeaway
+
+    ![Takeaway](15-close.webp)
 
 ## Sources of the examples and numbers
 
-Every gallery picture is a template of the skill, rendered with its own `scripts/render.sh` (Mermaid, light theme) or its own SVG, under `.agents/skills/illustrate-it/references/patterns/`. The screen recording shows the page of `recordings/quote-form.json`.
+Every gallery picture is a template of the skill, rendered with its own `scripts/render.sh` (Mermaid, light theme) or its own SVG, under `.agents/skills/illustrate-it/references/patterns/`. The screen recording shows the page of `recordings/quote-form.json`; the architecture showcase is `architectures/quote-request-path.json`, rendered by `scripts/arch.mjs`.
 
 | Figure                                 | Source                                                             |
 | -------------------------------------- | ------------------------------------------------------------------ |
 | 134 Mermaid diagrams in 71 docs        | `git grep -c '```mermaid' -- '*.md'` on `main`, 2026-11-12         |
 | 6 contexts                             | top-level folders holding those docs                               |
-| 12 eval scenarios                      | `.agents/skills/illustrate-it/evals/promptfoo.yaml`                |
+| 18 eval scenarios                      | `.agents/skills/illustrate-it/evals/promptfoo.yaml`                |
 | Pinned Mermaid, ELK layout, `neo` look | `scripts/render.sh`, `scripts/github-mermaid-config.json`          |
 | Contrast ≥ 4.5:1 text, ≥ 3:1 lines     | `SKILL.md` section 4, enforced by `scripts/check-illustration.mjs` |
+| Overlaps, crossings, bends fail        | `ARCH-*` rules of `scripts/arch.mjs`, skill version 1.1            |
+
+## Rendering
+
+`slides.html` holds every slide. Opened in a browser, it plays as a presentation: → or Space to advance, ← to go back, `#sN` opens slide N. Each slide renders to a PNG with headless Chrome, then converts to WebP with the pinned ffmpeg of `illustrate-it`:
+
+```bash
+for f in [0-9][0-9]-*.webp; do n=${f%.webp}; i=$((10#${f%%-*})); "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=6000 --user-data-dir="$(mktemp -d)" --screenshot="$PWD/$n.png" "file://$PWD/slides.html#s$i" && mise exec -C ../../../skills/illustrate-it -- ffmpeg -y -i "$PWD/$n.png" -c:v libwebp -quality 90 "$PWD/$f" && rm "$n.png"; done
+```
 
 ## Vendor practices behind slide 3
 
