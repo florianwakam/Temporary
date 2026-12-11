@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Loi d’Amdahl : l’IA nous fait-elle vraiment livrer plus vite ?</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #2a3240;
+}
+body > section {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto 40px;
+}
+aside {
+  display: none;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 32px;
+  line-height: 1.35;
+}
+section.src {
+  padding: 128px 128px 160px;
+}
+section.dark {
+  background: #0e1626;
+  color: #c9d3e0;
+}
+section.light {
+  background: #f5f3ee;
+  color: #3d4a5c;
+}
+section.accent {
+  background: #f0a33a;
+  color: #0e1626;
+}
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  margin: 0;
+  line-height: 1.1;
+}
+h1 {
+  font-size: 120px;
+  font-weight: 700;
+}
+h2 {
+  font-size: 72px;
+  font-weight: 700;
+}
+h3 {
+  font-size: 44px;
+  font-weight: 600;
+}
+.dark h1,
+.dark h2,
+.dark h3 {
+  color: #f5f3ee;
+}
+.light h1,
+.light h2,
+.light h3 {
+  color: #0e1626;
+}
+.accent h1,
+.accent h2,
+.accent h3 {
+  color: #0e1626;
+}
+p {
+  margin: 0;
+  font-size: 32px;
+}
+.eyebrow {
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.dark .eyebrow {
+  color: #f0a33a;
+}
+.light .eyebrow {
+  color: #9a5a08;
+}
+.accent .eyebrow {
+  color: #0e1626;
+}
+.en {
+  font-size: 24px;
+  font-style: italic;
+  margin-top: 12px;
+}
+.dark .en {
+  color: #8fa3bc;
+}
+.light .en {
+  color: #5a6878;
+}
+.accent .en {
+  color: #3a2a10;
+}
+.small {
+  font-size: 24px;
+}
+.mono {
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+}
+.source {
+  position: absolute;
+  left: 128px;
+  bottom: 56px;
+  width: 1664px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.dark .source {
+  color: #8fa3bc;
+}
+.light .source {
+  color: #5a6878;
+}
+.accent .source {
+  color: #3a2a10;
+}
+.grid {
+  display: grid;
+  gap: 32px;
+  margin-top: 56px;
+}
+.g2 {
+  grid-template-columns: 1fr 1fr;
+}
+.g3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.g4 {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.g5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.card {
+  padding: 40px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dark .card {
+  background: #17233a;
+  border: 2px solid #2a3a57;
+}
+.light .card {
+  background: #fdfcf9;
+  border: 2px solid #ddd7cb;
+}
+.card .tag {
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+  font-size: 24px;
+  font-weight: 600;
+}
+.dark .card .tag {
+  color: #f0a33a;
+}
+.light .card .tag {
+  color: #9a5a08;
+}
+.big {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dark .big {
+  color: #f0a33a;
+}
+.light .big {
+  color: #9a5a08;
+}
+.quote {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.row {
+  display: flex;
+  gap: 64px;
+  align-items: center;
+}
+.spacer {
+  flex: 1;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 48px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 18px 24px;
+  font-size: 28px;
+  line-height: 1.3;
+}
+th {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.dark th {
+  color: #f0a33a;
+  border-bottom: 2px solid #f0a33a;
+}
+.dark td {
+  border-bottom: 1px solid #2a3a57;
+}
+.light th {
+  color: #9a5a08;
+  border-bottom: 2px solid #9a5a08;
+}
+.light td {
+  border-bottom: 1px solid #ddd7cb;
+}
+td b {
+  font-weight: 600;
+}
+.dark td b {
+  color: #f5f3ee;
+}
+.light td b {
+  color: #0e1626;
+}
+.badge {
+  display: inline-block;
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 2px 12px;
+  border-radius: 8px;
+}
+.b-rumor {
+  background: #f0a33a;
+  color: #0e1626;
+}
+.b-fact {
+  background: #4fc3dc;
+  color: #0e1626;
+}
+.fragment {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+.fragment.visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+.d1 {
+  animation-delay: 0.15s;
+}
+.d2 {
+  animation-delay: 0.3s;
+}
+.d3 {
+  animation-delay: 0.45s;
+}
+.d4 {
+  animation-delay: 0.6s;
+}
+.d5 {
+  animation-delay: 0.75s;
+}
+
+* {
+  animation: none !important;
+}
+.fragment {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- deck additions ---- */
+.cover-grid { display: flex; flex-direction: row; gap: 64px; align-items: center; flex: 1; }
+.cover-text { display: flex; flex-direction: column; width: 1100px; flex-shrink: 0; }
+.cover-title { font-size: 92px; line-height: 1.05; }
+.cover-who { font-size: 32px; color: #f5f3ee; margin-top: 48px; }
+.cover-date { font-size: 24px; color: #8fa3bc; margin-top: 8px; }
+.bottle { position: relative; width: 500px; height: 740px; flex-shrink: 0; }
+.bottle-label { position: absolute; font-family: "JetBrains Mono", Courier New, monospace; font-size: 24px; color: #f0a33a; width: 200px; }
+.bottle-label-b { position: absolute; font-family: "JetBrains Mono", Courier New, monospace; font-size: 24px; color: #4fc3dc; width: 240px; }
+
+.hl { color: #9a5a08; }
+.dark .hl { color: #f0a33a; }
+.hl-b { color: #2a6f97; }
+.dark .hl-b { color: #4fc3dc; }
+.lede { font-size: 32px; margin-top: 32px; }
+
+.poll-row { display: flex; flex-direction: row; gap: 96px; margin-top: 72px; }
+.poll-col { display: flex; flex-direction: column; width: 784px; }
+.poll-num { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 160px; font-weight: 700; line-height: 1; color: #0e1626; }
+.poll-cap { font-size: 32px; color: #0e1626; margin-top: 12px; }
+.poll-tag { font-family: "JetBrains Mono", Courier New, monospace; font-size: 24px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #3a2a10; }
+
+.premise-num { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 72px; font-weight: 700; color: #9a5a08; line-height: 1; }
+.card-txt { font-size: 28px; line-height: 1.4; }
+
+.def { font-size: 36px; font-style: italic; margin-top: 16px; color: #3d4a5c; }
+.formula-row { display: flex; flex-direction: row; gap: 64px; align-items: center; margin-top: 56px; }
+.frac { display: flex; flex-direction: row; align-items: center; gap: 32px; flex-shrink: 0; }
+.frac-s { font-family: "JetBrains Mono", Courier New, monospace; font-size: 72px; font-weight: 600; white-space: nowrap; color: #0e1626; }
+.frac-col { display: flex; flex-direction: column; align-items: center; width: 700px; }
+.frac-num { font-family: "JetBrains Mono", Courier New, monospace; font-size: 72px; font-weight: 600; color: #0e1626; white-space: nowrap; }
+.frac-bar { width: 700px; height: 6px; background: #0e1626; margin: 12px 0; }
+.legend { display: flex; flex-direction: column; gap: 24px; width: 640px; }
+.legend-key { font-family: "JetBrains Mono", Courier New, monospace; font-weight: 600; }
+.callout { background: #0e1626; color: #f5f3ee; padding: 28px 40px; border-radius: 16px; margin-top: 48px; }
+.callout .hl { color: #f0a33a; }
+
+.tracks { display: flex; flex-direction: column; gap: 40px; margin-top: 56px; }
+.track { display: flex; flex-direction: row; align-items: center; gap: 24px; }
+.track-meta { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; }
+.track-label { font-size: 24px; font-weight: 600; }
+.total { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 32px; font-weight: 700; color: #0e1626; white-space: nowrap; }
+.bar { display: flex; flex-direction: row; height: 80px; flex-shrink: 0; }
+.seg { flex-shrink: 0; height: 80px; line-height: 80px; padding: 0 12px; font-size: 24px; white-space: nowrap; border-right: 3px solid #f5f3ee; }
+.seg-grey { background: #ddd7cb; color: #0e1626; }
+.seg-blue { background: #2a6f97; color: #f5f3ee; }
+.mathline { font-family: "JetBrains Mono", Courier New, monospace; font-size: 28px; margin-top: 40px; color: #0e1626; }
+
+.chart-host { position: relative; width: 1664px; height: 620px; margin-top: 24px; }
+.axis-y { position: absolute; left: 0; width: 100px; text-align: right; font-size: 24px; }
+.axis-x { position: absolute; width: 120px; text-align: center; font-size: 24px; }
+.axis-title { position: absolute; font-size: 24px; }
+.curve-label { position: absolute; left: 1150px; width: 514px; font-size: 24px; font-weight: 600; white-space: nowrap; }
+
+.mega-row { display: flex; flex-direction: row; gap: 96px; margin-top: 64px; }
+.mega-col { display: flex; flex-direction: column; width: 784px; }
+.mega { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 200px; font-weight: 700; line-height: 1; letter-spacing: -4px; }
+.mega-cap { font-size: 32px; margin-top: 16px; }
+
+.flow-rows { display: flex; flex-direction: column; gap: 48px; margin-top: 56px; }
+.flow-row { display: flex; flex-direction: row; align-items: center; }
+.flow-label { width: 200px; flex-shrink: 0; margin-right: 24px; font-size: 24px; font-weight: 600; color: #0e1626; }
+.stage { width: 248px; flex-shrink: 0; padding: 20px 12px; border: 3px solid #b9b2a3; border-radius: 12px; background: #fdfcf9; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.stage-hot { border: 6px solid #9a5a08; }
+.stage-fast { background: #2a6f97; border-color: #2a6f97; }
+.stage-name { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 28px; font-weight: 700; color: #0e1626; text-align: center; }
+.stage-fast .stage-name { color: #f5f3ee; }
+.stage-sub { font-size: 24px; text-align: center; }
+.stage-sub-hot { font-size: 24px; font-weight: 600; color: #9a5a08; text-align: center; }
+.stage-sub-fast { font-size: 24px; color: #f5f3ee; text-align: center; }
+.arrow { width: 40px; flex-shrink: 0; text-align: center; font-size: 32px; color: #5a6878; }
+
+.actions { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; }
+.action { display: flex; flex-direction: row; gap: 28px; align-items: baseline; }
+.action-num { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 44px; font-weight: 700; color: #9a5a08; width: 48px; flex-shrink: 0; }
+.action-h { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 32px; font-weight: 700; color: #0e1626; width: 420px; flex-shrink: 0; }
+.action-txt { font-size: 28px; line-height: 1.35; }
+
+.close-quote { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 56px; font-weight: 500; line-height: 1.2; color: #0e1626; }
+.punch { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.05; color: #0e1626; margin-top: 72px; }
+
+.refs { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 40px; }
+.refs h3 { font-size: 32px; margin-bottom: 16px; }
+.refs p { font-size: 24px; line-height: 1.4; margin-bottom: 12px; }
+.src-table td, .src-table th { font-size: 24px; padding: 10px 14px; }
+.src-table { margin-top: 24px; }
+.tracks { gap: 56px; margin-top: 72px; }
+.bar, .seg { height: 104px; }
+.seg { line-height: 104px; font-size: 28px; }
+.track-label { font-size: 28px; }
+.total { font-size: 36px; }
+.mathline { font-size: 32px; margin-top: 56px; }
+.flow-rows { gap: 72px; margin-top: 72px; }
+.stage { padding: 32px 12px; }
+.stage-name { font-size: 32px; }
+.flow-label { font-size: 28px; }
+.card-txt { font-size: 32px; }
+</style>
+</head>
+<body>
+<section id="s1" class="dark" aria-label="Loi d'Amdahl : l'IA nous fait-elle vraiment livrer plus vite ?">
+<div class="cover-grid">
+<div class="cover-text">
+<p class="eyebrow">TechTalk · 10 min</p>
+<h1 class="cover-title">Loi d’Amdahl : l’IA nous fait-elle vraiment livrer plus vite ?</h1>
+<p class="cover-who">Florian METOZ · Équipe Billing</p>
+<p class="cover-date">9 décembre 2026</p>
+</div>
+<div class="bottle fragment">
+<svg role="img" aria-label="Une bouteille remplie de points bleus, le code produit ; seuls deux points orange passent par le goulot étroit : décider et relire." width="480" height="720" viewBox="0 0 480 720" style="position:absolute; left:0; top:0">
+<path d="M200 40 L280 40 L280 190 C280 240 420 260 420 330 L420 650 Q420 690 380 690 L100 690 Q60 690 60 650 L60 330 C60 260 200 240 200 190 Z" fill="none" stroke="#c9d3e0" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#4fc3dc">
+<circle cx="110" cy="370" r="11"/><circle cx="150" cy="370" r="11"/><circle cx="190" cy="370" r="11"/><circle cx="230" cy="370" r="11"/><circle cx="270" cy="370" r="11"/><circle cx="310" cy="370" r="11"/><circle cx="350" cy="370" r="11"/><circle cx="390" cy="370" r="11"/>
+<circle cx="110" cy="410" r="11"/><circle cx="150" cy="410" r="11"/><circle cx="190" cy="410" r="11"/><circle cx="230" cy="410" r="11"/><circle cx="270" cy="410" r="11"/><circle cx="310" cy="410" r="11"/><circle cx="350" cy="410" r="11"/><circle cx="390" cy="410" r="11"/>
+<circle cx="110" cy="450" r="11"/><circle cx="150" cy="450" r="11"/><circle cx="190" cy="450" r="11"/><circle cx="230" cy="450" r="11"/><circle cx="270" cy="450" r="11"/><circle cx="310" cy="450" r="11"/><circle cx="350" cy="450" r="11"/><circle cx="390" cy="450" r="11"/>
+<circle cx="110" cy="490" r="11"/><circle cx="150" cy="490" r="11"/><circle cx="190" cy="490" r="11"/><circle cx="230" cy="490" r="11"/><circle cx="270" cy="490" r="11"/><circle cx="310" cy="490" r="11"/><circle cx="350" cy="490" r="11"/><circle cx="390" cy="490" r="11"/>
+<circle cx="110" cy="530" r="11"/><circle cx="150" cy="530" r="11"/><circle cx="190" cy="530" r="11"/><circle cx="230" cy="530" r="11"/><circle cx="270" cy="530" r="11"/><circle cx="310" cy="530" r="11"/><circle cx="350" cy="530" r="11"/><circle cx="390" cy="530" r="11"/>
+<circle cx="110" cy="570" r="11"/><circle cx="150" cy="570" r="11"/><circle cx="190" cy="570" r="11"/><circle cx="230" cy="570" r="11"/><circle cx="270" cy="570" r="11"/><circle cx="310" cy="570" r="11"/><circle cx="350" cy="570" r="11"/><circle cx="390" cy="570" r="11"/>
+<circle cx="110" cy="610" r="11"/><circle cx="150" cy="610" r="11"/><circle cx="190" cy="610" r="11"/><circle cx="230" cy="610" r="11"/><circle cx="270" cy="610" r="11"/><circle cx="310" cy="610" r="11"/><circle cx="350" cy="610" r="11"/><circle cx="390" cy="610" r="11"/>
+<circle cx="110" cy="650" r="11"/><circle cx="150" cy="650" r="11"/><circle cx="190" cy="650" r="11"/><circle cx="230" cy="650" r="11"/><circle cx="270" cy="650" r="11"/><circle cx="310" cy="650" r="11"/><circle cx="350" cy="650" r="11"/><circle cx="390" cy="650" r="11"/>
+</g>
+<g fill="#f0a33a"><circle cx="240" cy="90" r="11"/><circle cx="240" cy="150" r="11"/></g>
+</svg>
+<p class="bottle-label" style="left:290px; top:60px">← goulot :<br>décider,<br>relire</p>
+<p class="bottle-label-b" style="left:250px; top:700px">code généré</p>
+</div>
+</div>
+<aside>(≈ 30 s) Se présenter. Écran partagé : seulement le titre. Question posée par le titre : l’IA nous fait-elle livrer plus vite ? CLIC : la bouteille. On remplit le corps de code généré, mais tout doit passer par le goulot : décider quoi construire, relire ce qui a été produit. C’est tout le talk.</aside>
+</section>
+
+<section id="s2" class="accent src" aria-label="Sondage : livrez-vous plus vite avec l'IA ?">
+<p class="eyebrow">Sondage · levez la main</p>
+<h2>Depuis que vous codez avec l’IA, livrez-vous plus vite ?</h2>
+<div class="fragment">
+<div class="poll-row">
+<div class="poll-col"><p class="poll-tag">Mesuré · outils début 2025</p><p class="poll-num">+19&#160;%</p><p class="poll-cap">de temps avec l’IA. Les développeurs croyaient avoir gagné 20&#160;%.</p></div>
+<div class="poll-col"><p class="poll-tag">Mesuré · outils fin 2025</p><p class="poll-num">−18&#160;%</p><p class="poll-cap">de temps avec l’IA, pour 10 des 16 développeurs de 2025 (IC −38&#160;% à +9&#160;%).</p></div>
+</div>
+<p class="lede">En 2026, 87&#160;% des développeurs se disent plus rapides. L’équipe livre-t-elle plus vite pour autant ?</p>
+<p class="source">METR, Becker et al. (2025), Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, arXiv:2507.09089, préprint, 16 devs · METR (2026), We are Changing our Developer Productivity Experiment Design, billet, 57 devs · Atlassian (2026), State of DevEx, éditeur, déclaratif</p>
+</div>
+<aside>(≈ 65 s) Faire lever les mains, laisser 5 secondes, commenter : « beaucoup de mains ». PAUSE. CLIC : METR, un institut indépendant, mesure ça en essai randomisé, sur les vraies tâches de développeurs open source expérimentés. Début 2025, avec les outils de l’époque : 19&#160;% de temps en plus, alors qu’ils croyaient avoir gagné 20&#160;%. Ce chiffre a beaucoup circulé, et il est périmé : METR le dit lui-même. Avec les outils de fin 2025, dix des seize développeurs de 2025, revenus pour la nouvelle étude, mettent en moyenne 18&#160;% de temps en moins. Honnêtement : l’intervalle va de −38&#160;% à +9&#160;%, il traverse encore zéro, et c’est une borne basse, car les plus convaincus refusent désormais de travailler sans IA. Donc les développeurs vont plutôt plus vite, en moyenne, sans qu’on sache encore de combien. Et ils le ressentent : en 2026, 87&#160;% se disent plus rapides chez Atlassian. Mais c’est une mesure par tâche, pas par équipe : la question du talk, c’est pourquoi l’équipe ne livre pas d’autant plus vite.</aside>
+</section>
+
+<section id="s3" class="light src" aria-label="Trois faits de départ">
+<p class="eyebrow">Prémisses</p>
+<h2>Trois faits que personne ne conteste</h2>
+<div class="grid g3">
+<div class="card"><p class="premise-num">1</p><h3>Livrer est une chaîne</h3><p class="card-txt">Cadrer, concevoir, coder, relire, tester, déployer : une fonctionnalité passe par chaque maillon.</p></div>
+<div class="card"><p class="premise-num">2</p><h3>L’IA accélère surtout un maillon</h3><p class="card-txt">Les assistants de code écrivent du code. Ils ne décident pas quoi construire et n’approuvent pas la mise en production.</p></div>
+<div class="card"><p class="premise-num">3</p><h3>La chaîne va au pas du plus lent</h3><p class="card-txt">Le débit d’un flux est fixé par son goulot d’étranglement : l’étape où le travail attend.</p></div>
+</div>
+<p class="source">Sources : Goldratt, E. M. et Cox, J. (1984), The Goal, North River Press · théorie des contraintes</p>
+<aside>(≈ 35 s) Poser les prémisses avant d’argumenter, pour ne pas les retrouver en objections. Un : livrer, c’est une chaîne. Deux : l’IA de code accélère surtout un maillon, l’écriture. Trois : une chaîne avance au pas de son maillon le plus lent, c’est la théorie des contraintes de Goldratt. Tout le reste du talk découle de ces trois faits.</aside>
+</section>
+
+<section id="s4" class="light src" aria-label="Loi d'Amdahl : définition">
+<p class="eyebrow">Définition</p>
+<h2>Loi d’Amdahl <span class="hl">(n. f., 1967)</span></h2>
+<p class="def">Le gain global d’une accélération est plafonné par la part du travail qu’elle ne touche pas.</p>
+<div class="formula-row">
+<div class="frac" role="img" aria-label="S égale 1 divisé par, 1 moins p, plus p divisé par s">
+<p class="frac-s">S&#160;=</p>
+<div class="frac-col">
+<p class="frac-num">1</p>
+<div class="frac-bar"></div>
+<p class="frac-num"><span class="hl">(1 − p)</span> + <span class="hl-b">p / s</span></p>
+</div>
+</div>
+<div class="legend">
+<p><span class="legend-key">S</span> : gain global de vitesse</p>
+<p><span class="legend-key hl-b">p</span> : part du temps que l’IA accélère</p>
+<p><span class="legend-key hl-b">s</span> : facteur d’accélération de cette part</p>
+</div>
+</div>
+<div class="callout"><p>Quand <span class="mono">s → ∞</span>, <span class="mono">S → 1 / (1 − p)</span>. <b class="hl">Le plafond ne dépend que de p.</b></p></div>
+<p class="source">D’après Amdahl, G. M. (1967), Validity of the single processor approach to achieving large scale computing capabilities, AFIPS Spring Joint Computer Conference, vol. 30, pp. 483–485 · argument verbal, formule écrite plus tard (Gustafson, 1988)</p>
+<aside>(≈ 50 s) Gene Amdahl, IBM, 1967 : il parlait de processeurs parallèles. La partie séquentielle d’un programme borne le gain, quel que soit le nombre de processeurs. Transposé à une équipe : p, la part de la semaine que l’IA accélère ; s, de combien. Point clé : même avec une IA infiniment rapide, le gain tend vers 1 sur 1 moins p. Le plafond dépend de p, pas de la vitesse de l’outil. La formule moderne a été écrite d’après son article, qui la décrit en mots.</aside>
+</section>
+
+<section id="s5" class="light src" aria-label="Calcul : semaine de 35 heures">
+<p class="eyebrow">Calcul · une semaine de 35 h</p>
+<h2>Si le code pèse un tiers, le gain plafonne à 1,5×</h2>
+<div class="tracks">
+<div class="track"><div class="track-meta"><p class="track-label">Sans IA</p><p class="total">35 h · 1×</p></div>
+<div class="bar"><p class="seg seg-blue" style="width:443px">Code 11,7 h</p><p class="seg seg-grey" style="width:887px">Tout le reste 23,3 h</p></div></div>
+<div class="track"><div class="track-meta"><p class="track-label">IA 10× sur le code</p><p class="total"><span class="hl-b">24,5 h · 1,43×</span></p></div>
+<div class="bar"><p class="seg seg-blue" style="width:44px"></p><p class="seg seg-grey" style="width:887px">Tout le reste 23,3 h</p></div></div>
+<div class="track"><div class="track-meta"><p class="track-label">IA infiniment rapide</p><p class="total"><span class="hl">23,3 h · 1,5× max</span></p></div>
+<div class="bar"><p class="seg seg-grey" style="width:887px">Tout le reste 23,3 h</p></div></div>
+</div>
+<p class="mathline">IA 10× : 1 / (0,67 + 0,33 / 10) ≈ 1,43   ·   IA infinie : 1 / 0,67 = 1,5</p>
+<p class="source">Hypothèse p ≈ 1/3 d’après Melvynx (2026), vidéo YouTube · Tidelift (2019), enquête développeurs reprise par Sonar : 32&#160;% du temps à écrire ou améliorer du code, avant les assistants IA</p>
+<aside>(≈ 45 s) Le calcul de la vidéo qui m’a inspiré. 35 heures, un tiers de code (Tidelift mesurait 32 % en 2019), 11,7 heures. Une IA dix fois plus rapide : il reste 1,2 heure de code et 23,3 heures de tout le reste. 24,5 heures, soit 1,43 fois plus vite, pas 10. Infiniment rapide : 1,5, et pas plus. Demander à la salle : votre p, c’est combien ?</aside>
+</section>
+
+<section id="s6" class="light src" aria-label="Le plafond dépend de p, pas de s">
+<p class="eyebrow">Chiffre clé</p>
+<h2>Chez Microsoft, le plafond tombe à 1,12×</h2>
+<div class="chart-host">
+<svg role="img" aria-label="Gain global selon le facteur d’accélération s de 1 à 20, pour quatre valeurs de p. À s = 20 : p = 11&#160;% donne 1,12×, p = 33&#160;% donne 1,46×, p = 50&#160;% donne 1,9×, p = 80&#160;% donne 4,2×. Les courbes s’aplatissent vite." width="1180" height="560" viewBox="0 0 1180 560" style="position:absolute; left:0; top:0">
+<g stroke="#ddd7cb" stroke-width="2"><line x1="120" y1="40" x2="1120" y2="40"/><line x1="120" y1="160" x2="1120" y2="160"/><line x1="120" y1="280" x2="1120" y2="280"/><line x1="120" y1="400" x2="1120" y2="400"/><line x1="120" y1="520" x2="1120" y2="520"/></g>
+<polyline fill="none" stroke="#0e1626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="120,520 172.6,440 225.3,382.8 330.5,306.6 488.4,240 699,190 1120,140"/>
+<polyline fill="none" stroke="#8a8f99" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="120,520 172.6,480 225.3,460 330.5,440 488.4,426.6 699,418.5 1120,411.4"/>
+<polyline fill="none" stroke="#2a6f97" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="120,520 172.6,496.2 225.3,486.2 330.5,476.9 488.4,471.3 699,467.9 1120,465.2"/>
+<polyline fill="none" stroke="#9a5a08" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" points="120,520 172.6,513 225.3,510.5 330.5,508.5 488.4,507.3 699,506.6 1120,506"/>
+<circle cx="1120" cy="140" r="8" fill="#0e1626"/><circle cx="1120" cy="411.4" r="8" fill="#8a8f99"/><circle cx="1120" cy="465.2" r="8" fill="#2a6f97"/>
+<circle cx="1120" cy="506" r="12" fill="#9a5a08" stroke="#f5f3ee" stroke-width="4"/>
+</svg>
+<p class="axis-y" style="top:23px">5×</p>
+<p class="axis-y" style="top:143px">4×</p>
+<p class="axis-y" style="top:263px">3×</p>
+<p class="axis-y" style="top:383px">2×</p>
+<p class="axis-y" style="top:503px">1×</p>
+<p class="axis-x" style="left:60px; top:536px">s = 1</p>
+<p class="axis-x" style="left:534px; top:536px">10</p>
+<p class="axis-x" style="left:1060px; top:536px">20</p>
+<p class="axis-title" style="left:640px; top:576px; width:460px">s : accélération de l’IA →</p>
+<p class="curve-label" style="top:124px">p = 80&#160;% → 4,2×</p>
+<p class="curve-label" style="top:395px">p = 50&#160;% → 1,9×</p>
+<p class="curve-label hl-b" style="top:442px">p = 33&#160;% → 1,46× (vidéo)</p>
+<p class="curve-label hl" style="top:490px">p = 11&#160;% → 1,12× (Microsoft)</p>
+</div>
+<p class="source">Microsoft Research (2025), Time Warp: The Gap Between Developers’ Ideal vs Actual Workweeks in an AI-Driven Era, ICSE SEIP 2025, arXiv:2502.15287 · ≈ 11&#160;% de la semaine à coder, déclaratif, 484 devs Microsoft · valeurs à s = 20</p>
+<aside>(≈ 50 s) Le chiffre clé. Microsoft a demandé à 484 développeurs comment ils avaient passé leur semaine : environ 11&#160;% à coder de nouvelles fonctionnalités. Avec ce p, même une IA 20 fois plus rapide donne 1,12 fois plus vite. Les courbes s’aplatissent toutes : doubler la vitesse de l’outil ne rapporte presque rien. Ce qui déplace le plafond, c’est p : mettre l’IA aussi sur le débogage, les tests, la revue, le cadrage. Nuance : dans l’étude, le débogage et les tests sont comptés à part.</aside>
+</section>
+
+<section id="s7" class="dark src" aria-label="L'IA rend du temps, la relecture et l'organisation le reprennent">
+<p class="eyebrow">Sur le terrain</p>
+<h2>L’IA rend du temps. La relecture et l’organisation le reprennent.</h2>
+<div class="mega-row">
+<div class="mega-col"><p class="mega hl-b">26&#160;%</p><p class="mega-cap">gagnent encore 10 h ou plus par semaine grâce à l’IA en 2026, contre 68&#160;% en 2025</p></div>
+<div class="mega-col"><p class="mega hl">49&#160;%</p><p class="mega-cap">passent 4 h ou plus par semaine à relire, corriger et re-prompter l’IA</p></div>
+</div>
+<p class="lede">Et 72&#160;% subissent autant ou plus de frictions qu’avant l’IA : chercher l’information, attendre une décision, relire.</p>
+<p class="source">Sources : Atlassian (2025, 2026), State of Developer Experience, rapports d’éditeur · 3 500 puis 1 560 répondants, déclaratif · chiffres 2026 lus dans InfoQ, 27 oct. 2026</p>
+<aside>(≈ 40 s) Amdahl en conditions réelles, et c’est l’éditeur de Jira qui le mesure. En 2025, 68&#160;% des développeurs disaient gagner plus de 10 heures par semaine avec l’IA. En 2026, ils ne sont plus que 26&#160;%. Où est passé le temps ? La moitié passe maintenant au moins 4 heures par semaine à relire, corriger et re-prompter ce que l’IA produit. Et 72&#160;% ont autant ou plus de frictions qu’avant : chercher l’information, attendre une décision. Le gain local est absorbé par tout ce qu’on n’a pas touché. Chiffres déclaratifs, échantillons différents d’une année à l’autre : un ordre de grandeur.</aside>
+</section>
+
+<section id="s8" class="dark src" aria-label="Plus de code produit, plus de code à relire">
+<p class="eyebrow">Le goulot se déplace</p>
+<h2>Plus de code produit, plus de code à relire</h2>
+<div class="grid g3">
+<div class="card"><p class="big">+98&#160;%</p><p class="card-txt">de pull requests (demandes de fusion de code) mergées dans les équipes très équipées en IA</p></div>
+<div class="card"><p class="big">+91&#160;%</p><p class="card-txt">de temps de revue de ces pull requests, dans les mêmes équipes</p></div>
+<div class="card"><p class="big">−7,2&#160;%</p><p class="card-txt">de stabilité des livraisons pour 25&#160;% d’adoption de l’IA en plus</p></div>
+</div>
+<p class="lede">Et en 2025, DORA voit enfin le débit des équipes progresser avec l’IA… mais l’instabilité des livraisons continue d’augmenter.</p>
+<p class="source">Faros AI (2025), The AI Productivity Paradox, rapport d’éditeur, 10 000+ devs, équipes forte vs faible adoption · DORA (2024), Accelerate State of DevOps · DORA (2025), State of AI-assisted Software Development, Google Cloud</p>
+<aside>(≈ 55 s) Ce que mesurent les données. Faros, sur la télémétrie de plus de 10 000 développeurs : les équipes très équipées en IA mergent deux fois plus de pull requests, mais le temps de revue double aussi. Le goulot a bougé vers la relecture. Faros vend un outil de mesure : je le précise. DORA, le programme de recherche de Google sur la livraison logicielle, mesurait en 2024 une stabilité en baisse quand l’adoption de l’IA monte ; en 2025, le débit s’améliore enfin, mais l’instabilité continue d’augmenter. L’IA amplifie le système existant.</aside>
+</section>
+
+<section id="s9" class="light src" aria-label="Le goulot passe du code à la décision et à la revue">
+<p class="eyebrow">Mécanisme</p>
+<h2>Le goulot passe du clavier à la décision et à la revue</h2>
+<div class="flow-rows">
+<div class="flow-row">
+<p class="flow-label">Avant l’IA</p>
+<div class="stage"><p class="stage-name">Cadrage</p><p class="stage-sub">quoi construire</p></div><p class="arrow">→</p>
+<div class="stage"><p class="stage-name">Conception</p><p class="stage-sub">comment</p></div><p class="arrow">→</p>
+<div class="stage stage-hot"><p class="stage-name">Code</p><p class="stage-sub-hot">goulot</p></div><p class="arrow">→</p>
+<div class="stage"><p class="stage-name">Revue</p><p class="stage-sub">relire, tester</p></div><p class="arrow">→</p>
+<div class="stage"><p class="stage-name">Déploiement</p><p class="stage-sub">en production</p></div>
+</div>
+<div class="flow-row">
+<p class="flow-label">Avec l’IA</p>
+<div class="stage stage-hot"><p class="stage-name">Cadrage</p><p class="stage-sub-hot">goulot : décider</p></div><p class="arrow">→</p>
+<div class="stage"><p class="stage-name">Conception</p><p class="stage-sub">comment</p></div><p class="arrow">→</p>
+<div class="stage stage-fast"><p class="stage-name">Code</p><p class="stage-sub-fast">accéléré</p></div><p class="arrow">→</p>
+<div class="stage stage-hot"><p class="stage-name">Revue</p><p class="stage-sub-hot">goulot : valider</p></div><p class="arrow">→</p>
+<div class="stage"><p class="stage-name">Déploiement</p><p class="stage-sub">en production</p></div>
+</div>
+</div>
+<p class="lede">Deux nouvelles contraintes : savoir <b>quoi</b> construire, et pouvoir <b>faire confiance</b> à ce qui a été généré.</p>
+<p class="source">D’après Goldratt et Cox (1984), The Goal · constat : Faros AI (2025), temps de revue en hausse</p>
+<aside>(≈ 40 s) Le mécanisme. Avant, le code était souvent l’étape lente. Avec l’IA, il arrive vite et en volume, et la contrainte saute ailleurs. En amont : décider quoi construire, car une spécification floue produit vite du mauvais code. En aval : valider ce qui a été produit. Optimiser une étape qui n’est pas le goulot remplit juste la file devant le goulot.</aside>
+</section>
+
+<section id="s10" class="dark src" aria-label="Regard critique : un plafond optimiste">
+<p class="eyebrow">Regard critique</p>
+<h2>Amdahl donne un plafond optimiste, pas une prévision</h2>
+<div class="grid g2">
+<div class="card"><p class="tag">Le travail n’est pas fixe</p><p class="card-txt">Amdahl suppose le même travail, fait plus vite. On produit plus (loi de Gustafson) : deux fois plus de pull requests, deux fois plus à relire.</p></div>
+<div class="card"><p class="tag">Les étapes se tiennent</p><p class="card-txt">Accélérer le code alourdit l’aval : plus de changements à relire, revue plus longue, livraisons moins stables. Le gain d’équipe peut fondre.</p></div>
+<div class="card"><p class="tag">p n’est pas une constante</p><p class="card-txt">L’IA peut aussi aider à cadrer, tester et relire : élargir p relève le plafond, bien plus qu’un modèle plus rapide.</p></div>
+<div class="card"><p class="tag">L’attente est invisible</p><p class="card-txt">Le modèle compte le temps de travail, pas les files d’attente : pull request en attente de revue, ticket en attente de décision.</p></div>
+</div>
+<p class="source">Sources : Gustafson, J. L. (1988), Reevaluating Amdahl’s Law, Communications of the ACM · Faros AI (2025), rapport d’éditeur · DORA (2024, 2025)</p>
+<aside>(≈ 45 s) Soyons critiques avec le modèle. Un : Amdahl suppose une charge fixe ; on produit plus, c’est Gustafson, et c’est l’effet rebond de Faros. Deux : il suppose des étapes indépendantes ; en vrai, plus de code alourdit la revue : +91&#160;% de temps de revue chez Faros. Le gain d’équipe peut fondre, même quand chaque développeur va plus vite. Trois : p est notre levier. Quatre : il ignore les temps d’attente. Utilisez Amdahl comme borne haute, et mesurez le reste.</aside>
+</section>
+
+<section id="s11" class="light src" aria-label="Cinq actions pour livrer plus vite">
+<p class="eyebrow">Agir</p>
+<h2>Cinq actions pour livrer vraiment plus vite</h2>
+<div class="actions">
+<div class="action"><p class="action-num">1</p><p class="action-h">Mesurer son p</p><p class="action-txt">Quelle part de la semaine l’IA accélère-t-elle ? Votre plafond vaut 1 / (1 − p).</p></div>
+<div class="action"><p class="action-num">2</p><p class="action-h">Cartographier le flux</p><p class="action-txt">Dater ticket, pull request, revue et déploiement de 3 fonctionnalités : le goulot est la plus longue attente.</p></div>
+<div class="action"><p class="action-num">3</p><p class="action-h">IA en amont</p><p class="action-txt">Challenger le besoin, écrire des critères d’acceptation testables, prototyper avant d’engager l’équipe.</p></div>
+<div class="action"><p class="action-num">4</p><p class="action-h">IA en aval</p><p class="action-txt">Pré-revue automatique (sécurité, conventions), petites pull requests, tests de non-régression générés.</p></div>
+<div class="action"><p class="action-num">5</p><p class="action-h">Piloter le flux</p><p class="action-txt">Délai de livraison, attente en revue, taux d’échec des mises en production, retouches. Jamais les lignes générées.</p></div>
+</div>
+<p class="source">Sources : DORA (2024), indicateurs de livraison logicielle · Value Stream Mapping, cartographie de la chaîne de valeur</p>
+<aside>(≈ 55 s) Cinq actions. Un : estimer votre p, c’est votre plafond. Deux : cartographier le flux sur trois fonctionnalités récentes ; on a déjà les dates dans les tickets et les pull requests ; le goulot, c’est là où le travail attend. Trois et quatre : mettre l’IA sur les deux nouveaux goulots, la décision et la validation. Cinq : piloter avec des indicateurs de flux, ceux de DORA, avant et après, sur le même périmètre. Les lignes générées et le taux d’acceptation montent mécaniquement : ils ne prouvent rien.</aside>
+</section>
+
+<section id="s12" class="accent src" aria-label="Plus rapide, mais sur quelle partie du processus ?">
+<p class="eyebrow">À retenir · la règle de Goldratt</p>
+<p class="close-quote">Une heure perdue sur le goulot est une heure perdue pour tout le système. Une heure gagnée ailleurs n’est qu’un mirage.</p>
+<p class="small" style="margin-top:16px">D’après Eliyahu M. Goldratt et Jeff Cox, The Goal (trad.)</p>
+<p class="punch fragment">Plus rapide, d’accord.<br>Mais sur quelle partie du processus&#160;?</p>
+<p class="source">D’après Goldratt, E. M. et Cox, J. (1984), The Goal, North River Press (trad., reformulé)</p>
+<aside>(≈ 35 s) Lire la règle de Goldratt (reformulée, pas une citation exacte du livre), laisser une seconde. CLIC : la question à poser à chaque promesse d’outil : plus rapide, d’accord, mais sur quelle partie du processus ? Donc : l’IA nous fait-elle livrer plus vite ? Seulement si on la met là où l’équipe attend. Merci.</aside>
+</section>
+
+<section id="s13" class="light src appendix" aria-label="Références">
+<p class="eyebrow">Annexe · références</p>
+<h2>Références</h2>
+<div class="refs">
+<div>
+<h3>Études publiées et préprints</h3>
+<p>Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. AFIPS SJCC, vol. 30, pp. 483–485. doi:10.1145/1465482.1465560</p>
+<p>Gustafson, J. L. (1988). Reevaluating Amdahl’s Law. Communications of the ACM 31(5), pp. 532–533. doi:10.1145/42411.42415</p>
+<p>Kumar, Goel, Zimmermann, Houck, Ashok, Bansal (2025). Time Warp: The Gap Between Developers’ Ideal vs Actual Workweeks in an AI-Driven Era. ICSE SEIP 2025, arXiv:2502.15287</p>
+<p>Becker, Rush, Barnes, Rein (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. METR, préprint arXiv:2507.09089</p>
+</div>
+<div>
+<h3>Rapports, billets, livre, vidéo</h3>
+<p>METR (2026). We are Changing our Developer Productivity Experiment Design. Billet, 24 février 2026, metr.org</p>
+<p>Google Cloud DORA (2024). Accelerate State of DevOps Report 2024, pp. 39–40 · (2025). State of AI-assisted Software Development</p>
+<p>Faros AI (2025). The AI Productivity Paradox Research Report · rapport d’éditeur</p>
+<p>Atlassian (2025, 2026). The State of Developer Experience in 2025 et 2026 · rapports d’éditeur ; 2026 lu via InfoQ</p>
+<p>Tidelift (2019). How much time do developers spend actually writing code? · repris par Sonar</p>
+<p>Goldratt, E. M., Cox, J. (1984). The Goal. North River Press</p>
+<p>Melvynx (2026). L’IA code 10 fois plus vite, alors pourquoi ton équipe ne suit pas ? YouTube</p>
+</div>
+</div>
+<p class="source">Sources : vérifiées le 9 décembre 2026 contre la source primaire, METR revu le 11 décembre</p>
+<aside>Annexe, non présentée.</aside>
+</section>
+
+<section id="s14" class="light src appendix" aria-label="Sources vérifiées (1/2)">
+<p class="eyebrow">Annexe · sources vérifiées 1/2</p>
+<table class="src-table">
+<tr><th>Affirmation</th><th>Source</th><th>Licence</th><th>Verdict</th><th>Réserve</th></tr>
+<tr><td>Plafond 1 / (1 − p)</td><td>Amdahl (1967), AFIPS</td><td>ACM, payant</td><td><b>Vérifié</b></td><td>Article sans équation ; formule écrite par Gustafson (1988)</td></tr>
+<tr><td>Le travail grossit avec l’outil</td><td>Gustafson (1988), CACM</td><td>ACM, payant</td><td><b>Vérifié</b></td><td>Note de 2 pages</td></tr>
+<tr><td>Ressenti −20&#160;%, mesuré +19&#160;% de temps</td><td>METR (2025), arXiv:2507.09089</td><td>arXiv, libre</td><td><b>Vérifié</b></td><td>16 devs, outils début 2025 ; METR le dit périmé</td></tr>
+<tr><td>Mesuré −18&#160;% de temps, outils fin 2025</td><td>METR (2026), billet du 24 février</td><td>Page publique</td><td><b>Vérifié</b></td><td>IC −38 à +9&#160;% ; 10 devs revenus ; borne basse</td></tr>
+<tr><td>≈ 11&#160;% de la semaine à coder</td><td>Microsoft, Time Warp (2025)</td><td>arXiv, libre</td><td><b>Vérifié</b></td><td>Déclaratif, devs Microsoft seulement</td></tr>
+<tr><td>+98&#160;% PR, +91&#160;% revue</td><td>Faros AI (2025)</td><td>Page publique</td><td><b>Vérifié</b></td><td>Éditeur ; corrélation forte vs faible adoption</td></tr>
+</table>
+<p class="source">Sources : fact-check du 9 décembre 2026, METR revu le 11 décembre, détail dans facts.md</p>
+<aside>Annexe, non présentée.</aside>
+</section>
+
+<section id="s15" class="light src appendix" aria-label="Sources vérifiées (2/2)">
+<p class="eyebrow">Annexe · sources vérifiées 2/2</p>
+<table class="src-table">
+<tr><th>Affirmation</th><th>Source</th><th>Licence</th><th>Verdict</th><th>Réserve</th></tr>
+<tr><td>87&#160;% plus rapides ; 10 h+ : 68 → 26&#160;% ; 49&#160;% à 4 h+ ; 72&#160;% de frictions</td><td>Atlassian (2025, 2026)</td><td>Presse (InfoQ)</td><td><b>Vérifié</b></td><td>Éditeur ; déclaratif ; page 2026 illisible</td></tr>
+<tr><td>−7,2&#160;% de stabilité par +25&#160;% d’adoption</td><td>DORA (2024), pp. 39–40</td><td>PDF libre</td><td><b>Vérifié</b></td><td>Estimation de modèle, pas causale</td></tr>
+<tr><td>Débit en hausse, instabilité aussi</td><td>DORA (2025)</td><td>PDF libre</td><td><b>Vérifié</b></td><td>≈ 5 000 répondants</td></tr>
+<tr><td>32&#160;% du temps à écrire du code</td><td>Tidelift (2019), repris par Sonar</td><td>Page publique</td><td><b>Corrigé</b></td><td>Pas Sonar ; avant les assistants IA</td></tr>
+<tr><td>Règle du goulot</td><td>Goldratt et Cox (1984), The Goal</td><td>Livre sous droits</td><td><b>Non vérifiable</b></td><td>Reformulée d’après un cours du MIT, pas citée mot pour mot</td></tr>
+<tr><td>35 h, 1/3 de code, ×1,4</td><td>Melvynx (2026), YouTube</td><td>Droits de l’auteur</td><td><b>En partie</b></td><td>Lu dans la description ; ×1,5 recalculé ici, pas lu</td></tr>
+</table>
+<p class="source">Sources : fact-check du 9 décembre 2026, METR revu le 11 décembre, détail dans facts.md</p>
+<aside>Annexe, non présentée.</aside>
+</section>
+</body>
+</html>

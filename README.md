@@ -4,7 +4,7 @@ Talks and the skills behind them, shared outside the company. Every name that wo
 
 | Folder                                     | What it is                                                                                                                     |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| [`docs/presentations/`](docs/presentations) | seven talk decks: three about a skill of ours, four on a topic (the Veblen effect, the cost of change, .NET 11 and C# 15, the security of public agent skills). Each holds `slides.html`, one WebP per slide and a README with the message of every slide, its sources and its timings. |
+| [`docs/presentations/`](docs/presentations) | nine talk decks: three about a skill of ours, six on a topic (the Veblen effect, the cost of change, .NET 11 and C# 15, the security of public agent skills, formal verification, Amdahl's law and AI). Each holds `slides.html`, one WebP per slide and a README with the message of every slide, its sources and its timings. |
 | [`skills/`](skills)                         | the four skills the decks talk about, as files: `SKILL.md`, `references/`, `scripts/` and `evals/`.                              |
 
 ## Anonymization

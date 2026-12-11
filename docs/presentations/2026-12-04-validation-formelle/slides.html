@@ -1,0 +1,506 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Vérifier plus vite que l'IA n'écrit — validation formelle</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>*{margin:0}body{background:#222}body>section{width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box;position:relative;isolation:isolate}aside{display:none!important}</style><style>section {
+  --ink: #0E141B;
+  --ink-2: #17212B;
+  --paper: #F3F0E8;
+  --amber: #F2A33A;
+  --soft-dark: #B9C6CF;
+  --soft-light: #44505C;
+  --line: #2A3845;
+  padding: 128px;
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+section.light { background: var(--paper); color: var(--ink); }
+section.accent { background: var(--amber); color: var(--ink); }
+section.with-footer { padding: 128px 128px 160px; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; line-height: 1.02; font-weight: 700; letter-spacing: -2px; }
+h2 { font-size: 72px; line-height: 1.08; font-weight: 700; letter-spacing: -1px; }
+h3 { font-size: 44px; line-height: 1.15; font-weight: 600; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 32px; }
+section.light .eyebrow { color: #9A5A00; }
+section.accent .eyebrow { color: var(--ink); }
+.lead { font-size: 44px; line-height: 1.3; color: var(--soft-dark); }
+section.light .lead { color: var(--soft-light); }
+.body { font-size: 32px; color: var(--soft-dark); }
+section.light .body { color: var(--soft-light); }
+.en { font-size: 32px; line-height: 1.35; color: var(--soft-dark); }
+section.light .en { color: var(--soft-light); }
+section.accent .en { color: var(--ink); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.hl { color: var(--amber); }
+section.light .hl { color: #9A5A00; }
+section.accent .hl { color: var(--ink); }
+
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.3; color: var(--soft-dark); }
+section.light .source { color: var(--soft-light); }
+section.accent .source { color: var(--ink); }
+
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 260px; line-height: 0.95; font-weight: 700; color: var(--amber); letter-spacing: -6px; }
+section.light .big { color: #9A5A00; }
+
+.row { display: flex; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.card { background: var(--ink-2); border: 2px solid var(--line); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+section.light .card { background: #FBFAF6; border-color: #D9D3C4; }
+.card p { font-size: 28px; color: var(--soft-dark); }
+section.light .card p { color: var(--soft-light); }
+.card .tag { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--amber); }
+section.light .card .tag { color: #9A5A00; }
+
+.poll-q { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 88px; line-height: 1.05; font-weight: 700; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.choice { border: 3px solid var(--ink); border-radius: 18px; padding: 28px 36px; font-size: 36px; font-weight: 600; display: flex; gap: 24px; align-items: center; }
+.choice .k { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 36px; background: var(--ink); color: var(--amber); border-radius: 12px; padding: 4px 18px; }
+
+.fragment { opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .5s; }
+.fragment.visible { opacity: 1; transform: none; }
+
+.rise { animation: rise .6s ease-out both; }
+.d1 { animation-delay: .15s; } .d2 { animation-delay: .3s; } .d3 { animation-delay: .45s; } .d4 { animation-delay: .6s; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 18px 20px; font-size: 28px; border-bottom: 2px solid var(--line); vertical-align: top; }
+th { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--amber); text-transform: uppercase; letter-spacing: 2px; }
+section.light th, section.light td { border-bottom-color: #D9D3C4; }
+section.light th { color: #9A5A00; }
+td { color: var(--soft-dark); }
+section.light td { color: var(--soft-light); }
+td b { color: var(--paper); }
+section.light td b { color: var(--ink); }
+
+.terminal { background: #070B10; border: 2px solid var(--line); border-radius: 16px; padding: 36px 40px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.6; color: #D7E0E6; }
+.terminal .c { color: #8A99A6; }
+.terminal .w { color: var(--amber); }
+
+.big { white-space: nowrap; }
+.card .big { color: var(--amber); }
+section.light .card .big { color: #9A5A00; }
+table.lg th { font-size: 26px; }
+table.lg td { font-size: 34px; padding: 18px 20px; }
+.step { font-size: 44px; }
+.step .body { font-size: 36px; }
+section.quote { justify-content: center; }
+</style><style>*{animation:none!important;transition:none!important}.fragment{opacity:1!important;transform:none!important}</style></head><body>
+<section id="s1" aria-label="Vérifier plus vite que l’IA n’écrit : validation formelle" class="with-footer" style="justify-content:space-between">
+<p class="eyebrow rise">Validation formelle · Florian Métoz · Équipe Billing · décembre 2026</p>
+<div class="col" style="gap:32px">
+<h1 class="rise d1" style="font-size:112px;width:1640px">Vérifier plus vite que l’IA n’écrit</h1>
+<div class="fragment" style="display:flex;flex-direction:column;gap:32px">
+<p class="lead" style="font-size:42px;width:1600px">Le 4 juin 1996, Ariane 5 se détruit 37 secondes après le décollage : un dépassement d’entier 16 bits que personne n’avait re-testé. Trente ans plus tard, le code arrive plus vite. La vérification, elle, n’a pas accéléré.</p>
+<p class="en" style="width:1600px">Formal validation: what a machine-checked proof buys you, what it does not — and why verifying, not writing, is now the bottleneck.</p>
+<p class="source">ESA/CNES, Ariane 501 Inquiry Board Report (J.-L. Lions, dir.), 19 juillet 1996 · pertes supérieures à 370 M$ : Dowson (1997), ACM SIGSOFT Software Engineering Notes 22(2)</p>
+</div>
+<div class="fragment" style="border-top:2px solid var(--line);padding-top:26px;margin-top:4px;display:flex;flex-direction:column;gap:10px">
+<p class="mono" style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:var(--amber)">Ce que vous emportez</p>
+<p style="font-size:34px;line-height:1.3;width:1600px">Écrire une propriété. Lire une preuve et ses exclusions. Demander ce qui n’a pas été vérifié.</p>
+<p class="en" style="font-size:26px;width:1600px">Write a property, read a proof and its exclusions, ask what was never verified.</p>
+</div>
+</div>
+<aside>(≈ 45 s) Bonjour. Je suis Florian Métoz, de l’équipe Billing. Mon sujet tient dans le titre : vérifier plus vite que l’IA n’écrit. Pas « mieux », plus vite — et pour ça il faut une machine qui dise non, pas un humain qui relit. [clic] Le problème n’est pas nouveau. Le 4 juin 1996, Ariane 5 décolle de Kourou pour son vol inaugural. Trente-sept secondes plus tard, elle s’auto-détruit. Pas de victime, mais plus de fusée et plus de satellites. Trente ans plus tard, le code arrive plus vite ; la vérification, elle, n’a pas accéléré. [clic] Ce que vous emportez en sortant, c’est trois gestes : écrire une propriété, lire une preuve et sa liste d’exclusions, demander ce qui n’a pas été vérifié. Et pour Ariane, vous allez voir : la cause n’est pas un bug, c’est une hypothèse.</aside>
+</section>
+<section id="s2" aria-label="Ariane 5 : le code était juste, ses hypothèses ne l’étaient plus" class="with-footer">
+<p class="eyebrow">4 juin 1996 · Kourou · vol 501</p>
+<h2 style="width:1560px">Le code était juste. Ses hypothèses ne l’étaient plus.</h2>
+<p class="en" style="margin-top:16px;width:1500px">The code was correct. Its assumptions no longer were.</p>
+<div class="row" style="margin-top:40px;gap:32px;flex:1">
+<div class="card grow" style="padding:34px"><p class="tag">La trajectoire</p><h3>37 s</h3><p>Vol nominal jusqu’à 36 s, puis perte totale du guidage et de l’attitude.</p></div>
+<div class="card grow" style="padding:34px"><p class="tag">La ligne fautive</p><h3>64 → 16 bits</h3><p>Un biais horizontal converti en entier 16 bits, sans protection : 32 767 dépassé.</p></div>
+<div class="card grow" style="padding:34px"><p class="tag">Ce qui rend fou</p><h3>Inutile en vol</h3><p>L’alignement ne sert qu’avant le décollage. Sur Ariane 5, il a tourné pendant 40 s.</p></div>
+</div>
+<p class="fragment" style="margin-top:20px;font-size:44px;line-height:1.2;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;width:1600px">Rien de tout cela n’est une erreur d’implémentation. C’est un <span class="hl">domaine de validité</span> que personne n’avait écrit.</p>
+<p class="source">Ariane 501 Inquiry Board Report (1996) · les deux calculateurs inertiels (SRI), logiciels identiques, sont tombés à 70 ms d’intervalle : la redondance couvrait le matériel, pas le logiciel</p>
+<aside>(≈ 90 s) Racontez d’abord l’accident, sans le pourquoi. Vol nominal. 36,7 secondes après le décollage : le calculateur inertiel de secours, le SRI, s’arrête, puis l’actif. Les deux modules tournent le même logiciel. L’ordinateur de bord reçoit ce qu’il prend pour des données de vol : ce sont des informations de diagnostic. Les tuyères partent en butée, la structure casse, l’auto-destruction se déclenche. 37 secondes. Pause. CLIC. Deuxième temps : le pourquoi. Un calcul de biais horizontal — l’écart entre la trajectoire estimée et la trajectoire réelle —, hérité d’Ariane 4, convertit un flottant 64 bits en entier signé 16 bits. Sur Ariane 4, la valeur ne dépassait jamais 32 767. Sur la trajectoire d’Ariane 5, si. La conversion n’était pas protégée, parce que l’analyse d’Ariane 4 avait conclu qu’elle ne pouvait pas déborder. Troisième temps, le plus dérangeant : cette fonction d’alignement ne sert qu’avant le décollage. Elle devait s’arrêter ; elle a continué pendant le vol, inutile, et elle a tué la fusée. Et le rapport de la commission Lions le dit très précisément : la spécification du SRI et les tests au niveau équipement n’incluaient pas les données de trajectoire d’Ariane 5. La fonction n’a donc jamais été testée dans les conditions réelles du vol. Ce que je retiens pour la suite : le code faisait ce qu’on lui avait dit, sur le domaine qu’on lui avait donné. Le domaine, lui, n’était plus le bon.</aside>
+</section>
+<section id="s3" aria-label="Sondage 1 : qu’est-ce qui vous a convaincu que votre code marchait ?" class="accent" style="justify-content:space-between">
+<p class="eyebrow">Sondage 1 / 2 · main levée</p>
+<p class="poll-q" style="width:1640px;font-size:80px">Qu’est-ce qui vous a convaincu, la dernière fois, que votre code marchait ?</p>
+<p class="en" style="width:1500px;font-size:30px">What last convinced you that your code worked?</p>
+<div class="choices">
+<div class="choice"><span class="k">A</span>Les tests passent au vert</div>
+<div class="choice"><span class="k">B</span>Ça tourne en prod depuis des mois</div>
+<div class="choice"><span class="k">C</span>Quelqu’un a relu le code</div>
+<div class="choice"><span class="k">D</span>Rien : je ne suis jamais convaincu</div>
+</div>
+<div style="border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:8px">
+<p class="mono" style="font-size:24px;letter-spacing:3px;text-transform:uppercase">Trois axiomes, que personne ici ne conteste</p>
+<p style="font-size:32px;line-height:1.35;width:1640px">Le jeu de test est plus petit que les entrées possibles. Un œil humain ne couvre pas 10 000 lignes. Un comportement conforme à sa spécification peut être le mauvais.</p>
+<p class="en" style="font-size:26px;width:1640px">Three axioms: the test set is smaller than the inputs; no eye covers 10,000 lines; on-spec can be wrong.</p>
+</div>
+<aside>(≈ 80 s) Sondage à main levée, une seule réponse. Lisez la question à voix haute, puis A, B, C, D. Comptez approximativement : « la moitié de la salle sur A ». Notez le résultat : on y reviendra à la fin. Le point à faire passer : aucune de ces quatre réponses ne parle de ce que le programme fait pour les entrées qu’on n’a pas essayées. A est une preuve d’existence — il existe un cas où ça marche. B est une preuve d’existence sur les cas déjà rencontrés. C est un argument sur le texte, mais un argument humain : personne ne vérifie 10 000 lignes à la main sans se tromper. D est souvent la réponse honnête, et c’est exactement là que la preuve formelle entre en jeu. Et la ligne du bas, les trois axiomes : je ne les démontre pas, personne ici ne les conteste. Le jeu de test est plus petit que les entrées possibles. Un œil humain ne couvre pas 10 000 lignes. Et un comportement parfaitement conforme à sa spécification peut être le mauvais — on y reviendra avec le 737 MAX.</aside>
+</section>
+<section id="s4" aria-label="Un test échantillonne, une preuve quantifie" class="light with-footer">
+<p class="eyebrow">Comprendre</p>
+<h2 style="font-size:66px;width:1560px">Un test échantillonne. Une preuve quantifie.</h2>
+<p class="en" style="margin-top:14px">A test samples. A proof quantifies over every input.</p>
+<div class="row" style="margin-top:32px;gap:32px;flex:1">
+<div class="card grow" style="flex:1.25;padding:34px"><p class="tag">Dijkstra · 1969</p>
+<p style="font-size:36px;line-height:1.25;color:var(--ink)">« Program testing can be used to show the presence of bugs, but never to show their absence! »</p>
+<p>Un multiplicateur 27 bits : 2⁵⁴ cas. À quelques dizaines de microsecondes l’essai, plus de 10 000 ans de test exhaustif.</p></div>
+<div class="col grow" style="gap:18px">
+<div class="card" style="padding:32px"><p class="tag">Un test</p><p style="font-size:34px;color:var(--ink)"><b>Il existe</b> un bug</p><p>Ou : « je n’en ai pas trouvé là ». Jamais « il n’y en a pas ».</p></div>
+<div class="card" style="padding:32px"><p class="tag">Une preuve</p><p style="font-size:34px;color:var(--ink)"><b>Pour tout</b> x, P(x)</p><p>Un énoncé sur le texte du programme, pas sur quelques exécutions.</p></div>
+</div>
+</div>
+<p class="source">Dijkstra (1969), Notes on Structured Programming, EWD249, § 3, corollaire (trad.) · l’exemple du multiplicateur 27 bits ouvre le même paragraphe</p>
+<aside>(≈ 75 s) La distinction centrale, en une phrase. Un test qui échoue prouve qu’il y a un bug. Un test qui passe prouve qu’il n’y en avait pas là où vous avez regardé. Dijkstra, 1969 : « le test de programme peut montrer la présence de bugs, jamais leur absence ». Il donne un exemple que j’aime beaucoup : un multiplicateur d’entiers 27 bits, ça fait 2 puissance 54 multiplications possibles. À quelques dizaines de microsecondes chacune, il faudrait plus de 10 000 ans pour tout essayer. Et pourtant on exige du multiplicateur qu’il soit juste sur toutes, parce qu’on ne sait pas lesquelles on lui demandera. Une preuve renverse le problème : elle ne parle plus des entrées, elle parle du programme. C’est ce changement d’objet qui fait la différence, pas la quantité de travail.</aside>
+</section>
+<section id="s5" aria-label="La machine vérifie la preuve, pas le programme" class="with-footer">
+<p class="eyebrow">Comment ça marche</p>
+<h2 style="width:1560px">La machine vérifie la preuve, pas le programme.</h2>
+<p class="en" style="margin-top:16px">The machine checks the proof, not the program.</p>
+<div class="row" style="margin-top:56px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">01 · l’énoncé</p><p style="font-size:34px;color:var(--paper)">∀ x, P(x)</p><p>« Pour tout x, P de x » : une phrase sur toutes les entrées, écrite par un humain, en langage formel.</p></div>
+<div class="card grow"><p class="tag">02 · la preuve</p><p style="font-size:34px;color:var(--paper)">Un objet fini</p><p>Pas un discours : un terme que la machine déroule pas à pas (Curry–Howard).</p></div>
+<div class="card grow"><p class="tag">03 · le noyau</p><p style="font-size:34px;color:var(--paper)">Petit, auditable</p><p>Quelques milliers de lignes décident « oui » ou « non ». C’est lui qu’on relit.</p></div>
+<div class="card grow"><p class="tag">04 · le résultat</p><p style="font-size:34px;color:var(--paper)">Vrai, ou refusé</p><p>Pas de note partielle. Un trou dans la preuve, et le noyau dit non.</p></div>
+</div>
+<p class="source">Curry–Howard : une proposition est un type, une preuve est un programme de ce type · Coq, Isabelle, Lean sont des vérificateurs, pas des démonstrateurs</p>
+<aside>(≈ 50 s) Quatre temps, rapides. Un : un humain écrit l’énoncé, en logique. « Pour tout x, P de x ». Deux : il écrit la preuve. Le point de Curry–Howard, c’est qu’une preuve est un objet syntaxique fini, pas un argument en langage naturel : un programme du type de l’énoncé. Trois : un noyau de vérification, volontairement petit, décide si l’objet correspond. On n’audite pas 200 000 lignes de preuve, on audite quelques milliers de lignes de noyau. Quatre : le résultat est binaire. Vrai, ou refusé. Pas « plutôt convaincant ». C’est ce qui rend la chose transmissible : la confiance ne dépend plus de la réputation de l’auteur de la preuve.</aside>
+</section>
+<section id="s6" aria-label="Deux théorèmes célèbres, deux preuves vérifiées par machine" class="light with-footer">
+<p class="eyebrow">Ce que la machine a déjà prouvé · les maths</p>
+<h2 style="font-size:64px;width:1600px">Deux théorèmes célèbres, deux preuves vérifiées par machine</h2>
+<p class="en" style="margin-top:14px">Two famous theorems, two machine-checked proofs.</p>
+<div class="row" style="margin-top:48px;gap:40px;flex:1">
+<div class="card grow"><p class="tag">Quatre couleurs · 1852 → 2005</p><h3>Appel &amp; Haken, 1976</h3><p>Premier grand problème résolu par ordinateur, avec un milliard de cas. La vérification humaine était hors de portée.</p><p>2005, Gonthier &amp; Werner, dans l’assistant de preuve Coq : <b>≈ 60 000 lignes</b> vérifiées, arguments et calculs ensemble.</p></div>
+<div class="card grow"><p class="tag">Feit–Thompson · 1963 → 2012</p><h3>255 pages, 6 ans de Coq</h3><p>2012 : <b>≈ 170 000 lignes</b>, 15 000 définitions, 4 200 théorèmes, une équipe, six ans.</p><p>L’énoncé, lui, tient en 54 lignes. Le reste est la bibliothèque qu’il fallait construire.</p></div>
+</div>
+<p class="source">Gonthier (2008), « Formal Proof — The Four Color Theorem », Notices of the AMS · Gonthier et al. (2013), « A Machine-Checked Proof of the Odd Order Theorem », ITP, Springer</p>
+<aside>(≈ 35 s) Deux exemples, vite. Les quatre couleurs : un milliard de cas vérifiés par programme en 1976, puis la preuve entière refaite en Coq en 2005, environ 60 000 lignes vérifiées par la machine. Feit–Thompson : 255 pages en 1963 ; en 2012, après six ans, 170 000 lignes de Coq. Le détail qui parle : l’énoncé tient en 54 lignes. Le reste, c’est la bibliothèque qu’il a fallu construire : le vrai coût de la preuve.</aside>
+</section>
+<section id="s7" aria-label="seL4, CompCert, HACMS : trois preuves de logiciel" class="with-footer">
+<p class="eyebrow">Ce que la machine a déjà prouvé · le logiciel</p>
+<h2 style="font-size:64px;width:1600px">8 700 lignes de code. 200 000 lignes de preuve.</h2>
+<p class="en" style="margin-top:14px">8,700 lines of C, 200,000 lines of Isabelle proof, about 25 person-years.</p>
+<div class="row" style="margin-top:44px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">seL4 · un noyau de système, 2009</p><p class="big" style="font-size:120px">200 000</p><p>lignes de preuve dans l’assistant Isabelle pour 8 700 lignes de C. 160 bugs trouvés, dont 144 pendant la vérification.</p></div>
+<div class="card grow"><p class="tag">CompCert · un compilateur, depuis 2015</p><p class="big" style="font-size:120px">0</p><p>bug de génération de code trouvé par Csmith, un générateur de programmes au hasard, sur ≈ 6 années CPU — contre plus de 325 ailleurs.</p></div>
+<div class="card grow"><p class="tag">HACMS · programme DARPA</p><p class="big" style="font-size:120px">6 sem.</p><p>d’accès au code pour une équipe de pirates : l’hélicoptère d’essai n’a pas été compromis, même en vol.</p></div>
+</div>
+<p class="source">Klein et al. (2010), « seL4: Formal Verification of an OS Kernel », CACM · Yang et al. (2011), « Finding and Understanding Bugs in C Compilers », PLDI · Fisher, Launchbury &amp; Richards (2017), Phil. Trans. R. Soc. A · DARPA, HACMS</p>
+<aside>(≈ 75 s) Trois cas, trois leçons. seL4 : un micro-noyau de 8 700 lignes de C, 600 lignes d’assembleur. La preuve fait 200 000 lignes d’Isabelle, environ 25 années-personnes, et elle a trouvé 160 bugs — 144 pendant la vérification du code C, c’est-à-dire des bugs que les tests n’avaient pas vus. CompCert : un compilateur C dont la compilation est prouvée. L’étude Csmith, en 2011, avait trouvé plus de 325 bugs de génération de code dans GCC, LLVM et des compilateurs commerciaux — et aucun dans CompCert, après environ six années CPU de test aléatoire. Nuance importante : Csmith a quand même trouvé des bugs dans les parties non prouvées de CompCert. HACMS, DARPA : on donne à une équipe de hackers professionnels six semaines et tout le code source d’un hélicoptère Boeing non habité. Ils n’y arrivent pas. Ils avaient compromis le système à distance avant le début du programme. Même en vol, avec deux pilotes d’essai à bord, même avec les droits root dans une partition caméra non critique. La phrase de DARPA : « à ce jour, le système n’a toujours pas été piraté avec succès ».</aside>
+</section>
+<section id="s8" aria-label="TLA+ chez AWS : un bug dont la plus courte trace fait 35 étapes" class="light with-footer">
+<p class="eyebrow">Ce que la machine a déjà prouvé · les systèmes</p>
+<h2 style="font-size:64px;width:1600px">Un bug dont la plus courte trace d’erreur fait 35 étapes</h2>
+<p class="en" style="margin-top:14px">A DynamoDB replication bug whose shortest error trace was 35 high-level steps.</p>
+<div class="row" style="margin-top:48px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">DynamoDB · base de données</p><p class="big" style="font-size:130px">35</p><p>étapes dans la plus courte trace du bug de réplication. Passé par les revues de conception, de code et les tests.</p></div>
+<div class="card grow"><p class="tag">EBS · service de disques</p><p class="big" style="font-size:130px">102</p><p>lignes de modèle TLA+, un langage de description de protocoles — et 3 bugs trouvés. Le plus petit modèle est souvent le plus rentable.</p></div>
+<div class="card grow"><p class="tag">Les ingénieurs</p><p class="big" style="font-size:130px">2-3</p><p>semaines pour être productifs. Le mot qui a marché : « pseudo-code testable exhaustivement ».</p></div>
+</div>
+<p class="source">Newcombe, Rath, Zhang, Munteanu, Brooker, Deardeuff (2015), « How Amazon Web Services Uses Formal Methods », CACM 58(4) · en service depuis 2011 : 10 systèmes, 7 équipes</p>
+<aside>(≈ 70 s) Le monde des systèmes distribués, où le test est encore plus faible : les bugs demandent des séquences d’événements improbables. AWS utilise TLA+, un langage où l’on décrit un protocole pour en explorer tous les états, depuis 2011 : 10 systèmes, 7 équipes au moment de l’article. Le cas le plus parlant : un bug de réplication dans DynamoDB dont la plus courte trace d’erreur faisait 35 étapes de haut niveau. Il avait survécu aux revues de conception, aux revues de code et aux tests. Personne ne trouve ça en testant : il faudrait deviner une séquence de 35 événements. Deux autres chiffres : la spécification d’EBS fait 102 lignes, et elle a révélé 3 bugs — la taille du modèle n’est pas le sujet. Et un point que je garde pour la partie « agir » : les ingénieurs sont productifs en deux à trois semaines, à condition de ne pas dire « formel », « vérification » ou « preuve ». Le cadrage qui a marché : « du pseudo-code que l’on peut tester exhaustivement ».</aside>
+</section>
+<section id="s9" aria-label="Billing, moteur de tarification : 10³⁰ tarifs possibles, on vérifie la forme du calcul, pas les cas" class="with-footer">
+<p class="eyebrow">Et chez nous · Billing, moteur de tarification, 2023-2024</p>
+<h2 style="font-size:64px;width:1660px">10³⁰ tarifs possibles : on vérifie la forme, pas les cas</h2>
+<p class="en" style="margin-top:14px">10³⁰ possible quotes: check the shape of the formula, not the cases.</p>
+<div class="row" style="margin-top:36px;margin-bottom:28px;gap:24px;flex:1">
+<div class="card grow" style="padding:32px"><p class="tag">L’espace d’entrée</p><p class="big" style="font-size:104px">10³⁰</p><p>combinaisons de 28 facteurs : dates, listes, entiers, décimaux. À un milliard de devis par seconde : 2 000 fois l’âge de l’Univers.</p></div>
+<div class="card grow fragment" style="padding:32px"><p class="tag">La forme du calcul</p><p class="big" style="font-size:104px">× 28</p><p>prime = base × c₁ × … × c₂₈. Chaque facteur testé seul, les autres à 1 : le × devient un +.</p></div>
+<div class="card grow fragment" style="padding:32px"><p class="tag">Les bords</p><p class="big" style="font-size:104px">405</p><p>cas de test NUnit : conversions de dates, paliers « valeur inférieure » — 9,5 → 0, −1 → refus.</p></div>
+<div class="card grow fragment" style="padding:32px"><p class="tag">FsCheck + Bogus</p><p class="big" style="font-size:104px">4 × 20 k</p><p>requêtes aléatoires de 72 champs, valides et invalides, rejouées sur l’ancien et le nouveau moteur : ∀ requête, V1 = V2.</p></div>
+</div>
+<p class="source">Observation terrain, dépôt BillingApi : référentiel auto (janv. 2024, 28 facteurs) · 405 cas de test du moteur · Acme.Billing.Script.Runner, FsCheck 3.0 (févr. 2024) · Planck Collaboration (2020), A&amp;A 641</p>
+<aside>(≈ 65 s) Et chez nous ? Fin 2023, on construit le moteur de tarification. Vingt-huit facteurs : des dates, des listes de valeurs, des entiers, des décimaux. Multipliez les paliers : 10 puissance 30 combinaisons. À un milliard de devis par seconde, 2 000 fois l’âge de l’Univers. Tester les cas, c’est perdu d’avance. [clic] Alors on a regardé la forme du calcul : une base multipliée par 28 coefficients. Si chaque coefficient est le bon et si le produit est juste, toutes les combinaisons sont justes. On teste chaque facteur seul, les autres à 1 : le « fois » devient un « plus ». [clic] Restent les bords : conversions de dates, paliers où 9,5 tombe sur 0 et −1 est refusé. 405 cas. [clic] Et pour ce qu’on n’avait pas imaginé : FsCheck, une bibliothèque de tests par propriétés, avec Bogus pour les données. Elle génère des requêtes de 72 champs, valides et invalides, quatre séries de 20 000, et on les rejoue sur l’ancien moteur et le nouveau. La propriété : pour toute requête, même réponse. Honnêtement : ce n’est pas une preuve machine. C’est un argument de structure, plus un échantillon massif. Et rien de tout ça ne vérifie la grille elle-même : si l’actuaire s’est trompé de coefficient, les deux moteurs calculent juste un tarif faux. C’est la slide suivante.</aside>
+</section>
+<section id="s10" aria-label="Ce qu’une preuve achète, et ce qu’elle laisse dehors" class="with-footer">
+<p class="eyebrow">Le bilan, sans enthousiasme</p>
+<h2 style="font-size:64px;width:1560px">Ce qu’une preuve achète, et ce qu’elle laisse dehors</h2>
+<p class="en" style="margin-top:16px">What a proof buys, and what it leaves outside.</p>
+<div class="row" style="margin-top:34px;gap:48px;flex:1">
+<div class="col grow" style="gap:18px">
+<p class="eyebrow" style="margin-bottom:6px">Ce qu’elle achète</p>
+<div class="card" style="padding:26px 30px"><p><b>La certitude sur une propriété</b>, pour toutes les entrées, pas un échantillon.</p></div>
+<div class="card" style="padding:26px 30px"><p><b>Les hypothèses, écrites.</b> Une preuve nomme ce qu’elle suppose : c’est une liste de courses.</p></div>
+<div class="card" style="padding:26px 30px"><p><b>Des bugs trouvés tôt.</b> 144 des 160 bugs de seL4 sont tombés pendant la vérification du C.</p></div>
+</div>
+<div class="col grow" style="gap:18px">
+<p class="eyebrow" style="margin-bottom:6px">Ce qu’elle laisse dehors</p>
+<div class="card" style="padding:26px 30px"><p><b>Le compilateur, l’assembleur, le matériel, le code de démarrage.</b> La base de confiance de seL4, explicitement.</p></div>
+<div class="card" style="padding:26px 30px"><p><b>Ce qui entoure la compilation :</b> préprocesseur, assembleur, éditeur de liens. Hors du périmètre de CompCert.</p></div>
+<div class="card" style="padding:26px 30px"><p><b>La spécification elle-même.</b> Elle dit « conforme à l’énoncé », jamais « l’énoncé est le bon ».</p></div>
+</div>
+</div>
+<p class="source">Klein et al. (2010) · Leroy (2009), « Formal Verification of a Realistic Compiler », CACM · la base de confiance de seL4 est publiée telle quelle par ses auteurs</p>
+<aside>(≈ 65 s) Le bilan. À gauche, ce qu’on achète. La certitude sur une propriété, pour toutes les entrées. Les hypothèses, explicitement écrites — c’est peut-être le bénéfice le plus sous-estimé : la preuve vous oblige à écrire ce que vous supposez, donc à voir ce qui peut casser. Et des bugs trouvés tôt. À droite, ce qui reste dehors, et c’est écrit par les auteurs eux-mêmes. seL4 suppose corrects le compilateur, le code assembleur, le matériel et le code de démarrage. CompCert prouve la compilation depuis l’arbre syntaxique jusqu’à l’assembleur : pas le préprocesseur, pas l’assembleur, pas l’éditeur de liens. Et surtout : la spécification. Une preuve dit « ce programme est conforme à cet énoncé ». Elle ne dit pas « cet énoncé est le bon ». C’est exactement le sujet de la slide suivante.</aside>
+</section>
+<section id="s11" aria-label="737 MAX : MCAS a fait exactement ce qu’on lui avait demandé" class="light with-footer">
+<p class="eyebrow">Le risque qui reste · la spécification</p>
+<h2 style="font-size:66px;width:1600px">MCAS a fait exactement ce qu’on lui avait demandé.</h2>
+<p class="en" style="margin-top:14px">MCAS, fed by one of the two angle-of-attack sensors, did exactly what it was specified to do.</p>
+<p class="lead" style="margin-top:16px;font-size:30px;line-height:1.35;width:1600px">MCAS, un automatisme qui poussait le nez vers le bas quand l’avion levait le nez, pour imiter un 737 plus ancien. Il lisait un seul des deux capteurs d’incidence, l’angle de l’aile dans l’air.</p>
+<div class="row" style="margin-top:36px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">Deux accidents</p><p class="big" style="font-size:130px">346</p><p>morts : Lion Air 610 (29 octobre 2018), Ethiopian 302 (10 mars 2019).</p></div>
+<div class="card grow"><p class="tag">Un seul capteur</p><p class="big" style="font-size:130px">1</p><p>capteur d’incidence alimentait la loi de commande, alors que l’avion en avait deux.</p></div>
+<div class="card grow"><p class="tag">La bonne question</p><p style="font-size:34px;color:var(--ink)">Pas « le code est-il correct ? »</p><p>Mais « est-ce le bon comportement, dans quelles conditions, et qui l’a écrit ? »</p></div>
+</div>
+<p class="source">KNKT (2019), Lion Air 610 final report · JATR (2019) · NTSB (2019), safety recommendations · US DOJ, deferred prosecution agreement, janvier 2021</p>
+<aside>(≈ 70 s) Le cas le plus important du talk, parce qu’il invalide une croyance répandue : « si on prouve, on est tranquille ». MCAS, sur le 737 MAX : l’acronyme anglais d’un système d’augmentation de la manœuvre, un automatisme qui corrigeait l’inclinaison de l’avion pour qu’il se comporte comme un 737 plus ancien. Deux accidents, 346 morts. La loi de commande s’appuyait sur un seul capteur d’incidence alors que l’avion en avait deux, et elle pouvait le faire de façon répétée. Un logiciel de compensation qui fonctionne parfaitement, conforme à sa spécification, et qui tue. La question n’était pas « le code est-il correct ? ». La question était : est-ce le bon comportement ? Dans quelles conditions ? Qui a décidé que la réponse du pilote en quelques secondes était une hypothèse acceptable ? Et notez le point d’organisation : l’enquête du JATR pointe la manière dont la sécurité a été répartie entre avionneur, équipementier et régulateur. Une preuve formelle sur ce système aurait été irréprochable — et n’aurait rien changé. C’est la limite la plus importante, et c’est pour ça qu’elle est au milieu du talk et pas à la fin.</aside>
+</section>
+<section id="s12" aria-label="Gödel, Turing, Rice : pourquoi aucun outil ne décide la vérité" class="with-footer">
+<p class="eyebrow">Les limites, côté théorie</p>
+<h2 style="width:1600px">Aucun outil ne décidera la vérité à votre place.</h2>
+<p class="en" style="margin-top:16px">No tool will decide truth for you.</p>
+<div class="row" style="margin-top:48px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">1931 · Gödel</p><h3>Des vérités improuvables</h3><p>Un système cohérent, assez riche pour l’arithmétique, contient des énoncés vrais qu’il ne peut pas démontrer.</p></div>
+<div class="card grow"><p class="tag">1936 · Turing</p><h3>Pas d’arrêt décidable</h3><p>Aucun programme ne décide, pour tout programme et toute entrée, s’il finit par s’arrêter.</p></div>
+<div class="card grow"><p class="tag">1953 · Rice</p><h3>Pas de propriété automatique</h3><p>Aucune propriété utile des programmes n’est décidable en général.</p></div>
+</div>
+<p style="margin-top:32px;font-size:38px;line-height:1.25;width:1600px">Conséquence pratique : la machine vérifie, l’humain énonce. <span class="hl">Le métier ne sort pas du logiciel : il se déplace vers l’énoncé.</span></p>
+<aside>(≈ 55 s) Trois résultats, en une minute, sans les démontrer. Gödel, 1931 : tout système cohérent assez riche pour faire de l’arithmétique contient des énoncés vrais qu’il ne peut pas prouver. Turing, 1936 : on ne peut pas décider en général si un programme s’arrête. Rice, 1953 : aucune propriété sémantique non triviale n’est décidable. Ce qu’il faut en conclure, et ce qu’il ne faut pas. Ce qu’il ne faut pas : « donc la preuve ne sert à rien ». Ce sont des théorèmes sur ce qui est décidable automatiquement, pas sur ce qui est démontrable. Ce qu’il faut : aucun outil ne vous donnera un bouton « prouver ce programme ». Les vérificateurs fonctionnent parce qu’un humain fournit l’énoncé et l’intuition, et que la machine vérifie le détail — c’est précisément le partage du travail qui marche. Et c’est là que le métier se déplace : de l’écriture du code vers l’écriture de ce qu’il doit faire.</aside>
+</section>
+<section id="s13" aria-label="SIL et probabilité de défaillance à la demande" class="light with-footer">
+<p class="eyebrow">Probabilité &amp; assurance</p>
+<h2 style="font-size:64px;width:1600px">Une preuve est un contrat. La probabilité est sa prime.</h2>
+<p class="en" style="margin-top:14px">A proof is a contract. A probability is its premium.</p>
+<table class="lg" style="margin-top:24px">
+<tr><th>Niveau</th><th>Défaillance dangereuse à la demande</th><th>Réduction du risque</th></tr>
+<tr><td><b>SIL 4</b></td><td>10⁻⁵ à 10⁻⁴</td><td>10 000 à 100 000</td></tr>
+<tr><td><b>SIL 3</b></td><td>10⁻⁴ à 10⁻³</td><td>1 000 à 10 000</td></tr>
+<tr><td><b>SIL 2</b></td><td>10⁻³ à 10⁻²</td><td>100 à 1 000</td></tr>
+<tr><td><b>SIL 1</b></td><td>10⁻² à 10⁻¹</td><td>10 à 100</td></tr>
+</table>
+<p style="margin-top:20px;font-size:32px;width:1600px">SIL, « niveau d’intégrité de sécurité ». SIL 4 : moins d’une défaillance dangereuse sur 10 000 sollicitations — pas zéro, et c’est écrit noir sur blanc.</p>
+<p class="source">IEC 61508-1:2010, tableau 2 (mode à faible demande) · le SIL ne s’obtient pas avec un seul chiffre : il faut aussi l’architecture matérielle et la maîtrise des défaillances systématiques</p>
+<aside>(≈ 65 s) Le pont avec l’assurance. Une preuve répond à « est-ce que c’est vrai, pour toutes les entrées ? ». Un niveau d’intégrité de sécurité répond à « combien de risque reste-t-il, et est-ce acceptable ? ». IEC 61508 : SIL 4, c’est une probabilité moyenne de défaillance dangereuse à la demande comprise entre 10 puissance moins 5 et 10 puissance moins 4. Moins d’une sur 10 000. Pas zéro. Et le standard est explicite : le chiffre ne suffit pas, il faut aussi les contraintes d’architecture et la maîtrise des défaillances systématiques — celles qui viennent de la spécification, du logiciel, de l’organisation. Autrement dit : le même angle mort que MCAS. Retenez la formule : une preuve est un contrat, et un contrat sans liste d’exclusions n’est pas un contrat, c’est une promesse.</aside>
+</section>
+<section id="s14" aria-label="CrowdStrike, 19 juillet 2024 : la validation qui manquait" class="with-footer">
+<p class="eyebrow">L’exemple qui parle à l’assurance</p>
+<h2 style="font-size:64px;width:1600px">19 juillet 2024 : une mise à jour, 8,5 millions de machines</h2>
+<p class="en" style="margin-top:14px">CrowdStrike: $5.4 bn direct loss to the Fortune 500, $0.54–1.08 bn insured.</p>
+<div class="row" style="margin-top:44px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">Le défaut</p><p class="big" style="font-size:120px">8,5 M</p><p>appareils Windows paralysés par une mise à jour de l’antivirus CrowdStrike. Le validateur de contenu n’a pas vu ce qu’il devait voir.</p></div>
+<div class="card grow"><p class="tag">La perte directe</p><p class="big" style="font-size:120px">5,4 Md$</p><p>pour le Fortune 500 hors Microsoft. Un quart des entreprises touchées.</p></div>
+<div class="card grow"><p class="tag">La part assurée</p><p class="big" style="font-size:120px">10-20 %</p><p>soit 0,54 à 1,08 Md$. Franchises élevées, limites basses : l’écart est pour l’assuré.</p></div>
+</div>
+<p class="source">Parametrix (24 juillet 2024), estimation d’assureur · Microsoft (2024), 8,5 millions d’appareils · Fitch (2024) : pertes assurées mondiales estimées entre 5 et 9 Md$</p>
+<aside>(≈ 55 s) Pour le public assurance, un cas de 2024. Le 19 juillet, une mise à jour de contenu de CrowdStrike fait planter 8,5 millions de machines Windows. Parametrix estime la perte directe pour le Fortune 500, hors Microsoft, à 5,4 milliards de dollars. La part assurée : entre 540 millions et 1,08 milliard, soit 10 à 20 %. Pourquoi si peu ? Franchises élevées, limites basses. Et un point que les assureurs connaissent par cœur : Fitch, de son côté, estimait les pertes assurées mondiales entre 5 et 9 milliards. Trois estimations, trois périmètres, aucun chiffre « vrai ». Ce qui s’est cassé, ce n’est pas une preuve : c’est une validation — un canal de déploiement qui ne respectait pas les paliers prévus, et un contrôle qui n’a pas attrapé le contenu. La leçon pour nous : ce que l’assureur paie, c’est le périmètre non vérifié.</aside>
+</section>
+<section id="s15" aria-label="AlphaProof et les Olympiades 2024 : l’IA qui prouve" class="with-footer">
+<p class="eyebrow">L’ère de l’IA · ce qu’elle sait déjà prouver</p>
+<h2 style="font-size:60px;width:1600px">Aux Olympiades 2024, l’IA décroche l’argent. Chaque preuve est vérifiée par un noyau.</h2>
+<p class="en" style="margin-top:14px">Maths Olympiad 2024: 4 of 6 problems, 28/42 points, a silver medal — each proof checked by the Lean kernel.</p>
+<div class="row" style="margin-top:40px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">AlphaProof · Olympiades 2024</p><p class="big" style="font-size:120px">28/42</p><p>4 problèmes sur 6, seuil de l’or à 29. Le plus difficile résolu ; les deux combinatoires, non.</p></div>
+<div class="card grow"><p class="tag">Le détail qui compte</p><p class="big" style="font-size:120px">Lean</p><p>Les énoncés ont été formalisés à la main par des humains, dans l’assistant de preuve Lean. Certaines solutions ont pris jusqu’à trois jours.</p></div>
+<div class="card grow"><p class="tag">Et en maths réelles</p><p class="big" style="font-size:120px">22 M</p><p>d’implications formalisées : 4 694 lois, 100 % en Lean, 34 auteurs. L’IA n’y a pas joué le rôle principal.</p></div>
+</div>
+<p class="source">DeepMind (2024), « AI achieves silver-medal standard solving IMO problems » · Hubert et al. (2025), Nature 651:607 · Tao et al. (2025), Equational Theories Project, arXiv 2512.07087</p>
+<aside>(≈ 70 s) Maintenant l’IA, côté pile. Juillet 2024 : AlphaProof et AlphaGeometry 2 obtiennent 28 points sur 42 aux Olympiades internationales de mathématiques, soit une médaille d’argent — le seuil de l’or était à 29. Quatre problèmes sur six, dont le plus difficile. Les deux problèmes de combinatoire, non. Les copies ont été notées par Timothy Gowers et Joseph Myers, et surtout : chaque preuve est vérifiée par le noyau de Lean. C’est ça qui rend le résultat solide — ce n’est pas un jury qui juge un style, c’est un vérificateur qui dit oui ou non. Le détail honnête, et il est important : les énoncés ont été formalisés à la main en Lean par des humains, et certaines solutions ont pris jusqu’à trois jours de calcul. Et un second exemple, plus proche de la recherche : le projet de Tao sur les théories équationnelles, 4 694 lois, 22 millions d’implications, 100 % formalisé en Lean en environ 200 jours. Sa conclusion, que je cite : les outils d’IA modernes n’y ont pas joué un rôle majeur. La preuve, c’est un travail d’ingénierie, pas un bouton.</aside>
+</section>
+<section id="s16" aria-label="METR et DORA : l’IA écrit plus vite qu’on ne vérifie" class="light with-footer">
+<p class="eyebrow">L’ère de l’IA · ce que les mesures disent</p>
+<h2 style="font-size:64px;width:1600px">L’IA écrit le code plus vite qu’on ne le vérifie.</h2>
+<p class="en" style="margin-top:14px">AI writes code faster than we verify it.</p>
+<div class="row" style="margin-top:44px;gap:28px;flex:1">
+<div class="card grow"><p class="tag">METR · essai contrôlé, fin 2025</p><p class="big" style="font-size:120px">−18&nbsp;%</p><p>de temps par tâche avec l’IA, en moyenne, pour 10 des 16 développeurs de 2025 (IC −38&nbsp;% à +9&nbsp;%). Début 2025&nbsp;: +19&nbsp;%.</p></div>
+<div class="card grow"><p class="tag">DORA · Google Cloud, 2024-2025</p><p class="big" style="font-size:120px">−7,2&nbsp;%</p><p>de stabilité des livraisons pour +25&nbsp;% d’adoption de l’IA (2024). En 2025, le débit monte&nbsp;; la stabilité baisse toujours.</p></div>
+<div class="card grow"><p class="tag">Sonar · enquête 2026, vend la vérification</p><p class="big" style="font-size:120px">76&nbsp;%</p><p>des développeurs disent générer du code IA plus vite qu’ils ne peuvent le vérifier. Le goulot a changé de place.</p></div>
+</div>
+<p class="source">METR (fév. 2026), billet « We are Changing our Developer Productivity Experiment Design », 57 développeurs · Becker et al. (2025), arXiv 2507.09089 · DORA (2024, 2025) · Sonar (nov. 2026), State of Code 2027, 1 026 répondants · rapports d’industrie</p>
+<aside>(≈ 65 s) Côté écriture, l’IA accélère, et je corrige au passage un chiffre qui a beaucoup circulé. METR, un institut de recherche indépendant, mesure en essai contrôlé le temps que mettent des développeurs open source expérimentés sur leurs vraies tâches. Début 2025, avec les outils de l’époque : 19 % de temps en plus. Ce chiffre est périmé, METR le dit lui-même. Avec les outils de fin 2025, dix des seize développeurs de 2025 mettent en moyenne 18 % de temps en moins. Honnêteté : l’intervalle va de −38 % à +9 %, il traverse encore zéro, et c’est une borne basse, parce que les plus convaincus ont refusé de travailler sans IA. Donc plutôt plus vite, sans savoir encore de combien. Pause. Et c’est une mesure par développeur, pas par équipe. Côté équipe, DORA, Google Cloud : en 2024, 25 % d’adoption de l’IA en plus, c’est 7,2 % de stabilité en moins ; en 2025, le débit monte, la stabilité baisse toujours. Et les développeurs le disent eux-mêmes : chez Sonar, qui vend de la vérification, je le précise, 76 % disent générer du code IA plus vite qu’ils ne peuvent le vérifier. Écrire coûte moins cher, vérifier coûte le même prix : le goulot, c’est la vérification.</aside>
+</section>
+<section id="s17" aria-label="Cinq choses à changer dès lundi" class="with-footer">
+<p class="eyebrow">Agir</p>
+<h2 style="font-size:64px;width:1600px">Cinq choses à changer, dès lundi</h2>
+<p class="en" style="margin-top:14px">Five changes to make on Monday.</p>
+<div class="col" style="margin-top:32px;gap:20px">
+<div class="row" style="gap:28px;align-items:baseline"><p class="mono hl" style="font-size:38px;width:64px">01</p><p class="step" style="font-size:38px"><b>Écrire la propriété avant le code</b> <span class="body">un invariant, pas un exemple ; « pour tout », pas « sur mon jeu de test »</span></p></div>
+<div class="row" style="gap:28px;align-items:baseline"><p class="mono hl" style="font-size:38px;width:64px">02</p><p class="step" style="font-size:38px"><b>Rendre l’invariant impossible à contourner</b> <span class="body">types, valeurs typées : le compilateur comme premier vérificateur</span></p></div>
+<div class="row" style="gap:28px;align-items:baseline"><p class="mono hl" style="font-size:38px;width:64px">03</p><p class="step" style="font-size:38px"><b>Modéliser la concurrence avant de l’écrire</b> <span class="body">TLA+ ou Alloy sur un protocole, pas sur tout le système</span></p></div>
+<div class="row" style="gap:28px;align-items:baseline"><p class="mono hl" style="font-size:38px;width:64px">04</p><p class="step" style="font-size:38px"><b>Prouver le noyau qui tue, tester le reste</b> <span class="body">on ne prouve pas une facture : on prouve ce dont la faute coûte une vie ou un milliard</span></p></div>
+<div class="row" style="gap:28px;align-items:baseline"><p class="mono hl" style="font-size:38px;width:64px">05</p><p class="step" style="font-size:38px"><b>Automatiser la preuve</b> <span class="body">sinon elle meurt au premier commit qui touche le module</span></p></div>
+</div>
+<p class="source">D’après les pratiques décrites par Klein et al. (2010), Leroy (2009) et Newcombe et al. (2015) · le point 05 relève de notre expérience, pas d’une mesure</p>
+<aside>(≈ 70 s) Cinq actions. Un : écrire la propriété avant le code. Pas un jeu de test, un invariant : « pour tout véhicule, pour tout avenant, la prime reste positive et le total des parts vaut le total ». Deux : rendre l’invariant impossible à contourner. Un type ne se trompe pas à trois heures du matin. Le compilateur est le vérificateur le moins cher de la chaîne. Trois : modéliser la concurrence avant de l’écrire — TLA+, Alloy, deux langages où l’on décrit un protocole pour en explorer tous les états — sur un protocole précis, pas sur tout le système. Rappelez-vous les 102 lignes d’EBS. Quatre : prouver le noyau qui tue, tester le reste. On ne prouve pas une facture. On prouve un calculateur de prime critique, un moteur de décision, ce dont la faute coûte une vie ou un milliard. Cinq : automatiser la preuve à chaque commit. Une preuve qui n’est pas rejouée à chaque commit est morte en trois semaines — c’est notre expérience, pas une mesure. Et pour la salle assurance, une sixième règle qui n’est pas technique : ne demandez pas « est-ce prouvé ? », demandez « qu’est-ce qui est exclu de la preuve ? ».</aside>
+</section>
+<section id="s18" aria-label="Sondage 2 : lundi, qu’est-ce que vous changez ?" class="accent" style="justify-content:space-between">
+<p class="eyebrow">Sondage 2 / 2 · main levée</p>
+<p class="poll-q" style="width:1640px">Lundi, qu’est-ce que vous changez ?</p>
+<p class="en" style="width:1500px;font-size:30px">On Monday, what changes?</p>
+<div class="choices">
+<div class="choice"><span class="k">A</span>J’écris la propriété avant le code</div>
+<div class="choice"><span class="k">B</span>Je type plus fort, je valide aux frontières</div>
+<div class="choice"><span class="k">C</span>Je modélise un protocole concurrent</div>
+<div class="choice"><span class="k">D</span>Rien : on teste, ça suffit</div>
+</div>
+<aside>(≈ 55 s) Deuxième et dernier sondage, l’engagement. Mains levées, une réponse. Comparez avec le premier sondage : « tout à l’heure, la moitié de la salle était sur les tests verts ». Si quelqu’un répond D, ne le jugez pas, demandez pourquoi : la réponse est souvent le coût perçu, et c’est une vraie objection. Rappelez que le point 03 — modéliser un protocole — est celui qui coûte le moins cher pour le plus de bugs évités, 102 lignes chez AWS. Et que le point 01 ne coûte rien du tout : écrire ce que le code doit faire, avant de l’écrire.</aside>
+</section>
+<section id="s19" aria-label="Ariane 5 n’a pas manqué de tests, elle a manqué d’une preuve" class="accent quote" style="justify-content:space-between">
+<p class="eyebrow">À retenir</p>
+<h1 style="font-size:92px;width:1600px;line-height:1.06">Ariane 5 n’a pas manqué de tests.<br>Elle a manqué d’une preuve.</h1>
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:52px;font-weight:700;line-height:1.15;width:1600px">Une preuve ne dit pas que le code est bon. Elle dit à quoi il est bon.</p>
+<aside>(≈ 40 s) La phrase à retenir, et elle est double. Ariane 5 n’a pas manqué de tests : des milliers de corrections, des revues, des simulations. Elle a manqué d’une preuve — d’un énoncé qui aurait dit « cette valeur reste dans ce domaine, pour toutes les trajectoires ». Et la deuxième phrase : une preuve ne dit pas que le code est bon, elle dit à quoi il est bon. C’est pour ça qu’elle est utile, et c’est pour ça qu’elle ne dispense de rien. Merci. J’ouvre aux questions.</aside>
+</section>
+<section id="s20" aria-label="Sources : ce que le talk affirme et qui le dit, revues à gauche, industrie et enquêtes à droite" class="light appendix">
+<p class="eyebrow">Sources · chaque affirmation et sa référence, le détail et les réserves sont dans le README</p>
+<h2 style="font-size:56px;width:1600px">Ce que le talk affirme, et qui le dit</h2>
+<p class="en" style="margin-top:12px">What the talk claims, and who says it: venues, nature and caveats are in the README.</p>
+<div class="row" style="margin-top:24px;gap:48px">
+<div class="col" style="gap:12px;width:800px">
+<p class="mono" style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A5A00;margin-bottom:2px">Évalué par les pairs</p>
+<p style="font-size:24px;line-height:1.26"><b>37 s, un dépassement 16 bits, 370 M$</b> — Lions (dir.) 1996, <i>Ariane 501</i>, ESA/CNES · Dowson 1997, <i>SIGSOFT SEN</i> 22(2)</p>
+<p style="font-size:24px;line-height:1.26"><b>Un test ne montre pas l’absence</b> — Dijkstra 1969, <i>Notes on Structured Programming</i>, EWD249</p>
+<p style="font-size:24px;line-height:1.26"><b>8 700 lignes de C, 200 000 de preuve</b> — Klein et al. 2010, <i>seL4</i>, CACM 53(6)</p>
+<p style="font-size:24px;line-height:1.26"><b>Zéro bug de génération de code</b> — Leroy 2009, <i>CompCert</i>, CACM 52(7) · Yang et al. 2011, PLDI</p>
+<p style="font-size:24px;line-height:1.26"><b>Six semaines de pirates, rien</b> — Fisher, Launchbury &amp; Richards 2017, <i>HACMS</i>, Phil. Trans. A 375</p>
+<p style="font-size:24px;line-height:1.26"><b>102 lignes, un bug de 35 étapes</b> — Newcombe et al. 2015, <i>Formal Methods at AWS</i>, CACM 58(4)</p>
+<p style="font-size:24px;line-height:1.26"><b>Quatre couleurs, ordre impair</b> — Gonthier 2008, Notices AMS · Gonthier et al. 2013, <i>Odd Order Theorem</i>, ITP</p>
+<p style="font-size:24px;line-height:1.26"><b>Les trois limites</b> — Gödel 1931 · Turing 1936 · Rice 1953</p>
+</div>
+<div class="col" style="gap:12px;width:800px">
+<p class="mono" style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A5A00;margin-bottom:2px">Industrie, standards, rapports d’enquête</p>
+<p style="font-size:24px;line-height:1.26"><b>SIL 4 : 10⁻⁵ à 10⁻⁴, pas zéro</b> — IEC 61508-1:2010, tableau 2 (mode à faible demande)</p>
+<p style="font-size:24px;line-height:1.26"><b>346 morts, un seul capteur</b> — KNKT 2019 · JATR 2019 · NTSB 2019 · DOJ 2021</p>
+<p style="font-size:24px;line-height:1.26"><b>8,5 M de machines, 10-20 % assurés</b> — Parametrix, Microsoft, Fitch 2024</p>
+<p style="font-size:24px;line-height:1.26"><b>28/42, chaque preuve vérifiée par Lean</b> — DeepMind 2024 · Hubert et al. 2025, <i>Nature</i> 651</p>
+<p style="font-size:24px;line-height:1.26"><b>22 M d’implications, 4 694 lois</b> — Tao et al. 2025, <i>Equational Theories Project</i>, arXiv 2512.07087</p>
+<p style="font-size:24px;line-height:1.26"><b>10³⁰ tarifs, 405 tests, FsCheck</b> — Acme, BillingApi, moteur de tarification 2023-2024 (dépôt interne) · âge de l’Univers : Planck 2020, A&amp;A 641</p>
+<p style="font-size:24px;line-height:1.26"><b>−18 % de temps, −7,2 % de stabilité, 76 % ne vérifient pas aussi vite</b> — METR 2026 · Becker et al. 2025 · DORA 2024-2025 · Sonar 2026</p>
+<p style="font-size:24px;line-height:1.26;border-top:2px solid #D9D3C4;padding-top:12px;margin-top:2px"><b>À droite, l’estimation vient de celui qui la publie</b> : Parametrix, Fitch, DORA et Sonar produisent les chiffres qu’ils avancent.</p>
+</div>
+</div>
+<aside>(≈ 10 s) Une seule slide de récapitulatif, à laisser affichée : une ligne = une affirmation du talk et sa référence. Les publications évaluées par les pairs sont à gauche, l’industrie et les rapports d’enquête à droite — la séparation est le message : Parametrix, Fitch et DORA publient leurs propres chiffres. Le détail complet, la nature de chaque source et les réserves sont dans le README, ne pas les dérouler à l’oral.</aside>
+</section>
+<section id="s21" aria-label="Lexique : définitions des mots du talk et abréviations employées" class="light appendix">
+<p class="eyebrow" style="margin-bottom:24px">Lexique · définitions et abréviations · à laisser affiché pendant les questions</p>
+<h2 style="font-size:56px;width:1600px">Les mots du talk : définitions, abréviations</h2>
+<p class="en" style="margin-top:12px">The talk’s words: definitions on the left, acronyms on the right.</p>
+<div class="row" style="margin-top:20px;gap:48px">
+<div class="col" style="gap:8px;width:800px">
+<p class="mono" style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A5A00;margin-bottom:2px">Définitions</p>
+<p style="font-size:24px;line-height:1.2"><b>Preuve</b> — un raisonnement que la machine vérifie, sur toutes les entrées.</p>
+<p style="font-size:24px;line-height:1.2"><b>Énoncé</b> — la phrase qu’on veut garantir : « pour toute police, la prime reste positive ».</p>
+<p style="font-size:24px;line-height:1.2"><b>Spécification</b> — ce que le code doit faire ; une preuve garantit la conformité, pas le bon énoncé.</p>
+<p style="font-size:24px;line-height:1.2"><b>Invariant</b> — ce qui reste vrai à chaque étape, y compris dans les cas oubliés.</p>
+<p style="font-size:24px;line-height:1.2"><b>Noyau</b> — les quelques milliers de lignes qui disent oui ou non à une preuve.</p>
+<p style="font-size:24px;line-height:1.2"><b>Assistant de preuve</b> — Coq, Isabelle, Lean : un trou, et c’est refusé.</p>
+<p style="font-size:24px;line-height:1.2"><b>Base de confiance</b> — ce qui est supposé correct sans preuve : compilateur, assembleur, matériel, démarrage.</p>
+<p style="font-size:24px;line-height:1.2"><b>Indécidable, cohérent</b> — aucune machine ne tranche toujours ; un système cohérent ne démontre pas tout.</p>
+<p style="font-size:24px;line-height:1.2"><b>Concurrence, types</b> — traitements simultanés ; contraintes vérifiées avant l’exécution.</p>
+</div>
+<div class="col" style="gap:8px;width:800px">
+<p class="mono" style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A5A00;margin-bottom:2px">Abréviations</p>
+<p style="font-size:24px;line-height:1.2"><b>SIL, PFD</b> — niveau d’intégrité de sécurité et probabilité de défaillance dangereuse à la demande.</p>
+<p style="font-size:24px;line-height:1.2"><b>MCAS</b> — l’automatisme du 737 MAX qui poussait le nez vers le bas.</p>
+<p style="font-size:24px;line-height:1.2"><b>IMO</b> — les Olympiades internationales de mathématiques.</p>
+<p style="font-size:24px;line-height:1.2"><b>TLA+</b> — langage de description de protocoles concurrents, utilisé chez AWS.</p>
+<p style="font-size:24px;line-height:1.2"><b>HACMS</b> — programme DARPA de systèmes cyber-résistants.</p>
+<p style="font-size:24px;line-height:1.2"><b>DORA, METR</b> — l’étude DevOps de Google Cloud ; l’institut des essais contrôlés sur l’IA.</p>
+<p style="font-size:24px;line-height:1.2"><b>NTSB, KNKT, JATR, DOJ</b> — les enquêteurs du 737 MAX et l’accord de 2021.</p>
+<p style="font-size:24px;line-height:1.2"><b>CACM, PLDI, ITP, ESA, CNES</b> — la revue de l’ACM, deux conférences, les agences spatiales.</p>
+</div>
+</div>
+<aside>(≈ 0 s) À ne pas projeter avant la fin : le lexique est là pour les questions, il ne se commente pas. Définitions à gauche, abréviations à droite — c’est la page où l’on renvoie. Si quelqu’un demande « c’est quoi un noyau ? », renvoyer à la ligne, pas à la slide 5 ; s’il demande « MCAS ? », même chose.</aside>
+</section>
+<style>
+  @media screen {
+    html.present,
+    html.present body {
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 100%;
+      overflow: hidden;
+      background: #000 !important;
+    }
+    html.present body > section,
+    html.present body > main > section {
+      position: fixed !important;
+      left: 50%;
+      top: 50%;
+      margin: 0 !important;
+      transform-origin: center;
+    }
+    html.present body > section:not(.current),
+    html.present body > main > section:not(.current) {
+      visibility: hidden;
+    }
+    html.present .fragment {
+      transition: opacity 0.3s;
+    }
+    html.present .fragment:not(.visible) {
+      opacity: 0 !important;
+    }
+  }
+</style>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll("body > section, body > main > section")];
+    if (!slides.length) return;
+    document.documentElement.classList.add("present");
+    let index = 0;
+    let step = 0;
+    const fragments = () => [...slides[index].querySelectorAll(".fragment")];
+    const fit = () => {
+      const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+      slides.forEach((s) => (s.style.transform = `translate(-50%, -50%) scale(${scale})`));
+    };
+    const show = (target, revealAll) => {
+      index = Math.max(0, Math.min(slides.length - 1, target));
+      slides.forEach((s, i) => {
+        s.classList.toggle("current", i === index);
+        s.setAttribute("aria-hidden", i !== index);
+      });
+      step = revealAll ? fragments().length : 0;
+      fragments().forEach((f, i) => f.classList.toggle("visible", i < step));
+      history.replaceState(null, "", `#s${index + 1}`);
+    };
+    const next = () => {
+      const f = fragments();
+      if (step < f.length) f[step++].classList.add("visible");
+      else if (index < slides.length - 1) show(index + 1, false);
+    };
+    const previous = () => {
+      const f = fragments();
+      if (step > 0) f[--step].classList.remove("visible");
+      else if (index > 0) show(index - 1, true);
+    };
+    const keys = {
+      ArrowRight: next,
+      ArrowDown: next,
+      PageDown: next,
+      " ": next,
+      Enter: next,
+      ArrowLeft: previous,
+      ArrowUp: previous,
+      PageUp: previous,
+      Backspace: previous,
+      Home: () => show(0, false),
+      End: () => show(slides.length - 1, true),
+      f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
+    };
+    addEventListener("keydown", (e) => {
+      const action = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!action || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      action();
+    });
+    addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      (e.clientX < innerWidth / 3 ? previous : next)();
+    });
+    const fromHash = () => /^#s(\d+)$/.exec(location.hash);
+    addEventListener("hashchange", () => {
+      const match = fromHash();
+      if (match && +match[1] - 1 !== index) show(+match[1] - 1, true);
+    });
+    addEventListener("resize", fit);
+    fit();
+    const match = fromHash();
+    show(match ? +match[1] - 1 : 0, !!match);
+  })();
+</script>
+
+</body></html>
