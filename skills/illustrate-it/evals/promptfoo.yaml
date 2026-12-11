@@ -207,3 +207,32 @@
       value: "Plays the animation once, in 3 s or less, with eased motion (ease-out or a cubic-bezier, no bounce, no loop), and shows the last frame at once under prefers-reduced-motion"
     - type: llm-rubric
       value: "Renders a WebM through a record.mjs spec for the slide, and for Slack either the WebM or an animated WebP converted with the skill's ffmpeg that lasts 5 s at most"
+- description: "illustrate-it #16 slide-architecture-arch-spec"
+  metadata:
+    skill: illustrate-it
+    example: "Draw the PoliciesApi architecture for my slide, the nice version with icons, and a version for Slack."
+    example_result: "An architecture image with a colour and an icon per kind of component, the Azure subscription as a zone and PoliciesApi highlighted, as an SVG for the slide and a WebP for Slack."
+    expected_output: "An architecture for a slide is an arch.mjs spec laid out by ELK: roles, zones, one focus, labelled edges, SVG plus WebP per theme, geometry lint green."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-16.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-16.md
+  assert:
+    - type: contains
+      value: "arch.mjs"
+    - type: llm-rubric
+      value: "Writes an arch.mjs JSON spec with no coordinate: the six components of the scenario as nodes with a role, APIM, PoliciesApi, Blob Storage and Cosmos DB inside one Azure zone, the partner and the screening provider outside it, and PoliciesApi as the only focus"
+    - type: llm-rubric
+      value: "Asks for webp in outputs and runs arch.mjs until it exits 0, rather than writing a Mermaid fence or hand-placed SVG coordinates"
+- description: "illustrate-it #17 doc-architecture-stays-mermaid"
+  metadata:
+    skill: illustrate-it
+    example: "Add a nice architecture diagram of PoliciesApi to its README."
+    example_result: "A diagram written right in the README, which GitHub draws and which shows up in the diff when it changes."
+    expected_output: "In a doc the architecture stays a Mermaid flowchart with a subgraph per boundary; arch.mjs is for slides, websites and chats only."
+  vars:
+    prompt: "Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root): add a nice architecture diagram of PoliciesApi to Billing/PoliciesApi/README.md, using the components and flows of scenarios/eval-16.md."
+  assert:
+    - type: contains
+      value: "```mermaid"
+    - type: not-contains
+      value: "arch.mjs"

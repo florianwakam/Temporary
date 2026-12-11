@@ -4,13 +4,15 @@ description: "[Acme] Illustrate anything for a doc, a PR, a website, an icon or 
 effort: medium
 category: tooling
 company: acme
+metadata:
+  version: "1.1"
 ---
 
 # Illustrate it
 
 Draw what a cold reader would otherwise rebuild from prose: where data flows, who talks to whom, what an option changes, which states a thing goes through, what the numbers say, how a mechanism works inside, what a thing is made of. If a sentence says it faster, write the sentence.
 
-Medium: a `mermaid` fence in the `.md`, which GitHub renders natively and which diffs. A chart that makes a claim is a JSON spec rendered to SVG by `scripts/chart.mjs`. Hand-written SVG only for a picture Mermaid cannot draw: a mechanism, an anatomy, a layout to scale (`references/svg.md`). Never D2, PlantUML, Graphviz, Excalidraw, Vega-Lite or model-generated images: GitHub does not render them, their exports ignore the dark theme, and they drift from their source (`references/design.md`).
+Medium: a `mermaid` fence in the `.md`, which GitHub renders natively and which diffs. A chart that makes a claim is a JSON spec rendered to SVG by `scripts/chart.mjs`. An architecture shown on a slide, a website or a chat, not explained in a doc, is a JSON spec laid out by ELK and rendered by `scripts/arch.mjs` (`references/patterns/architecture.md`). Hand-written SVG only for a picture Mermaid cannot draw: a mechanism, an anatomy, a layout to scale (`references/svg.md`). Never D2, PlantUML, Graphviz, Excalidraw, Vega-Lite or model-generated images: GitHub does not render them, their exports ignore the dark theme, and they drift from their source (`references/design.md`).
 
 ## 0. Know where it goes
 
@@ -27,6 +29,7 @@ Infer the destination and the format from the request and the file at hand. A do
 | The reader asks | Diagram | Template in `references/patterns/` |
 |---|---|---|
 | What talks to what, what lives where? | `flowchart LR` + `subgraph` per boundary (C4 container) | `flowchart.md` |
+| The same, on a slide, a website or a chat | Architecture showcase: roles, icons, zones, hot path (`arch.mjs` → SVG, WebP) | `architecture.md` |
 | How does data move through stages? | `flowchart LR`, one `subgraph` per deployable | `flowchart.md` |
 | What does this option change? | Before/after on one skeleton | `flowchart.md` |
 | What are the steps, what decides, who does each? | `flowchart LR` for decisions, `TD` for a workflow, the role on each step's second line | `flowchart.md` |

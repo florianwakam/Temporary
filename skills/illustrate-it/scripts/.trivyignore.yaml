@@ -1,0 +1,5 @@
+# elkjs lays out the illustrate-it architecture showcases. The skill script only runs on developer machines;
+# the library is never modified, linked into Acme code, or distributed.
+licenses:
+  - id: EPL-2.0 OR GPL-3.0-or-later
+    statement: elkjs layout library for the illustrate-it arch.mjs script, dev-only, never modified or distributed.

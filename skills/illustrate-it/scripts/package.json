@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "elkjs": "0.12.2",
     "playwright": "1.65.0",
     "three": "0.187.0"
   }

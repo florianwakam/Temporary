@@ -16,6 +16,7 @@ Colour answers one question per picture. Pick the axis from the claim; everythin
 | Status | what passes, warns, fails, is new or removed | `good`, `added`, `warning`, `risk` |
 | Order | a level, a maturity, a stage, a severity | `step1` to `step4` |
 | Kind | an inventory, where the kind is the point | `store`, `async`, `external` |
+| Role | an architecture showcase for a slide, a website or a chat (`patterns/architecture.md`) | `arch.mjs` roles: `compute` blue, `data` green, `messaging` amber, `external` pink dashed, `gateway` grey; the focus by its stroke and pill |
 
 | Class | Meaning | Stroke (contrast on white / dark) | Pair with |
 |---|---|---|---|

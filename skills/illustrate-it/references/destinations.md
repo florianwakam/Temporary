@@ -24,9 +24,11 @@ Small files with little loss: **SVG** for anything drawn, **WebP** for a still r
 | Slack, Teams, social preview | WebP; PNG where the client does not show WebP | one theme, set its background explicitly |
 | Email | PNG | Outlook reads no SVG or WebP; one theme, inline size |
 
-A **show** image for a website, an icon or a slide is a `scene.mjs` spec with `"style": "showcase"` (`patterns/scene.md`): transparent background, WebP at 2x, the SVG gzipped by the server.
+An architecture for a slide, a deck, a website or a chat is an `arch.mjs` spec (`patterns/architecture.md`): roles, icons, zones and a hot path, laid out by ELK, SVG plus WebP per theme. A doc keeps its Mermaid fence.
 
-A raster is exported from its source (a `scene.mjs` spec, a `chart.mjs` spec or an SVG), never edited by hand, and committed next to it only when the destination cannot render the source itself. Export at 2x the display size. Convert a PNG export to WebP with the skill's pinned ffmpeg: `mise exec -C .agents/skills/illustrate-it -- ffmpeg -i in.png -c:v libwebp -quality 90 out.webp`.
+A **show** image of an object or a place for a website, an icon or a slide is a `scene.mjs` spec with `"style": "showcase"` (`patterns/scene.md`): transparent background, WebP at 2x, the SVG gzipped by the server.
+
+A raster is exported from its source (an `arch.mjs`, `scene.mjs` or `chart.mjs` spec, or an SVG), never edited by hand, and committed next to it only when the destination cannot render the source itself. Export at 2x the display size. Convert a PNG export to WebP with the skill's pinned ffmpeg: `mise exec -C .agents/skills/illustrate-it -- ffmpeg -i in.png -c:v libwebp -quality 90 out.webp`.
 
 ## Checks per family
 

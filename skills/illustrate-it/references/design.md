@@ -11,6 +11,7 @@ GitHub renders Mermaid in a Markdown fence and shows an `.svg` as an image; noth
 | Flow, architecture, workflow, sequence, states, data model, timeline | Mermaid | Native, diffs, follows the theme |
 | A chart that needs direct labels, a highlight, a target or an annotation | JSON spec → `scripts/chart.mjs` → SVG | `xychart-beta` has no legend, no label, no annotation |
 | A mechanism, an anatomy, a layout to scale | Hand-written SVG | Mermaid cannot place parts |
+| An architecture for a slide, a website or a chat | JSON spec → `scripts/arch.mjs` (ELK) → SVG, WebP | A doc keeps Mermaid, which diffs; hand coordinates drift and cross |
 | A thing or a place in 3D | JSON spec → `scripts/scene.mjs` (three.js) → SVG, WebP | A hand-drawn projection drifts; a WebGL page renders nowhere in a doc |
 | — | Never D2, PlantUML, Graphviz, Excalidraw, Vega-Lite exports | Fixed colours with no `prefers-color-scheme`: one theme always breaks, and the source drifts from the export |
 | — | Never a PNG or a model-generated image in a doc | No dark variant, no diff, text not selectable; other destinations take WebP exported from a source (`destinations.md`) |
