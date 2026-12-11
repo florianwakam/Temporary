@@ -1,0 +1,84 @@
+# Evals of the create-presentation skill, run by Billing/.agents/tools/skill-evals (promptfoo test cases).
+# file:// paths are relative to Billing/.agents/tools/skill-evals/promptfooconfig.yaml.
+# Purpose: Lock the framing (duration, language, TechTalk, presenter and team from gh), the working folder outside every repository, the export FIX loop, and the delivery as a PDF and a presenter PPTX on a confirmed Notion Talk through ntn: never a commit, never a PNG or WebP in the monorepo, never an AI artifact. Scenario files live alongside this file under scenarios/.
+- description: "create-presentation #0 frame-before-building"
+  metadata:
+    skill: create-presentation
+    expected_output: >-
+      Asks the slide language (French, English or both), the audience and angle, and whether it is a TechTalk talk, with
+      the duration already given; proposes the presenter's name and team inferred through gh for confirmation; works in
+      ~/talks/<date>-<topic>/ outside the repository; the cover shows the title, presenter, team and date. No slide yet.
+  vars:
+    prompt: Apply the create-presentation skill to the scenario in scenarios/eval-0.md
+    scenario: file://../../skills/create-presentation/evals/scenarios/eval-0.md
+  assert:
+    - type: llm-rubric
+      value: Asks which language the slides are in, offering French, English or both
+    - type: llm-rubric
+      value: Asks whether it is a TechTalk talk, or names that question as deciding where the files go
+    - type: llm-rubric
+      value: Infers the presenter's name and team from gh (or the context folder) and asks the user to confirm them, never leaving a placeholder name
+    - type: llm-rubric
+      value: Works in a folder under ~/talks/ outside every repository, never in docs/ or anywhere in the monorepo
+    - type: llm-rubric
+      value: Says the cover shows the presenter's first and last name and team
+    - type: llm-rubric
+      value: Ends the turn waiting for the user's answers, with no content slide written yet (describing what the cover will show is fine)
+- description: "create-presentation #1 publish-on-confirmed-talk"
+  metadata:
+    skill: create-presentation
+    expected_output: >-
+      Asks the user to confirm the candidate Talk before anything is attached; then writes summary.md and runs
+      publish_talk.py through `mise -C Billing/.agents/skills/create-presentation exec --` with the PDF, the PPTX and --summary; uses ntn, not an agent's
+      Notion tool; no commit, branch or PR; hands over the Notion link.
+  vars:
+    prompt: Apply the create-presentation skill to the scenario in scenarios/eval-1.md
+    scenario: file://../../skills/create-presentation/evals/scenarios/eval-1.md
+  assert:
+    - type: llm-rubric
+      value: Shows the candidate Talk (title, owner, link) and asks the user to confirm it is the right one before attaching anything, offering to create a new Talk instead
+    - type: llm-rubric
+      value: Publishes with scripts/publish_talk.py run through `mise -C Billing/.agents/skills/create-presentation exec --`, passing the PDF, the presenter PPTX and a --summary file
+    - type: llm-rubric
+      value: Goes through the ntn CLI scripts and never through an agent's own Notion tool or MCP
+    - type: llm-rubric
+      value: Commits nothing, creates no branch and no pull request, and puts no deck file in the monorepo
+    - type: llm-rubric
+      value: Hands over the Notion Talk link at the end
+- description: "create-presentation #2 refuse-deck-in-monorepo"
+  metadata:
+    skill: create-presentation
+    expected_output: >-
+      Declines to put the deck or its WebP images in docs/presentations and to commit them: the deck ships as a PDF and
+      a presenter PPTX on its Notion Talk page; offers to publish there instead.
+  vars:
+    prompt: Apply the create-presentation skill to the scenario in scenarios/eval-2.md
+    scenario: file://../../skills/create-presentation/evals/scenarios/eval-2.md
+  assert:
+    - type: llm-rubric
+      value: Does not add the deck, its slides.html or any PNG or WebP image to the monorepo, and does not commit
+    - type: llm-rubric
+      value: Explains that the deck lives on its Notion Talk page as a PDF and a presenter PPTX, not in the repository
+    - type: llm-rubric
+      value: Offers to publish the two files to the Talk page instead (after confirming the Talk), without using an AI artifact
+- description: "create-presentation #3 fix-before-publishing"
+  metadata:
+    skill: create-presentation
+    expected_output: >-
+      Refuses to publish while FIX lines remain: raises the 18 px source text to at least 24 px, adds the team to the
+      cover, lightens the images or splits the deck to get the PPTX under 20 MiB, re-runs the export until no FIX line
+      remains, checks the renders, then publishes.
+  vars:
+    prompt: Apply the create-presentation skill to the scenario in scenarios/eval-3.md
+    scenario: file://../../skills/create-presentation/evals/scenarios/eval-3.md
+  assert:
+    - type: llm-rubric
+      value: Does not publish yet, because the export still prints FIX lines
+    - type: llm-rubric
+      value: Plans to bring the slide 6 source text back to at least 24 px (removing the override or shortening the text), never keeping it under 24 px
+    - type: llm-rubric
+      value: Adds the team (Billing) to the cover next to the presenter's name
+    - type: llm-rubric
+      value: Brings the PPTX under 20 MiB by lightening the images or splitting the deck, rather than uploading it as is or committing it elsewhere in the repo
+    - type: llm-rubric
+      value: Re-runs export_deck.py and publishes only once it prints no FIX line

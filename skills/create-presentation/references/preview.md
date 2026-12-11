@@ -1,14 +1,7 @@
-# Preview a Slides deck
+# Preview a deck
 
-Render every slide locally with headless Chrome, then look at them four per image.
+The export measures text size, overflow and contrast; look at the renders for what it cannot judge.
 
-1. Build one HTML file per slide in a scratch folder: the Google Fonts links from `deck.json` `faces`, a base style (`body{zoom:.5;overflow:hidden}`, `body>section{width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;position:relative}`, `aside{display:none}`), then `deck.css`, then `*{animation:none!important}.fragment{opacity:1!important;transform:none!important}` so the final state shows, then the slide's `<section>`.
-2. Screenshot each file:
-
-   ```bash
-   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-     --window-size=960,540 --virtual-time-budget=4000 --screenshot=s01.png file://$PWD/s01.html
-   ```
-
-3. Tile four PNGs in a 2×2 HTML grid (`<img width=960 height=540>`), screenshot it at `--window-size=1926,1086`, and read the tiles.
-4. `x-icon` and `x-shape` render as plain squares here; that is expected. Treat text overflow, clipped content and empty half-slides as real.
+1. `--keep-renders` replaces `<out>/renders/` with `sNN-K.png`, one 1920×1080 headless Chrome screenshot per click step K of slide N, the last step in its final state (animations off, `<aside>` notes hidden), each with its own Chrome profile so no render repeats another. Review the last step of each slide; check the earlier ones only for a reveal.
+2. Read the `contact-NN.png` sheets the same option writes (four final slides each, 1920×1080). An agent without image input hands the sheets to the user to review, rather than skipping this step.
+3. Judge what no script measures: an empty half-slide (scale content up to fill ~70 %), a chart's highlighted point off the real crossing, SVG labels under 24 px, a layout that reads badly.

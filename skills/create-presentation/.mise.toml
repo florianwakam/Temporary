@@ -1,0 +1,26 @@
+[tools]
+"npm:ntn" = "0.23.36"
+"npm:@puppeteer/browsers" = "3.3.1"
+
+[tasks.export]
+description = "Export ~/talks/<name>/slides.html to its PDF and presenter PPTX"
+usage = '''
+arg "<name>" help="<YYYY-MM-DD>-<topic>, the folder under ~/talks"
+arg "<minutes>" help="talk length"
+arg "<presenter>" help="first and last name, as on the cover"
+arg "<team>" help="the presenter's team, as on the cover"
+'''
+run = 'uv run scripts/export_deck.py ~/talks/"${usage_name?}"/slides.html ~/talks/"${usage_name?}"/out "${usage_name?}" --duration "${usage_minutes?}" --presenter "${usage_presenter?}" --team "${usage_team?}" --keep-renders'
+
+[tasks.find-talk]
+description = "List the TechTalk Talks of Notion whose title contains the words"
+usage = 'arg "<words>" help="words of the Talk title"'
+run = '''ntn datasources query 00000000-0000-0000-0000-000000000000 --filter "{\"property\":\"Title\",\"title\":{\"contains\":\"${usage_words?}\"}}"'''
+
+[tasks.publish]
+description = "Publish the deck on its confirmed Notion Talk: PDF, presenter PPTX, slides.html source, summary.md"
+usage = '''
+arg "<name>" help="<YYYY-MM-DD>-<topic>, the folder under ~/talks"
+arg "<talk_url>" help="the confirmed Notion Talk"
+'''
+run = 'python3 scripts/publish_talk.py "${usage_talk_url?}" ~/talks/"${usage_name?}"/out/"${usage_name?}".pdf ~/talks/"${usage_name?}"/out/"${usage_name?}"-presenter.pptx ~/talks/"${usage_name?}"/slides.html --summary ~/talks/"${usage_name?}"/summary.md'
