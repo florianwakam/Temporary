@@ -4,8 +4,7 @@ description: "[Acme] Illustrate anything for a doc, a PR, a website, an icon or 
 effort: medium
 category: tooling
 company: acme
-metadata:
-  version: "1.1"
+version: "1.1"
 ---
 
 # Illustrate it
