@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Moins nombreux, plus rapides : ce que Brooks dit aux équipes et aux agents</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #2a3240;
+}
+body > section {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto 40px;
+}
+aside {
+  display: none;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 32px;
+  line-height: 1.35;
+}
+section.src {
+  padding: 128px 128px 160px;
+}
+section.dark {
+  background: #0e1626;
+  color: #c9d3e0;
+}
+section.light {
+  background: #f5f3ee;
+  color: #3d4a5c;
+}
+section.accent {
+  background: #f0a33a;
+  color: #0e1626;
+}
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  margin: 0;
+  line-height: 1.1;
+}
+h1 {
+  font-size: 120px;
+  font-weight: 700;
+}
+h2 {
+  font-size: 72px;
+  font-weight: 700;
+}
+h3 {
+  font-size: 44px;
+  font-weight: 600;
+}
+.dark h1,
+.dark h2,
+.dark h3 {
+  color: #f5f3ee;
+}
+.light h1,
+.light h2,
+.light h3 {
+  color: #0e1626;
+}
+.accent h1,
+.accent h2,
+.accent h3 {
+  color: #0e1626;
+}
+p {
+  margin: 0;
+  font-size: 32px;
+}
+.eyebrow {
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.dark .eyebrow {
+  color: #f0a33a;
+}
+.light .eyebrow {
+  color: #9a5a08;
+}
+.accent .eyebrow {
+  color: #0e1626;
+}
+.en {
+  font-size: 24px;
+  font-style: italic;
+  margin-top: 12px;
+}
+.dark .en {
+  color: #8fa3bc;
+}
+.light .en {
+  color: #5a6878;
+}
+.accent .en {
+  color: #3a2a10;
+}
+.small {
+  font-size: 24px;
+}
+.mono {
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+}
+.source {
+  position: absolute;
+  left: 128px;
+  bottom: 56px;
+  width: 1664px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.dark .source {
+  color: #8fa3bc;
+}
+.light .source {
+  color: #5a6878;
+}
+.accent .source {
+  color: #3a2a10;
+}
+.grid {
+  display: grid;
+  gap: 32px;
+  margin-top: 56px;
+}
+.g2 {
+  grid-template-columns: 1fr 1fr;
+}
+.g3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.g4 {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.g5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.card {
+  padding: 40px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dark .card {
+  background: #17233a;
+  border: 2px solid #2a3a57;
+}
+.light .card {
+  background: #fdfcf9;
+  border: 2px solid #ddd7cb;
+}
+.card .tag {
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+  font-size: 24px;
+  font-weight: 600;
+}
+.dark .card .tag {
+  color: #f0a33a;
+}
+.light .card .tag {
+  color: #9a5a08;
+}
+.big {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dark .big {
+  color: #f0a33a;
+}
+.light .big {
+  color: #9a5a08;
+}
+.quote {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.row {
+  display: flex;
+  gap: 64px;
+  align-items: center;
+}
+.spacer {
+  flex: 1;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 48px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 18px 24px;
+  font-size: 28px;
+  line-height: 1.3;
+}
+th {
+  font-family: "Space Grotesk", Georgia, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.dark th {
+  color: #f0a33a;
+  border-bottom: 2px solid #f0a33a;
+}
+.dark td {
+  border-bottom: 1px solid #2a3a57;
+}
+.light th {
+  color: #9a5a08;
+  border-bottom: 2px solid #9a5a08;
+}
+.light td {
+  border-bottom: 1px solid #ddd7cb;
+}
+td b {
+  font-weight: 600;
+}
+.dark td b {
+  color: #f5f3ee;
+}
+.light td b {
+  color: #0e1626;
+}
+.badge {
+  display: inline-block;
+  font-family:
+    "JetBrains Mono",
+    Courier New,
+    monospace;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 2px 12px;
+  border-radius: 8px;
+}
+.b-rumor {
+  background: #f0a33a;
+  color: #0e1626;
+}
+.b-fact {
+  background: #4fc3dc;
+  color: #0e1626;
+}
+.fragment {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+.fragment.visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+.d1 {
+  animation-delay: 0.15s;
+}
+.d2 {
+  animation-delay: 0.3s;
+}
+.d3 {
+  animation-delay: 0.45s;
+}
+.d4 {
+  animation-delay: 0.6s;
+}
+.d5 {
+  animation-delay: 0.75s;
+}
+
+* {
+  animation: none !important;
+}
+.fragment {
+  opacity: 1;
+  transform: none;
+}
+
+.cover-grid { display: flex; flex-direction: row; gap: 80px; align-items: center; flex: 1; }
+.cover-text { display: flex; flex-direction: column; width: 1040px; flex-shrink: 0; }
+.cover-title { font-size: 88px; line-height: 1.05; }
+.cover-who { font-size: 32px; color: #f5f3ee; margin-top: 48px; }
+.cover-date { font-size: 24px; color: #8fa3bc; margin-top: 8px; }
+.cover-hook { width: 540px; border-left: 6px solid #f0a33a; padding-left: 40px; }
+.cover-quote { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 44px; font-weight: 600; line-height: 1.2; color: #f5f3ee; }
+.cover-attr { font-size: 24px; color: #8fa3bc; margin-top: 20px; }
+.hl { color: #9a5a08; font-weight: 600; }
+.dark .hl { color: #f0a33a; }
+.lede { font-size: 32px; margin-top: 40px; }
+.mega-row { display: flex; flex-direction: row; gap: 96px; margin-top: 56px; }
+.mega-col { display: flex; flex-direction: column; width: 784px; }
+.mega { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 180px; font-weight: 700; line-height: 1; letter-spacing: -4px; color: #f0a33a; }
+.mega-b { color: #4fc3dc; }
+.mega-cap { font-size: 32px; margin-top: 16px; }
+.verdict { margin-top: 56px; background: #17233a; border: 2px solid #2a3a57; border-radius: 16px; padding: 32px 40px; }
+.verdict p { font-size: 34px; color: #f5f3ee; }
+.verdict b { color: #f0a33a; }
+.verdict .en { font-size: 28px; color: #8fa3bc; }
+.opts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-top: 80px; }
+.opt { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 48px; font-weight: 700; color: #0e1626; border: 4px solid #0e1626; border-radius: 16px; padding: 64px 40px; }
+.opt-k { font-family: "JetBrains Mono", Courier New, monospace; color: #3a2a10; margin-right: 16px; }
+.premise-num { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 72px; font-weight: 700; color: #9a5a08; line-height: 1; }
+.card-txt { font-size: 30px; line-height: 1.4; }
+.curves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+.curve { display: flex; flex-direction: column; gap: 8px; padding: 24px 12px; border-radius: 16px; background: #fdfcf9; border: 2px solid #ddd7cb; }
+.curve-hot { border: 5px solid #9a5a08; }
+.curve-k { font-family: "JetBrains Mono", Courier New, monospace; font-size: 24px; font-weight: 600; color: #9a5a08; padding-left: 12px; }
+.curve-cap { font-size: 26px; line-height: 1.3; color: #0e1626; padding: 0 12px; }
+.net-caps { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 32px; color: #0e1626; }
+.mathline { font-family: "JetBrains Mono", Courier New, monospace; font-size: 32px; margin-top: 40px; color: #0e1626; }
+.rope-row { align-items: flex-start; margin-top: 32px; gap: 72px; }
+.rope-chart { width: 1000px; flex-shrink: 0; }
+.chart-title { color: #3d4a5c; margin: 16px 0 8px; }
+.rope-side { display: flex; flex-direction: column; gap: 16px; padding: 40px; border-radius: 16px; background: #0e1626; color: #c9d3e0; margin-top: 64px; }
+.rope-side .card-txt { color: #f5f3ee; }
+.poll-tag { font-family: "JetBrains Mono", Courier New, monospace; font-size: 24px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #9a5a08; }
+.poll-tag.dk { color: #f0a33a; }
+.stat-xl { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 112px; font-weight: 700; line-height: 1; color: #f0a33a; }
+.stat { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 80px; font-weight: 700; line-height: 1.05; color: #9a5a08; }
+.actions { display: flex; flex-direction: column; gap: 24px; margin-top: 44px; }
+.action { display: flex; flex-direction: row; gap: 28px; align-items: baseline; }
+.action-num { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 44px; font-weight: 700; color: #9a5a08; width: 48px; flex-shrink: 0; }
+.action-h { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 34px; font-weight: 700; color: #0e1626; width: 480px; flex-shrink: 0; }
+.action-txt { font-size: 30px; line-height: 1.35; }
+.close-quote { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 64px; font-weight: 500; line-height: 1.15; color: #0e1626; }
+.punch { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 104px; font-weight: 700; line-height: 1.05; color: #0e1626; margin-top: 72px; }
+.refs { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 32px; }
+.refs h3 { font-size: 32px; margin-bottom: 16px; }
+.refs p { font-size: 24px; line-height: 1.35; margin-bottom: 10px; }
+.src-table { margin-top: 24px; }
+.src-table td, .src-table th { font-size: 24px; padding: 10px 14px; }
+.quote-row { margin-top: 64px; border-left: 6px solid #f0a33a; padding-left: 40px; }
+.quote-sm { font-family: "Space Grotesk", Georgia, sans-serif; font-size: 56px; font-weight: 600; color: #f5f3ee; }
+.quote-who { font-size: 28px; color: #c9d3e0; margin-top: 12px; }
+.refs3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; margin-top: 28px; }
+.refs3 h3 { font-size: 30px; margin-bottom: 12px; }
+.refs3 p { font-size: 24px; line-height: 1.3; margin-bottom: 14px; }
+.refs3 a { color: #0e1626; text-decoration: underline; text-decoration-color: #9a5a08; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<section id="s1" class="dark" aria-label="Moins nombreux, plus rapides : ce que Brooks dit aux équipes et aux agents">
+<div class="cover-grid">
+<div class="cover-text">
+<p class="eyebrow">TechTalk · 10 min</p>
+<h1 class="cover-title">Moins nombreux, plus rapides : ce que Brooks dit aux équipes et aux agents</h1>
+<p class="cover-who">Florian METOZ · Équipe Billing</p>
+<p class="cover-date">Janvier 2027</p>
+</div>
+<div class="cover-hook fragment">
+<p class="cover-quote">« Ajouter des renforts à un projet logiciel en retard le retarde encore plus. »</p>
+<p class="cover-attr">Fred Brooks, 1975 (trad.)</p>
+<p class="source">Brooks, F. P. (1975), The Mythical Man-Month, Addison-Wesley, ch. 2</p>
+</div>
+</div>
+<aside>(≈ 20 s) Se présenter. Écran : le titre seul. CLIC : la loi de Brooks, énoncée en 1975 par le chef du projet OS/360 chez IBM. Cinquante ans plus tard, on ne recrute plus seulement des gens : on ajoute des agents IA. La loi tient-elle encore ? Dix minutes pour y répondre.</aside>
+</section>
+
+<section id="s2" class="dark src" aria-label="150 contre 10 : l'erreur que Brooks s'attribue">
+<p class="eyebrow">IBM · OS/360 · années 1960</p>
+<h2>10 architectes en retard, ou 150 développeurs qui attendent ?</h2>
+<div class="mega-row">
+<div class="mega-col"><p class="mega">10</p><p class="mega-cap">architectes : 10 mois pour écrire la spécification, 3 de plus que prévu au planning</p></div>
+<div class="mega-col"><p class="mega">150</p><p class="mega-cap">développeurs prêts à l’écrire eux-mêmes, sinon payés à attendre</p></div>
+</div>
+<div class="fragment verdict">
+<p>Brooks confie le travail aux 150. Résultat : <b>3 mois de retard</b>, une qualité moindre et, selon lui, <b>un an de débogage en plus</b>.</p>
+<p class="en">« It is a very humbling experience to make a multimillion-dollar mistake. »</p>
+</div>
+<p class="source">Brooks, F. P. (1975), The Mythical Man-Month, Addison-Wesley, ch. 4 « Aristocracy, Democracy, and System Design » · livre, témoignage du chef de projet</p>
+<aside>(≈ 55 s) Une histoire vraie, racontée par Brooks lui-même. Années 1960, IBM construit OS/360, le système d’exploitation de ses nouveaux ordinateurs : plus de mille personnes au pic. La spécification doit être écrite. Deux options. Dix architectes, qui annoncent dix mois, trois de plus que le planning. Ou cent cinquante développeurs, qui sont là, payés, et qui sinon vont se tourner les pouces. PAUSE. Qu’est-ce que vous auriez fait ? CLIC : Brooks donne le travail aux 150. Résultat, d’après lui : trois mois de retard quand même, une qualité moindre, et un an de débogage en plus. Il appelle ça « une leçon d’humilité : une erreur à plusieurs millions de dollars ». Il parle du chant des sirènes : l’envie d’occuper tout le monde.</aside>
+</section>
+
+<section id="s3" class="accent" data-no-source aria-label="Sondage : projet en retard, que faites-vous ?">
+<p class="eyebrow">Sondage · levez la main</p>
+<h2>Votre projet a deux mois de retard. Vous faites quoi&#160;?</h2>
+<div class="opts">
+<p class="opt"><span class="opt-k">A</span> J’ajoute des personnes</p>
+<p class="opt"><span class="opt-k">B</span> J’ajoute des agents IA</p>
+<p class="opt"><span class="opt-k">C</span> Je réduis le périmètre</p>
+</div>
+<p class="lede">Gardez votre lettre en tête : on y revient à la fin.</p>
+<aside>(≈ 35 s) Je lis les trois options, levez la main. Compter à voix haute. PAUSE. Commenter : A, c’est le réflexe de Brooks en 1965. B, c’est le réflexe de 2026 : un agent ne coûte qu’un abonnement, on peut en lancer dix. C, c’est le choix le moins populaire. Voyons ce que disent les faits.</aside>
+</section>
+
+<section id="s4" class="light src" aria-label="Trois faits que personne ne conteste">
+<p class="eyebrow">Prémisses</p>
+<h2>Trois faits que personne ne conteste</h2>
+<div class="grid g3">
+<div class="card"><p class="premise-num">1</p><h3>Un nouveau doit apprendre</h3><p class="card-txt">Le projet, le code, les conventions. Chez Microsoft, un manager attend qu’un nouveau soit autonome au bout de six mois.</p></div>
+<div class="card"><p class="premise-num">2</p><h3>Chaque paire doit se parler</h3><p class="card-txt">Pour que deux contributeurs ne se contredisent pas, ils doivent se coordonner, de vive voix ou par le code.</p></div>
+<div class="card"><p class="premise-num">3</p><h3>Certaines tâches ne se découpent pas</h3><p class="card-txt">Une grossesse dure neuf mois, quel que soit le nombre de personnes affectées.</p></div>
+</div>
+<p class="source">Sources : Brooks, F. P. (1975), The Mythical Man-Month, ch. 2 · Ju, Sajnani, Kelly, Herzig (2021), A case study of onboarding in software teams: Tasks and Strategies, ICSE 2021, étude publiée</p>
+<aside>(≈ 45 s) Avant d’argumenter, trois faits. Un : un nouveau doit apprendre ; dans une étude Microsoft de 2021, un manager attend six mois avant qu’un nouveau soit autonome. Deux : deux personnes qui touchent au même système doivent se coordonner. Trois : certaines tâches sont séquentielles ; la phrase de Brooks : une grossesse dure neuf mois, quel que soit le nombre de femmes affectées. Ce sont les trois causes de la loi de Brooks. Tout le reste en découle. Si vous en contestez un, c’est le moment.</aside>
+</section>
+
+<section id="s5" class="light src" aria-label="Quatre courbes : ajouter des personnes ne raccourcit pas toujours le délai">
+<p class="eyebrow">Le modèle de Brooks</p>
+<h2>Le délai selon le nombre de personnes</h2>
+<div class="curves">
+<div class="curve"><p class="curve-k">A · tâche découpable</p><svg role="img" aria-label="Courbe qui descend : plus de monde, moins de mois" width="100%" height="420" viewBox="0 0 400 340"><rect x="60" y="20" width="340" height="260" fill="#ebe6dc"/><path d="M60.0,46.0 L63.4,65.4 L66.8,81.5 L70.2,95.2 L73.6,106.9 L77.0,117.1 L80.4,126.0 L83.8,133.8 L87.2,140.8 L90.6,147.0 L94.0,152.6 L97.4,157.7 L100.8,162.3 L104.2,166.5 L107.6,170.4 L111.0,173.9 L114.4,177.2 L117.8,180.2 L121.2,183.1 L124.6,185.7 L128.0,188.1 L131.4,190.4 L134.8,192.6 L138.2,194.6 L141.6,196.5 L145.0,198.3 L148.4,200.0 L151.8,201.6 L155.2,203.1 L158.6,204.5 L162.0,205.9 L165.4,207.2 L168.8,208.4 L172.2,209.6 L175.6,210.7 L179.0,211.8 L182.4,212.9 L185.8,213.8 L189.2,214.8 L192.6,215.7 L196.0,216.6 L199.4,217.4 L202.8,218.2 L206.2,219.0 L209.6,219.7 L213.0,220.4 L216.4,221.1 L219.8,221.8 L223.2,222.4 L226.6,223.1 L230.0,223.7 L233.4,224.2 L236.8,224.8 L240.2,225.4 L243.6,225.9 L247.0,226.4 L250.4,226.9 L253.8,227.4 L257.2,227.8 L260.6,228.3 L264.0,228.7 L267.4,229.2 L270.8,229.6 L274.2,230.0 L277.6,230.4 L281.0,230.8 L284.4,231.1 L287.8,231.5 L291.2,231.9 L294.6,232.2 L298.0,232.6 L301.4,232.9 L304.8,233.2 L308.2,233.5 L311.6,233.8 L315.0,234.1 L318.4,234.4 L321.8,234.7 L325.2,235.0 L328.6,235.2 L332.0,235.5 L335.4,235.8 L338.8,236.0 L342.2,236.3 L345.6,236.5 L349.0,236.8 L352.4,237.0 L355.8,237.2 L359.2,237.4 L362.6,237.7 L366.0,237.9 L369.4,238.1 L372.8,238.3 L376.2,238.5 L379.6,238.7 L383.0,238.9 L386.4,239.1 L389.8,239.3 L393.2,239.5 L396.6,239.6 L400.0,239.8" fill="none" stroke="#9a5a08" stroke-width="6"/><text x="30" y="150" font-size="24" fill="#3d4a5c" transform="rotate(-90 30 150)" text-anchor="middle" font-family="Inter">Mois</text><text x="230" y="320" font-size="24" fill="#3d4a5c" text-anchor="middle" font-family="Inter">Personnes</text></svg><p class="curve-cap">Récolter du blé : deux fois plus de monde, deux fois moins de temps.</p></div>
+<div class="curve"><p class="curve-k">B · tâche séquentielle</p><svg role="img" aria-label="Ligne plate : le délai ne bouge pas" width="100%" height="420" viewBox="0 0 400 340"><rect x="60" y="20" width="340" height="260" fill="#ebe6dc"/><path d="M60.0,92.8 L63.4,92.8 L66.8,92.8 L70.2,92.8 L73.6,92.8 L77.0,92.8 L80.4,92.8 L83.8,92.8 L87.2,92.8 L90.6,92.8 L94.0,92.8 L97.4,92.8 L100.8,92.8 L104.2,92.8 L107.6,92.8 L111.0,92.8 L114.4,92.8 L117.8,92.8 L121.2,92.8 L124.6,92.8 L128.0,92.8 L131.4,92.8 L134.8,92.8 L138.2,92.8 L141.6,92.8 L145.0,92.8 L148.4,92.8 L151.8,92.8 L155.2,92.8 L158.6,92.8 L162.0,92.8 L165.4,92.8 L168.8,92.8 L172.2,92.8 L175.6,92.8 L179.0,92.8 L182.4,92.8 L185.8,92.8 L189.2,92.8 L192.6,92.8 L196.0,92.8 L199.4,92.8 L202.8,92.8 L206.2,92.8 L209.6,92.8 L213.0,92.8 L216.4,92.8 L219.8,92.8 L223.2,92.8 L226.6,92.8 L230.0,92.8 L233.4,92.8 L236.8,92.8 L240.2,92.8 L243.6,92.8 L247.0,92.8 L250.4,92.8 L253.8,92.8 L257.2,92.8 L260.6,92.8 L264.0,92.8 L267.4,92.8 L270.8,92.8 L274.2,92.8 L277.6,92.8 L281.0,92.8 L284.4,92.8 L287.8,92.8 L291.2,92.8 L294.6,92.8 L298.0,92.8 L301.4,92.8 L304.8,92.8 L308.2,92.8 L311.6,92.8 L315.0,92.8 L318.4,92.8 L321.8,92.8 L325.2,92.8 L328.6,92.8 L332.0,92.8 L335.4,92.8 L338.8,92.8 L342.2,92.8 L345.6,92.8 L349.0,92.8 L352.4,92.8 L355.8,92.8 L359.2,92.8 L362.6,92.8 L366.0,92.8 L369.4,92.8 L372.8,92.8 L376.2,92.8 L379.6,92.8 L383.0,92.8 L386.4,92.8 L389.8,92.8 L393.2,92.8 L396.6,92.8 L400.0,92.8" fill="none" stroke="#9a5a08" stroke-width="6"/><text x="30" y="150" font-size="24" fill="#3d4a5c" transform="rotate(-90 30 150)" text-anchor="middle" font-family="Inter">Mois</text><text x="230" y="320" font-size="24" fill="#3d4a5c" text-anchor="middle" font-family="Inter">Personnes</text></svg><p class="curve-cap">La grossesse : le délai ne bouge pas.</p></div>
+<div class="curve"><p class="curve-k">C · avec communication</p><svg role="img" aria-label="Courbe qui descend puis plafonne haut" width="100%" height="420" viewBox="0 0 400 340"><rect x="60" y="20" width="340" height="260" fill="#ebe6dc"/><path d="M60.0,46.0 L63.4,60.7 L66.8,72.9 L70.2,83.2 L73.6,92.1 L77.0,99.7 L80.4,106.5 L83.8,112.4 L87.2,117.6 L90.6,122.4 L94.0,126.6 L97.4,130.4 L100.8,133.9 L104.2,137.1 L107.6,140.0 L111.0,142.7 L114.4,145.2 L117.8,147.5 L121.2,149.6 L124.6,151.6 L128.0,153.5 L131.4,155.2 L134.8,156.8 L138.2,158.4 L141.6,159.8 L145.0,161.1 L148.4,162.4 L151.8,163.6 L155.2,164.8 L158.6,165.9 L162.0,166.9 L165.4,167.9 L168.8,168.8 L172.2,169.7 L175.6,170.6 L179.0,171.4 L182.4,172.2 L185.8,172.9 L189.2,173.6 L192.6,174.3 L196.0,175.0 L199.4,175.6 L202.8,176.2 L206.2,176.8 L209.6,177.3 L213.0,177.9 L216.4,178.4 L219.8,178.9 L223.2,179.4 L226.6,179.9 L230.0,180.3 L233.4,180.8 L236.8,181.2 L240.2,181.6 L243.6,182.0 L247.0,182.4 L250.4,182.8 L253.8,183.1 L257.2,183.5 L260.6,183.8 L264.0,184.2 L267.4,184.5 L270.8,184.8 L274.2,185.1 L277.6,185.4 L281.0,185.7 L284.4,186.0 L287.8,186.3 L291.2,186.5 L294.6,186.8 L298.0,187.0 L301.4,187.3 L304.8,187.5 L308.2,187.8 L311.6,188.0 L315.0,188.2 L318.4,188.5 L321.8,188.7 L325.2,188.9 L328.6,189.1 L332.0,189.3 L335.4,189.5 L338.8,189.7 L342.2,189.9 L345.6,190.1 L349.0,190.2 L352.4,190.4 L355.8,190.6 L359.2,190.8 L362.6,190.9 L366.0,191.1 L369.4,191.2 L372.8,191.4 L376.2,191.5 L379.6,191.7 L383.0,191.8 L386.4,192.0 L389.8,192.1 L393.2,192.3 L396.6,192.4 L400.0,192.5" fill="none" stroke="#9a5a08" stroke-width="6"/><text x="30" y="150" font-size="24" fill="#3d4a5c" transform="rotate(-90 30 150)" text-anchor="middle" font-family="Inter">Mois</text><text x="230" y="320" font-size="24" fill="#3d4a5c" text-anchor="middle" font-family="Inter">Personnes</text></svg><p class="curve-cap">Le gain reste en deçà d’un échange personnes contre mois.</p></div>
+<div class="curve curve-hot"><p class="curve-k">D · tâches imbriquées</p><svg role="img" aria-label="Courbe en U : au-delà d'un seuil, chaque personne ajoutée rallonge le délai" width="100%" height="420" viewBox="0 0 400 340"><rect x="60" y="20" width="340" height="260" fill="#ebe6dc"/><path d="M60.0,48.3 L63.4,54.8 L66.8,61.1 L70.2,67.2 L73.6,73.1 L77.0,78.8 L80.4,84.3 L83.8,89.6 L87.2,94.8 L90.6,99.7 L94.0,104.5 L97.4,109.1 L100.8,113.5 L104.2,117.7 L107.6,121.7 L111.0,125.6 L114.4,129.2 L117.8,132.7 L121.2,135.9 L124.6,139.0 L128.0,141.9 L131.4,144.7 L134.8,147.2 L138.2,149.5 L141.6,151.7 L145.0,153.6 L148.4,155.4 L151.8,157.0 L155.2,158.4 L158.6,159.6 L162.0,160.7 L165.4,161.5 L168.8,162.2 L172.2,162.6 L175.6,162.9 L179.0,163.0 L182.4,163.0 L185.8,162.9 L189.2,162.7 L192.6,162.5 L196.0,162.2 L199.4,161.8 L202.8,161.4 L206.2,160.9 L209.6,160.4 L213.0,159.8 L216.4,159.1 L219.8,158.3 L223.2,157.5 L226.6,156.6 L230.0,155.7 L233.4,154.7 L236.8,153.6 L240.2,152.5 L243.6,151.3 L247.0,150.0 L250.4,148.7 L253.8,147.3 L257.2,145.8 L260.6,144.3 L264.0,142.7 L267.4,141.0 L270.8,139.3 L274.2,137.5 L277.6,135.7 L281.0,133.8 L284.4,131.8 L287.8,129.7 L291.2,127.6 L294.6,125.4 L298.0,123.2 L301.4,120.9 L304.8,118.5 L308.2,116.1 L311.6,113.6 L315.0,111.0 L318.4,108.4 L321.8,105.7 L325.2,102.9 L328.6,100.1 L332.0,97.2 L335.4,94.2 L338.8,91.2 L342.2,88.1 L345.6,85.0 L349.0,81.8 L352.4,78.5 L355.8,75.1 L359.2,71.7 L362.6,68.2 L366.0,64.7 L369.4,61.1 L372.8,57.4 L376.2,53.7 L379.6,49.9 L383.0,46.0 L386.4,42.1 L389.8,38.1 L393.2,34.0 L396.6,29.9 L400.0,25.7" fill="none" stroke="#9a5a08" stroke-width="6"/><text x="30" y="150" font-size="24" fill="#3d4a5c" transform="rotate(-90 30 150)" text-anchor="middle" font-family="Inter">Mois</text><text x="230" y="320" font-size="24" fill="#3d4a5c" text-anchor="middle" font-family="Inter">Personnes</text></svg><p class="curve-cap">Passé un seuil, chaque arrivée rallonge le délai.</p></div>
+</div>
+<p class="source">Schéma d’après Brooks, F. P. (1975), The Mythical Man-Month, Addison-Wesley, fig. 2.1 à 2.4</p>
+<aside>(≈ 50 s) Les quatre courbes de Brooks, redessinées. En abscisse les personnes, en ordonnée les mois. A : la tâche parfaitement découpable, récolter du blé : le délai fond. B : la tâche séquentielle : ligne plate. C : une tâche découpable mais qui demande de communiquer : on gagne, mais de moins en moins. D : le logiciel, des tâches imbriquées : la courbe remonte. Passé le creux, chaque personne ajoutée rallonge le délai. Brooks : « ajouter du monde allonge alors le planning, au lieu de le raccourcir ». Retenez la forme en U.</aside>
+</section>
+
+<section id="s6" class="light src" aria-label="Les liens à coordonner croissent comme n(n−1)/2">
+<p class="eyebrow">Pourquoi la courbe remonte</p>
+<h2>Les liens grandissent plus vite que l’équipe</h2>
+<svg role="img" aria-label="Réseaux complets de 2, 4, 6 et 10 personnes : 1, 6, 15 et 45 liens" style="margin-top:48px" width="1664" height="460" viewBox="0 0 1664 380"><g stroke="#2a6f97" stroke-width="3"><line x1="208" y1="40" x2="208" y2="340"/></g><g fill="#9a5a08"><circle cx="208" cy="40" r="14"/><circle cx="208" cy="340" r="14"/></g><g stroke="#2a6f97" stroke-width="3"><line x1="624" y1="40" x2="774" y2="190"/><line x1="624" y1="40" x2="624" y2="340"/><line x1="624" y1="40" x2="474" y2="190"/><line x1="774" y1="190" x2="624" y2="340"/><line x1="774" y1="190" x2="474" y2="190"/><line x1="624" y1="340" x2="474" y2="190"/></g><g fill="#9a5a08"><circle cx="624" cy="40" r="14"/><circle cx="774" cy="190" r="14"/><circle cx="624" cy="340" r="14"/><circle cx="474" cy="190" r="14"/></g><g stroke="#2a6f97" stroke-width="3"><line x1="1040" y1="40" x2="1170" y2="115"/><line x1="1040" y1="40" x2="1170" y2="265"/><line x1="1040" y1="40" x2="1040" y2="340"/><line x1="1040" y1="40" x2="910" y2="265"/><line x1="1040" y1="40" x2="910" y2="115"/><line x1="1170" y1="115" x2="1170" y2="265"/><line x1="1170" y1="115" x2="1040" y2="340"/><line x1="1170" y1="115" x2="910" y2="265"/><line x1="1170" y1="115" x2="910" y2="115"/><line x1="1170" y1="265" x2="1040" y2="340"/><line x1="1170" y1="265" x2="910" y2="265"/><line x1="1170" y1="265" x2="910" y2="115"/><line x1="1040" y1="340" x2="910" y2="265"/><line x1="1040" y1="340" x2="910" y2="115"/><line x1="910" y1="265" x2="910" y2="115"/></g><g fill="#9a5a08"><circle cx="1040" cy="40" r="14"/><circle cx="1170" cy="115" r="14"/><circle cx="1170" cy="265" r="14"/><circle cx="1040" cy="340" r="14"/><circle cx="910" cy="265" r="14"/><circle cx="910" cy="115" r="14"/></g><g stroke="#2a6f97" stroke-width="3"><line x1="1456" y1="40" x2="1544" y2="69"/><line x1="1456" y1="40" x2="1599" y2="144"/><line x1="1456" y1="40" x2="1599" y2="236"/><line x1="1456" y1="40" x2="1544" y2="311"/><line x1="1456" y1="40" x2="1456" y2="340"/><line x1="1456" y1="40" x2="1368" y2="311"/><line x1="1456" y1="40" x2="1313" y2="236"/><line x1="1456" y1="40" x2="1313" y2="144"/><line x1="1456" y1="40" x2="1368" y2="69"/><line x1="1544" y1="69" x2="1599" y2="144"/><line x1="1544" y1="69" x2="1599" y2="236"/><line x1="1544" y1="69" x2="1544" y2="311"/><line x1="1544" y1="69" x2="1456" y2="340"/><line x1="1544" y1="69" x2="1368" y2="311"/><line x1="1544" y1="69" x2="1313" y2="236"/><line x1="1544" y1="69" x2="1313" y2="144"/><line x1="1544" y1="69" x2="1368" y2="69"/><line x1="1599" y1="144" x2="1599" y2="236"/><line x1="1599" y1="144" x2="1544" y2="311"/><line x1="1599" y1="144" x2="1456" y2="340"/><line x1="1599" y1="144" x2="1368" y2="311"/><line x1="1599" y1="144" x2="1313" y2="236"/><line x1="1599" y1="144" x2="1313" y2="144"/><line x1="1599" y1="144" x2="1368" y2="69"/><line x1="1599" y1="236" x2="1544" y2="311"/><line x1="1599" y1="236" x2="1456" y2="340"/><line x1="1599" y1="236" x2="1368" y2="311"/><line x1="1599" y1="236" x2="1313" y2="236"/><line x1="1599" y1="236" x2="1313" y2="144"/><line x1="1599" y1="236" x2="1368" y2="69"/><line x1="1544" y1="311" x2="1456" y2="340"/><line x1="1544" y1="311" x2="1368" y2="311"/><line x1="1544" y1="311" x2="1313" y2="236"/><line x1="1544" y1="311" x2="1313" y2="144"/><line x1="1544" y1="311" x2="1368" y2="69"/><line x1="1456" y1="340" x2="1368" y2="311"/><line x1="1456" y1="340" x2="1313" y2="236"/><line x1="1456" y1="340" x2="1313" y2="144"/><line x1="1456" y1="340" x2="1368" y2="69"/><line x1="1368" y1="311" x2="1313" y2="236"/><line x1="1368" y1="311" x2="1313" y2="144"/><line x1="1368" y1="311" x2="1368" y2="69"/><line x1="1313" y1="236" x2="1313" y2="144"/><line x1="1313" y1="236" x2="1368" y2="69"/><line x1="1313" y1="144" x2="1368" y2="69"/></g><g fill="#9a5a08"><circle cx="1456" cy="40" r="14"/><circle cx="1544" cy="69" r="14"/><circle cx="1599" cy="144" r="14"/><circle cx="1599" cy="236" r="14"/><circle cx="1544" cy="311" r="14"/><circle cx="1456" cy="340" r="14"/><circle cx="1368" cy="311" r="14"/><circle cx="1313" cy="236" r="14"/><circle cx="1313" cy="144" r="14"/><circle cx="1368" cy="69" r="14"/></g></svg>
+<div class="net-caps">
+<p><b>2</b> personnes · <span class="hl">1 lien</span></p>
+<p><b>4</b> personnes · <span class="hl">6 liens</span></p>
+<p><b>6</b> personnes · <span class="hl">15 liens</span></p>
+<p><b>10</b> personnes · <span class="hl">45 liens</span></p>
+</div>
+<p class="mathline">liens = n (n − 1) / 2 : l’équipe fois 5, la coordination fois 45</p>
+<p class="source">Sources : Brooks, F. P. (1975), The Mythical Man-Month, ch. 2, formule n(n−1)/2</p>
+<aside>(≈ 35 s) Pourquoi la courbe remonte : la communication. Chaque paire est un lien à entretenir. 2 personnes, 1 lien. 4, 6 liens. 10 personnes, 45 liens. On multiplie l’équipe par cinq, la coordination par quarante-cinq. Et un agent IA qui modifie le même code, c’est un nœud de plus sur ce dessin.</aside>
+</section>
+
+<section id="s7" class="dark src" aria-label="Moins nombreux, plus rapides : deux fois moins d'heures par point de fonction">
+<p class="eyebrow">Le chiffre clé · moins nombreux, plus rapides</p>
+<h2>Par point de fonction livré, deux fois plus d’heures à 9</h2>
+<div class="mega-row">
+<div class="mega-col"><p class="mega mega-b">7,4 h</p><p class="mega-cap">par point de fonction pour une équipe de 1 à 4 personnes</p></div>
+<div class="mega-col"><p class="mega">16,5 h</p><p class="mega-cap">pour une équipe de 9 personnes ou plus</p></div>
+</div>
+<div class="fragment verdict">
+<p>Sur la même tâche, une équipe de 4 consomme <b>54&#160;% de temps-personne de plus</b> qu’une équipe de 2. Et <b>84&#160;%</b> des estimateurs sous-estiment cet écart.</p>
+</div>
+<p class="source">ISBSG (2010), The Impact of Team Size and Software Size on Project Delivery Rate, 584 projets d’une base de 1 681, référentiel industriel · Staats, Milkman, Fox (2012), The team scaling fallacy, OBHDP 118(2), étude publiée, expérience LEGO</p>
+<aside>(≈ 55 s) Le chiffre clé du titre. L’ISBSG, une base internationale de projets logiciels : 584 projets dont on connaît la taille d’équipe. Un point de fonction, c’est une unité de fonctionnalité livrée. Équipe de 1 à 4 personnes : 7,4 heures médianes par point. Neuf et plus : 16,5 heures. Plus de deux fois plus d’heures par point livré. Ce sont des projets différents, pas une expérience contrôlée, mais l’écart est net. CLIC : et on ne le voit pas venir. Staats, Milkman et Fox, 2012 : des équipes montent le même LEGO ; à quatre, il faut 54 % de temps-personne de plus qu’à deux. 84 % des estimateurs extérieurs ont sous-estimé l’écart : ils savaient qu’à quatre on dépense plus, pas à ce point. C’est ce qu’ils appellent le biais de passage à l’échelle : on croit que le monde aide, on oublie la coordination.</aside>
+</section>
+
+<section id="s8" class="light src" aria-label="Un siècle d'écart, la même courbe : la corde et les agents">
+<p class="eyebrow">1913 · 2026</p>
+<h2>Un siècle d’écart, la même courbe</h2>
+<div class="row rope-row">
+<div class="rope-chart">
+<p class="small chart-title">Force par personne en tirant une corde, en % de la force seul</p>
+<svg role="img" aria-label="Force par personne selon la taille du groupe : 100 % seul, 93 % à deux, 85 % à trois, 49 % à huit" width="1000" height="540" viewBox="0 0 1000 540"><line x1="100" y1="60" x2="1000" y2="60" stroke="#9a5a08" stroke-width="3" stroke-dasharray="10 8"/><text x="1000" y="44" font-size="24" fill="#9a5a08" text-anchor="end" font-family="Inter">si chacun tirait comme seul</text><rect x="120" y="60" width="150" height="420" fill="#2a6f97"/><text x="195" y="50" font-size="32" font-weight="700" fill="#0e1626" text-anchor="middle" font-family="Space Grotesk">100 %</text><text x="195" y="520" font-size="28" fill="#3d4a5c" text-anchor="middle" font-family="Inter">1 personne</text><rect x="350" y="89" width="150" height="391" fill="#2a6f97"/><text x="425" y="79" font-size="32" font-weight="700" fill="#0e1626" text-anchor="middle" font-family="Space Grotesk">93 %</text><text x="425" y="520" font-size="28" fill="#3d4a5c" text-anchor="middle" font-family="Inter">2 personnes</text><rect x="580" y="123" width="150" height="357" fill="#2a6f97"/><text x="655" y="113" font-size="32" font-weight="700" fill="#0e1626" text-anchor="middle" font-family="Space Grotesk">85 %</text><text x="655" y="520" font-size="28" fill="#3d4a5c" text-anchor="middle" font-family="Inter">3 personnes</text><rect x="810" y="274" width="150" height="206" fill="#2a6f97"/><text x="885" y="264" font-size="32" font-weight="700" fill="#0e1626" text-anchor="middle" font-family="Space Grotesk">49 %</text><text x="885" y="520" font-size="28" fill="#3d4a5c" text-anchor="middle" font-family="Inter">8 personnes</text><line x1="100" y1="480" x2="1000" y2="480" stroke="#3d4a5c" stroke-width="2"/></svg>
+</div>
+<div class="rope-side fragment">
+<p class="poll-tag dk">Cursor · janvier 2026</p>
+<p class="stat-xl">20 → 2 ou 3</p>
+<p class="card-txt">Vingt agents qui se coordonnaient par un même fichier verrouillé produisaient autant que deux ou trois. Le reste du temps : attendre.</p>
+</div>
+</div>
+<p class="source">D’après Ringelmann, M. (1913), Recherches sur les moteurs animés, Annales de l’Institut national agronomique, chiffres rapportés par Latané, Williams, Harkins (1979), JPSP 37(6) · Lin, W. (2026), Scaling long-running autonomous coding, blog Cursor, éditeur</p>
+<aside>(≈ 50 s) Max Ringelmann, ingénieur agronome français, fait tirer des hommes sur une corde dans les années 1880 ; il publie en 1913. Seul : 100 %. À deux, chacun tire à 93 %. À trois, 85 %. À huit, 49 % : la moitié de la force perdue. Ringelmann l’attribuait à la coordination ; les réplications des années 1970 y voient surtout une baisse d’effort. CLIC : janvier 2026, Cursor, un éditeur de code, teste des agents qui codent en autonomie. Première version, une équipe à plat qui se coordonne par un fichier partagé verrouillé : vingt agents produisent autant que deux ou trois, ils passent leur temps à attendre. Il a fallu une hiérarchie pour monter à des centaines d’agents. C’est un billet de l’éditeur, pas une étude, mais la courbe est la même qu’en 1913.</aside>
+</section>
+
+<section id="s9" class="dark src" aria-label="Un renfort IA qui ralentit : pile ou face pendant six semaines">
+<p class="eyebrow">Un développeur, un agent, une pièce</p>
+<h2>Face, avec l’IA. Pile, sans.</h2>
+<div class="mega-row">
+<div class="mega-col"><p class="mega">−21&#160;%</p><p class="mega-cap">de vitesse avec l’IA, en médiane, pour Mike Judge, développeur depuis 25 ans, après six semaines de tirage au sort</p></div>
+<div class="mega-col fragment"><p class="poll-tag dk">METR · 16 développeurs open source · début 2025</p><p class="stat-xl">+19&#160;%</p><p class="mega-cap">de temps avec l’IA, alors qu’ils pensaient avoir gagné 20&#160;%</p></div>
+</div>
+<div class="fragment quote-row"><p class="quote-sm">« But I don’t think it was faster. »</p><p class="quote-who">Domenic Denicola, mainteneur de jsdom, l’un des 16 développeurs de l’étude METR (2025) : l’agent de Cursor ignorait le style du code, il fallait relire et reformuler sans cesse.</p></div>
+<p class="source">Denicola, D. (2025), My Participation in the METR AI Productivity Study, billet personnel · Judge, M. (2025), Where’s the Shovelware?, billet personnel, non significatif selon l’auteur · Becker, Rush, Barnes, Rein (2025), METR, arXiv:2507.09089, préprint, essai randomisé, depuis mis à jour par METR (2026)</p>
+<aside>(≈ 60 s) Le parallèle avec l’IA, par une histoire. Mike Judge, vingt-cinq ans de métier, adopteur de la première heure des assistants de code. Il veut savoir s’il va vraiment plus vite. Pendant six semaines, avant chaque tâche, il estime sa durée, puis tire à pile ou face : face avec l’IA, pile sans. Résultat : 21 % plus lent avec l’IA, en médiane. Il le dit lui-même : petit échantillon, pas significatif. CLIC : mais c’est le même ordre que METR, un institut indépendant : seize développeurs open source expérimentés, tâches tirées au sort, 19 % de temps en plus avec l’IA, alors qu’ils pensaient avoir gagné 20 %. METR a relancé l’étude à partir d’août 2025 avec de meilleurs outils : moins 18 % de temps, mais METR lui-même parle d’un signal peu fiable, une preuve très faible d’accélération. Le point Brooks : l’agent est un nouveau qui ne connaît pas les conventions. On relit, on reformule, on corrige. Le coût d’intégration ne s’arrête jamais. CLIC : Domenic Denicola, l’un des seize : « je ne pense pas que c’était plus rapide ». L’agent ignorait le style du projet : relire, reformuler, recommencer.</aside>
+</section>
+
+<section id="s10" class="light src" aria-label="Seize agents, un seul bug : les agents subissent aussi la loi de Brooks">
+<p class="eyebrow">Entre agents</p>
+<h2>Seize agents, un seul bug</h2>
+<div class="grid g3">
+<div class="card"><p class="tag">Anthropic · fév. 2026</p><p class="stat">16 agents</p><p class="card-txt">bloqués sur le même bug du noyau Linux : chacun le corrige et écrase le correctif des autres.</p></div>
+<div class="card"><p class="tag">CooperBench · 2026</p><p class="stat">−30&#160;%</p><p class="card-txt">de réussite quand deux agents se partagent le travail, contre un seul agent qui fait tout.</p></div>
+<div class="card"><p class="tag">ParallACT · 2026</p><p class="stat">62 → 16&#160;%</p><p class="card-txt">de réussite : un agent seul face à deux demandes contradictoires, puis deux agents en parallèle qui s’ignorent.</p></div>
+</div>
+<p class="lede fragment">La sortie d’Anthropic : prendre GCC comme référence pour que <b>chaque agent corrige un bug différent</b>. Rendre la tâche découpable : la règle de Brooks, appliquée aux machines.</p>
+<p class="source">Carlini, N. (2026), Building a C compiler with a team of parallel Claudes, blog Anthropic, éditeur · Khatua et al. (2026), CooperBench, arXiv:2601.13295, préprint · Mediratta et al. (2026), ParallACT, arXiv:2611.00314, préprint</p>
+<aside>(≈ 50 s) Et entre agents, sans humain ? Février 2026, Anthropic fait écrire un compilateur C par seize agents en parallèle. Sur le noyau Linux, une seule grosse tâche : chaque agent tombe sur le même bug, le corrige, et écrase le correctif des autres. Leur phrase : seize agents ne servaient à rien, chacun était bloqué sur la même tâche. CooperBench, Stanford : deux agents qui se partagent le travail réussissent 30 % moins bien qu’un seul agent qui fait tout. ParallACT : sur deux demandes contradictoires dans le même code, un agent seul qui voit tout réussit 62 % du temps ; deux agents en parallèle qui s’ignorent, 16 %. CLIC : la solution d’Anthropic : comparer au compilateur GCC, fichier par fichier, pour que chaque agent tombe sur un bug différent. Exactement la courbe A de Brooks : rendre la tâche découpable.</aside>
+</section>
+
+<section id="s11" class="light src" aria-label="Plusieurs agents aident sur une tâche découpable, nuisent sur une tâche séquentielle">
+<p class="eyebrow">Quand ça marche</p>
+<h2>Plusieurs agents : +81&#160;% ou −50&#160;%, selon la tâche</h2>
+<p class="small chart-title">Équipe d’agents coordonnée par un chef, comparée à un agent seul</p>
+<svg role="img" aria-label="Plusieurs agents coordonnés contre un agent seul : +81 % en analyse financière découpable, 0 % en recherche web, −1 % outils métier, −3 % SWE-bench, −19 % Terminal-Bench, −50 % en planification séquentielle" width="1664" height="640" viewBox="0 0 1500 580"><line x1="820" y1="20" x2="820" y2="580" stroke="#3d4a5c" stroke-width="3"/><text x="330" y="74" font-size="28" fill="#0e1626" text-anchor="end" font-family="Inter" font-weight="600">Analyse financière</text><rect x="820" y="38" width="486" height="56" fill="#2a6f97"/><text x="1326" y="76" font-size="32" font-weight="700" fill="#0e1626" font-family="Space Grotesk">+81 %</text><text x="330" y="166" font-size="28" fill="#0e1626" text-anchor="end" font-family="Inter" font-weight="600">Navigation web</text><rect x="820" y="130" width="4" height="56" fill="#9a5a08"/><text x="840" y="168" font-size="32" font-weight="700" fill="#0e1626" font-family="Space Grotesk">±0 %</text><text x="330" y="258" font-size="28" fill="#0e1626" text-anchor="end" font-family="Inter" font-weight="600">Tâches de bureau</text><rect x="814" y="222" width="6" height="56" fill="#9a5a08"/><text x="840" y="260" font-size="32" font-weight="700" fill="#0e1626" font-family="Space Grotesk">−1 %</text><text x="330" y="350" font-size="28" fill="#0e1626" text-anchor="end" font-family="Inter" font-weight="600">SWE-bench Verified</text><rect x="802" y="314" width="18" height="56" fill="#9a5a08"/><text x="840" y="352" font-size="32" font-weight="700" fill="#0e1626" font-family="Space Grotesk">−3 %</text><text x="330" y="442" font-size="28" fill="#0e1626" text-anchor="end" font-family="Inter" font-weight="600">Terminal-Bench</text><rect x="706" y="406" width="114" height="56" fill="#9a5a08"/><text x="840" y="444" font-size="32" font-weight="700" fill="#0e1626" font-family="Space Grotesk">−19 %</text><text x="330" y="534" font-size="28" fill="#0e1626" text-anchor="end" font-family="Inter" font-weight="600">PlanCraft</text><rect x="520" y="498" width="300" height="56" fill="#9a5a08"/><text x="840" y="536" font-size="32" font-weight="700" fill="#0e1626" font-family="Space Grotesk">−50 %</text></svg>
+<p class="source">D’après Kim et al. (2025), Towards a Science of Scaling Agent Systems, Google Research, Google DeepMind, MIT, arXiv:2512.08296 v3, fig. 2, préprint · architecture centralisée</p>
+<aside>(≈ 40 s) Une étude de Google et du MIT, 260 configurations testées. Même architecture : un agent chef qui distribue à des agents exécutants. Sur une analyse financière qui se découpe en morceaux indépendants : plus 81 %. Sur du code, SWE-bench : moins 3 %. Sur de la planification séquentielle : moins 50 %. Ce n’est pas le nombre d’agents qui décide, c’est la forme de la tâche. Brooks, encore.</aside>
+</section>
+
+<section id="s12" class="light src" aria-label="Cinq actions pour aller plus vite à moins nombreux">
+<p class="eyebrow">Agir</p>
+<h2>Cinq actions pour aller plus vite à moins nombreux</h2>
+<div class="actions">
+<div class="action"><p class="action-num">1</p><p class="action-h">Couper avant d’ajouter</p><p class="action-txt">En retard ? Réduire le périmètre d’abord. Le renfort vient en début de projet, pas à la fin.</p></div>
+<div class="action"><p class="action-num">2</p><p class="action-h">Rester petit</p><p class="action-txt">Moins de 10 personnes par équipe. Une équipe qui grossit se scinde, avec des frontières claires.</p></div>
+<div class="action"><p class="action-num">3</p><p class="action-h">Découper, puis paralléliser</p><p class="action-txt">Un agent ou une personne par tâche indépendante : fichier, module, test. Jamais deux sur le même bug.</p></div>
+<div class="action"><p class="action-num">4</p><p class="action-h">Un chef d’orchestre</p><p class="action-txt">Une seule tête conçoit et tranche, les autres l’assistent. L’équipe chirurgicale de Brooks ; chez Cursor, planificateurs, exécutants, juge.</p></div>
+<div class="action"><p class="action-num">5</p><p class="action-h">Mesurer le délai</p><p class="action-txt">Délai de bout en bout et attente en relecture. Jamais le nombre de contributeurs ou d’agents lancés.</p></div>
+</div>
+<p class="source">Sources : AWS (s. d.), Amazon two-pizza teams, « less than 10 people » · Brooks (1975), ch. 3 « The Surgical Team » · Lin, W. (2026), blog Cursor · Carlini, N. (2026), blog Anthropic</p>
+<aside>(≈ 60 s) Cinq actions. Un : couper avant d’ajouter ; un projet en retard se rattrape en réduisant le périmètre, le renfort sert en début de projet. Repensez à votre main levée : la réponse C. Deux : rester petit ; Amazon vise moins de dix personnes par équipe, les fameuses équipes deux pizzas. Trois : découper avant de paralléliser, pour les humains comme pour les agents : jamais deux contributeurs sur le même bug. Quatre : un chef d’orchestre ; Brooks proposait l’équipe chirurgicale : un chirurgien qui conçoit et code, entouré d’assistants ; Cursor a abouti à un schéma voisin pour ses agents : des planificateurs, des exécutants qui ne se parlent pas, un juge. Cinq : mesurer le délai de bout en bout, pas l’activité.</aside>
+</section>
+
+<section id="s13" class="accent src" aria-label="Moins nombreux, plus rapides : conclusion">
+<p class="eyebrow">À retenir</p>
+<p class="close-quote">« La gestation d’un enfant prend neuf mois, quel que soit le nombre de femmes affectées. »</p>
+<p class="small" style="margin-top:16px">Fred Brooks, The Mythical Man-Month, 1975 (trad.)</p>
+<p class="punch fragment">Moins nombreux, plus rapides.<br>Humains comme agents.</p>
+<p class="source">Brooks, F. P. (1975), The Mythical Man-Month, Addison-Wesley, ch. 2 (trad.)</p>
+<aside>(≈ 30 s) Lire la phrase de Brooks, laisser une seconde. En 2013, quand Washington a annoncé un renfort massif pour sauver le site Healthcare.gov, Brooks, 82 ans, a ressorti cette image dans un journal de Caroline du Nord. CLIC : moins nombreux, plus rapides, humains comme agents. La prochaine fois qu’un projet est en retard, avant d’ajouter quelqu’un ou quelque chose, demandez-vous : la tâche se découpe-t-elle ? Merci.</aside>
+</section>
+
+<section id="s14" class="light src appendix" aria-label="Références">
+<p class="eyebrow">Annexe · références · cliquables</p>
+<h2>Références</h2>
+<div class="refs3"><div><h3>Brooks et terrain</h3><p><a href="https://archive.org/details/MythicalManMonth">Brooks (1975), The Mythical Man-Month, Addison-Wesley, livre</a></p><p><a href="https://www.northcarolinahealthnews.org/2013/10/31/healthcare-govs-problems-were-predictable-says-computer-science-guru/">Hoban (2013), Brooks sur Healthcare.gov, NC Health News, presse</a></p><p><a href="https://arxiv.org/abs/2103.05055">Ju et al. (2021), Onboarding in software teams, ICSE, étude</a></p><p><a href="https://isbsg.org/wp-content/uploads/2017/03/The-impact-of-team-size-and-software-size-on-project-delivery-rate-2010.pdf">ISBSG (2010), Team size and delivery rate, référentiel</a></p><p><a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/05/OBHDP_2012b.pdf">Staats, Milkman, Fox (2012), The team scaling fallacy, OBHDP, étude</a></p><p><a href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Dynamics/Latane_et_al_1979_Many_hands_make_light_the_work.pdf">Latané et al. (1979), Many hands make light the work, JPSP, étude</a></p><p><a href="https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/">AWS (s. d.), Amazon two-pizza team, éditeur</a></p></div><div><h3>IA et développeurs</h3><p><a href="https://mikelovesrobots.substack.com/p/wheres-the-shovelware-why-ai-coding">Judge (2025), Where’s the Shovelware?, billet</a></p><p><a href="https://domenic.me/metr-ai-productivity/">Denicola (2025), My Participation in the METR AI Productivity Study, billet</a></p><p><a href="https://arxiv.org/abs/2507.09089">Becker et al. (2025), METR, arXiv:2507.09089, préprint</a></p><p><a href="https://metr.org/blog/2026-02-24-uplift-update/">METR (2026), Uplift update, billet</a></p><p><a href="https://cursor.com/blog/scaling-agents">Lin (2026), Scaling long-running autonomous coding, Cursor, éditeur</a></p></div><div><h3>Équipes d’agents</h3><p><a href="https://www.anthropic.com/engineering/building-c-compiler">Carlini (2026), A C compiler with parallel Claudes, Anthropic, éditeur</a></p><p><a href="https://arxiv.org/abs/2601.13295">Khatua et al. (2026), CooperBench, arXiv:2601.13295, préprint</a></p><p><a href="https://arxiv.org/abs/2611.00314">Mediratta et al. (2026), ParallACT, arXiv:2611.00314, préprint</a></p><p><a href="https://arxiv.org/abs/2512.08296">Kim et al. (2025), Scaling Agent Systems, arXiv:2512.08296, préprint</a></p></div></div>
+<p class="source">Sources : vérifiées le 15 décembre 2026 contre la source primaire, détail et verdicts dans facts.md</p>
+<aside>Annexe, non présentée.</aside>
+</section>
+</body>
+</html>

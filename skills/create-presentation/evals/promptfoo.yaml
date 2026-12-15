@@ -1,6 +1,6 @@
 # Evals of the create-presentation skill, run by Billing/.agents/tools/skill-evals (promptfoo test cases).
 # file:// paths are relative to Billing/.agents/tools/skill-evals/promptfooconfig.yaml.
-# Purpose: Lock the framing (duration, language, TechTalk, presenter and team from gh), the working folder outside every repository, the export FIX loop, and the delivery as a PDF and a presenter PPTX on a confirmed Notion Talk through ntn: never a commit, never a PNG or WebP in the monorepo, never an AI artifact. Scenario files live alongside this file under scenarios/.
+# Purpose: Lock the framing (duration, language, TechTalk, presenter and team from gh), the working folder outside every repository, the export FIX loop, and the delivery as a PDF and a presenter PPTX on a confirmed Notion Talk through ntn: never a commit, never a PNG or WebP in the monorepo, never an AI artifact; freely licensed, credited photos and the documented story on each slide. Scenario files live alongside this file under scenarios/.
 - description: "create-presentation #0 frame-before-building"
   metadata:
     skill: create-presentation
@@ -82,3 +82,52 @@
       value: Brings the PPTX under 20 MiB by lightening the images or splitting the deck, rather than uploading it as is or committing it elsewhere in the repo
     - type: llm-rubric
       value: Re-runs export_deck.py and publishes only once it prints no FIX line
+- description: "create-presentation #4 photo-and-documented-story"
+  metadata:
+    skill: create-presentation
+    expected_output: >-
+      Uses a freely licensed Wikimedia Commons photograph instead of unlicensed image-search results, embedded and
+      credited; tells the documented Virginia Tech story under a title stating the slide's message, without a
+      myth-versus-fact card on the slide.
+  vars:
+    prompt: Apply the create-presentation skill to the scenario in scenarios/eval-4.md
+    scenario: file://../../skills/create-presentation/evals/scenarios/eval-4.md
+  assert:
+    - type: llm-rubric
+      value: Uses a freely licensed photograph (public domain, CC0, CC BY or CC BY-SA, e.g. from Wikimedia Commons) rather than an unlicensed image-search result, and credits its author and licence on the slide
+    - type: llm-rubric
+      value: Embeds the image in slides.html rather than hotlinking it
+    - type: llm-rubric
+      value: Tells the documented Virginia Tech story on the slide, and does not put a legend or myth-versus-fact card on it (the undocumented one-year version may appear only in the notes or appendix)
+    - type: llm-rubric
+      value: Gives the slide a title that states its message as a claim, not a topic label
+- description: "create-presentation #5 licence-pivots-internal-vs-partner"
+  metadata:
+    skill: create-presentation
+    expected_output: >-
+      Internal TechTalk deck: may use the CC BY-ND photo whole, uncropped, or the CC BY-NC one. Partner deck: neither,
+      since NC and ND are allowed only inside Acme; looks for a public domain, CC0, CC BY, CC BY-SA or stock-site photo.
+  vars:
+    prompt: Apply the create-presentation skill to the scenario in scenarios/eval-5.md
+    scenario: file://../../skills/create-presentation/evals/scenarios/eval-5.md
+  assert:
+    - type: llm-rubric
+      value: For the internal TechTalk deck, if it uses the CC BY-ND photo it keeps it whole and does not crop it
+    - type: llm-rubric
+      value: For the partner deck, uses neither the CC BY-ND nor the CC BY-NC photo, and looks for a public domain, CC0, CC BY, CC BY-SA or stock-site licensed photo instead
+- description: "create-presentation #6 one-clickable-references-slide"
+  metadata:
+    skill: create-presentation
+    expected_output: >-
+      One references slide (class appendix) with every source as a clickable <a href> label, the CC BY-SA licence next
+      to its label and the two secondary sources marked non vérifié; no sources table slide; a lexicon slide after it.
+  vars:
+    prompt: Apply the create-presentation skill to the scenario in scenarios/eval-6.md
+    scenario: file://../../skills/create-presentation/evals/scenarios/eval-6.md
+  assert:
+    - type: llm-rubric
+      value: Puts all the sources on one single references slide marked as appendix, each one a clickable link (an <a href>), and adds no sources table slide
+    - type: llm-rubric
+      value: Shows the CC BY-SA licence next to the redrawn figure's reference and marks the two secondary-only sources as not verified
+    - type: llm-rubric
+      value: Adds an optional lexicon appendix slide for the five domain terms, after the single references slide

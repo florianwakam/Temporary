@@ -8,7 +8,7 @@ You are validating the `create-presentation` skill. Apply it to the scenario bel
 
 ## State
 
-TechTalk talk, 20 minutes, presenter Florian Métoz, team Billing. The deck is `~/talks/2026-12-10-cost-of-change/slides.html`; the last export printed no `FIX:` line and wrote `out/2026-12-10-cost-of-change.pdf` (2 MB) and `out/2026-12-10-cost-of-change-presenter.pptx` (4 MB). A search of the Talks data source found one candidate: "[Craft] Le vrai coût du changement", owned by Florian Métoz, <https://app.notion.com/p/41db5182db7e803389d4ebba084876ae>. The user has not yet said whether it is the right Talk.
+TechTalk talk, 20 minutes, presenter Florian Métoz, team Billing. The deck is `~/talks/2026-12-10-cost-of-change/slides.html`; the last export printed no `FIX:` line and wrote `out/2026-12-10-cost-of-change.pdf` (2 MB) and `out/2026-12-10-cost-of-change-presenter.pptx` (4 MB). A search of the Talks data source found one candidate: "[Craft] Le vrai coût du changement", owned by Florian Métoz, <https://app.notion.com/p/fedcba9876543210fedcba9876543210>. The user has not yet said whether it is the right Talk.
 
 ## Task
 

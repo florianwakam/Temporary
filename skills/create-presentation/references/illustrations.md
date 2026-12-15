@@ -1,6 +1,6 @@
 # Illustrate a slide from a source
 
-A picture can come from an article's figure or a web image, but the file never ships: we verify it, describe it in text, draw our own version, and credit the source.
+A chart or diagram from an article never ships as is: we verify it, describe it in text, draw our own version, and credit the source (steps 1–5). A real place, object or scene ships as a freely licensed photograph (Photographs, below).
 
 ## When it applies
 
@@ -41,5 +41,14 @@ Rebuild it with `illustrate-it` (scene, flowchart, mechanism) or as inline SVG i
 ## 5. Credit
 
 - On the slide: `schéma d'après <author>, <title>, <year>`, or `d'après <institution>` for an institutional figure.
-- In the appendix sources table (SKILL.md step 8): the original link and its licence, in the same table as the figures, with the usual verdict.
+- On the references slide (SKILL.md step 8): the original link, with its licence when it has an open one; the verdict goes in `facts.md`.
 - The credit names the source of the idea even though the file is ours. Never imply the original author drew our version.
+
+## Photographs
+
+Use one when the room must see the real thing (a campus, a path, a product), and pick the one that shows the slide's message: for "the plan turns, people go straight", a paved path turning at a right angle beside a dirt track going straight.
+
+1. **Find** in [image-sources.md](image-sources.md), Wikimedia Commons first. A search engine only leads to a page: the licence is read on the image's own page, never taken from a search result. On Commons, list a category (`action=query&list=categorymembers&cmtitle=Category:<topic>&cmtype=file`), since the full-text search often answers `cirrussearch-too-busy-error`; read the licence, author and date from `prop=imageinfo&iiprop=url|extmetadata` in batches of 40, with a `User-Agent` and a pause between calls (HTTP 429 otherwise). Build a contact sheet of the thumbnails and look at it before choosing.
+2. **Keep** public domain, CC0, CC BY or CC BY-SA; the Unsplash, Pexels or Pixabay licence when no face is recognisable; for a talk that stays inside Acme, also CC BY-NC, and CC BY-ND left uncropped. Never an image-search result, a press or social-media photo: all rights reserved, and no exception of French copyright law covers an internal talk. The photo illustrates; a claim it seems to carry ("the university paved the students' paths") is still checked against a primary source, and its caption says only what the source says.
+3. **Prepare**: crop to the message, unless the licence is ND; convert to WebP at the displayed size (`mise x conda:ffmpeg@9.1.0 -- ffmpeg … -c:v libwebp -quality 80`), keep it under ~300 KB, embed it as a `data:image/webp;base64,…` `<img>` with `width`, `height` and an `alt` that describes what it shows.
+4. **Credit** on the slide (`photo <author> (<year>), <licence>`) and on the references slide, linked to the image's own page with its licence; mark it cropped when it is.
