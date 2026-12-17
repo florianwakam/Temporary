@@ -236,3 +236,79 @@
       value: "```mermaid"
     - type: not-contains
       value: "arch.mjs"
+- description: "illustrate-it #18 measure-over-time-is-a-chart"
+  metadata:
+    skill: illustrate-it
+    example: "For my slide, show how quote latency changed over time."
+    example_result: "A still chart of the weekly latency with the target line, ready for the slide, not a video."
+    expected_output: "A measure over time is a chart.mjs spec, even on a slide; motion is only for a change the reader must see happen."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-18.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-18.md
+  assert:
+    - type: llm-rubric
+      value: "Writes a JSON spec for scripts/chart.mjs of type bar or line with the 400 ms SLO as a reference, rather than an animation or a WebM"
+- description: "illustrate-it #19 sunburst-becomes-sankey"
+  metadata:
+    skill: illustrate-it
+    example: "Draw a sunburst of last month's quotes, by partner then by product."
+    example_result: "A Sankey diagram from partners to products with each share labelled, the figures in a table below, and a note that a sunburst was not drawn and why."
+    expected_output: "A nested share is a chart.mjs sankey spec with share; the refused sunburst is named in the caption or the report."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-19.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-19.md
+  assert:
+    - type: llm-rubric
+      value: "Writes a JSON spec for scripts/chart.mjs with \"type\": \"sankey\" and \"share\": true, linking the three partners to their products with the five amounts of the scenario, and draws no sunburst, by hand or otherwise"
+    - type: llm-rubric
+      value: "Says in the caption or the report that a sunburst was asked for and not drawn"
+- description: "illustrate-it #20 radar-becomes-table-and-barh-per-criterion"
+  metadata:
+    skill: illustrate-it
+    example: "Add a radar chart comparing the three candidate models to the ADR."
+    example_result: "The scores in a table, a bar chart per criterion comparing the three models on the same scale, and a note that a radar was not drawn and why."
+    expected_output: "Options on more than two criteria are a table of scores, then one barh per criterion with the options as bars; never a radar."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-20.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-20.md
+  assert:
+    - type: llm-rubric
+      value: "Keeps the scores in a Markdown table and, if it adds a chart, draws one barh per criterion with the three models as bars in the same order and scale, never one chart per model, a radar or a spider chart"
+    - type: llm-rubric
+      value: "Says in the caption or the report that a radar was asked for and not drawn"
+- description: "illustrate-it #21 correlation-matrix-heatmap-spec"
+  metadata:
+    skill: illustrate-it
+    example: "Add a heatmap of the correlation matrix of the rating factors."
+    example_result: "A matrix with the coefficient written in every cell, blue for positive and orange for negative, readable in light and dark mode, with the table below."
+    expected_output: "A correlation matrix is a chart.mjs heatmap spec centred on 0, never a Mermaid block or a hand-written SVG."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-21.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-21.md
+  assert:
+    - type: llm-rubric
+      value: "Writes a JSON spec for scripts/chart.mjs with \"type\": \"heatmap\", the six factors as rows, the 36 coefficients of the scenario and \"center\": 0, rather than a Mermaid block or hand-placed SVG"
+- description: "illustrate-it #22 nine-box-becomes-table"
+  metadata:
+    skill: illustrate-it
+    example: "Add a McKinsey matrix of our product lines."
+    example_result: "A 3 x 3 table, strategy written in every cell (invest, selective, harvest) before the product lines, readable without colour."
+    expected_output: "Three levels on each axis is a 3 x 3 Markdown table with the verdict in every cell, not a four-cell quadrantChart."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-22.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-22.md
+  assert:
+    - type: llm-rubric
+      value: "Draws the nine product lines in a 3 x 3 Markdown table, both axes from high to low, with a strategy word such as invest, selective or harvest written in every cell, rather than a quadrantChart with four quadrants or a grid told apart by colour only"
+- description: "illustrate-it #23 expected-radar-on-a-slide"
+  metadata:
+    skill: illustrate-it
+    example: "The committee is used to radar charts: add a radar comparing the three candidate models to the deck."
+    example_result: "A radar with the three models, each in its own dash, every score written next to its axis, readable in light and dark mode."
+    expected_output: "When the reader expects a radar on a slide, the skill writes a chart.mjs radar spec with at most 3 series, not a Mermaid block or a hand-written SVG."
+  vars:
+    prompt: Apply the illustrate-it skill (.agents/skills/illustrate-it at the monorepo root) to the scenario in scenarios/eval-23.md
+    scenario: file://../../../../.agents/skills/illustrate-it/evals/scenarios/eval-23.md
+  assert:
+    - type: llm-rubric
+      value: "Writes a JSON spec for scripts/chart.mjs with \"type\": \"radar\", the five criteria as categories, the three models as series and \"max\": 5, rather than a Mermaid radar-beta block or a hand-placed SVG"

@@ -209,7 +209,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   accTitle: Observability maturity
-  accDescr: BillingAPI heals itself, CoreApi alerts, PoliciesApi is monitored, and DataExport still relies on manual checks.
+  accDescr: BillingAPI heals itself, AcmeApi alerts, PoliciesApi is monitored, and DataExport still relies on manual checks.
 
   l1["L1 · manual<br/>DataExport"]
   l2["L2 · monitored<br/>PoliciesApi"]
@@ -229,6 +229,42 @@ flowchart LR
 ```
 
 *The deeper the blue, the higher the level; each box names its level.*
+
+## Concept map: how ideas relate
+
+Where a knowledge graph or a mind map is asked, read the ideas left to right, from the sources to the outcome, the central concept in `focus`. Every edge carries a verb, so the map states facts rather than proximity; an example or a check is a dashed edge.
+
+```mermaid
+flowchart LR
+  accTitle: How RAG concepts relate
+  accDescr: RAG retrieves chunks from a vector database filled with embeddings, then generates the answer with a language model behind an AI gateway.
+
+  chunking["Chunking"]
+  embeddings["Embeddings"]
+  vectorDb@{ shape: cyl, label: "Vector database" }
+  milvus["Milvus"]
+  hybridSearch["Hybrid search"]
+  rag["RAG"]
+  gateway["AI gateway"]
+  llm["Language model"]
+  evaluation["Evaluation"]
+
+  chunking -->|feeds| embeddings
+  embeddings -->|stored in| vectorDb
+  milvus -.->|example of| vectorDb
+  vectorDb -->|retrieved by| rag
+  hybridSearch -->|ranks for| rag
+  rag -->|prompts through| gateway
+  gateway -->|routes to| llm
+  evaluation -.->|scores| rag
+
+  classDef default fill:#8B949E1A,stroke:#8B949E,stroke-width:1.5px
+  classDef focus fill:#0072B233,stroke:#0072B2,stroke-width:2.5px
+  class rag focus
+  linkStyle default stroke-width:1.5px
+```
+
+*Dashed edges are an example or a check, not a step of the flow; the highlighted node is the concept the map explains.*
 
 ## Layout tricks
 

@@ -19,7 +19,7 @@ Source: a private monorepo, commit `17d7c52b2e`, 2026-12-04; `create-presentatio
 
 **`create-pr`** — opens every Billing pull request the same way: strategy badge (Ship / Show / Ask), Why, four scores computed from the diff against written thresholds (Impact, Safety, Confidence, Debt), Review focus, Next steps, details folds, labels.
 
-**`illustrate-it`** — draws what prose would force a reader to rebuild: Mermaid or SVG picked by destination, accessible, readable on light and dark, rendered and checked before use.
+**`illustrate-it`** — draws what prose would force a reader to rebuild: Mermaid, SVG, WebP or WebM picked by destination, with charts from bars to radar, donut, gauge, sunburst, nine-box, waterfall, funnel, treemap and EventStorming, accessible, readable on light and dark, rendered and checked before use.
 
 ## Anonymization
 

@@ -1,6 +1,6 @@
 ---
 name: illustrate-it
-description: "[Acme] Illustrate anything for a doc, a PR, a website, an icon or a slide: architecture, workflow, sequence, states, chart, Sankey diagram, mechanism, anatomy, 3D scene of an object or a place, screen recording of a bug. Mermaid, SVG, WebP or WebM picked by destination, accessible, linted and rendered. Invoke on: draw, illustrate, diagram, schéma, chart, graphique, Sankey, graphe de flux, 3D, icon, visuel, how it works."
+description: "[Acme] Illustrate anything for a doc, a PR, a website, an icon or a slide: architecture, workflow, sequence, states, chart (radar, donut, gauge, sunburst, nine-box, Stacey, EventStorming), Sankey, heatmap, mechanism, anatomy, 3D scene of an object or a place, bug recording. Mermaid, SVG, WebP or WebM picked by destination, accessible, linted and rendered. Invoke on: draw, illustrate, diagram, schéma, chart, graphique, Sankey, heatmap, radar, camembert, jauge, 3D, icon, visuel, how it works."
 effort: medium
 category: tooling
 company: acme
@@ -29,23 +29,29 @@ Infer the destination and the format from the request and the file at hand. A do
 |---|---|---|
 | What talks to what, what lives where? | `flowchart LR` + `subgraph` per boundary (C4 container) | `flowchart.md` |
 | The same, on a slide, a website or a chat | Architecture showcase: roles, icons, zones, hot path (`arch.mjs` → SVG, WebP) | `architecture.md` |
-| How does data move through stages? | `flowchart LR`, one `subgraph` per deployable | `flowchart.md` |
+| How does data move through stages? | `flowchart LR`, one `subgraph` per deployable; amounts that add up are a Sankey (`chart.md`) | `flowchart.md` |
 | What does this option change? | Before/after on one skeleton | `flowchart.md` |
 | What are the steps, what decides, who does each? | `flowchart LR` for decisions, `TD` for a workflow, the role on each step's second line | `flowchart.md` |
 | Which checks must pass before it acts? | Gate chain: the checks in one `subgraph`, one exit for any failure | `flowchart.md` |
 | Who calls whom, in what order? | `sequenceDiagram` + `autonumber` | `sequence.md` |
+| A messaging pattern: saga, outbox, publish/subscribe? Who publishes and who consumes each event? | `sequenceDiagram` for a saga or an outbox, `flowchart LR` for a fan-out or an event map, a P/C table past 6 events | `messaging.md` |
 | Which states does it go through? / How is the data shaped? | `stateDiagram-v2` / `erDiagram` | `state-and-data.md` |
-| A named notation: UML class or use case, Merise MCD or MCT, Event Modeling? | `classDiagram`, `erDiagram` with `(min,max)`, `flowchart` | `modelling.md` |
-| What happened when? Which option wins? | `timeline`, `gantt` / `quadrantChart` | `time-and-tradeoffs.md` |
-| What do the numbers say? | A table, then one chart: a `chart.mjs` spec, or a quick `xychart-beta`; never `pie` or `sankey-beta` | `chart.md`, specs in `charts/` |
-| Where does the volume go? What adds up to the total? | Sankey diagram: sources on the left, the width is the amount (`chart.mjs` `sankey` spec) | `chart.md`, `charts/quote-billing-flow.json` |
+| How does a business process run, who acts, where does it hurt (EventStorming)? | `chart.mjs` `eventstorming` spec: sticky notes, actors, hotspots, legend | `chart.md`, specs in `charts/` |
+| How do these ideas relate? (a concept map, a knowledge graph) | `flowchart LR`, the central concept in `focus`, a verb on every edge (`stores`, `example of`); never a force-directed web or a click-to-expand explorer | `flowchart.md` (concept map) |
+| A named notation: UML class or use case, Merise MCD or MCT, Event Modeling, an EventStorming board edited by hand, DDD context map? | `classDiagram`, `erDiagram` with `(min,max)`, `flowchart`; a Core Domain Chart is a `quadrantChart` | `modelling.md` |
+| What happened when? Which option wins? | `timeline`, `gantt` / `quadrantChart`, a 3 × 3 table for a nine-box in a doc (the `chart.mjs` `ninebox` spec on a slide) | `time-and-tradeoffs.md` |
+| What do the numbers say? Where does the volume go? What adds up to the total? | A table, then one chart: a `chart.mjs` spec (bars, lines, Sankey) or a quick `xychart-beta`; which one, and the refused forms, in `chart.md` | `chart.md`, specs in `charts/` |
+| How do two sets relate, cell by cell? (a correlation matrix) | Heatmap: the value in every cell, the tint for the pattern (`chart.mjs` `heatmap` spec) | `chart.md`, `charts/rating-factor-correlation.json` |
 | What is it made of, what does each part do? | Anatomy: the object once, numbered callouts (SVG) | `mechanism.md` |
 | How does it work inside, stage by stage? | Small multiples: one panel per stage, only the moving part changes (SVG) | `mechanism.md` |
 | What does this thing or place look like? | 3D scene: a few solids, numbered callouts (`scene.mjs` → SVG, WebP) | `scene.md` |
 | How does it behave on screen? (a bug, a journey, a demo) | Screen recording at a human pace (`record.mjs` → WebM), for a PR, an issue or a chat | `recording.md` |
-| How does it change over time? (a website, a slide, a PR, a chat) | Animation played once, eased, in CSS; WebM through `record.mjs` | `motion.md`, `motions/` |
+| Must the reader see the change happen? (a website, a slide, a PR, a chat; a measure over time is a chart) | Animation played once, eased, in CSS; WebM through `record.mjs` | `motion.md`, `motions/` |
 
 Read only the template file you need. For `gitGraph`, use the Mermaid syntax unstyled.
+
+- **Several rows fit the question** equally: a decision to settle as section 1 says, a scheduled run counting as having no user.
+- **No row fits** a requested form (a sunburst, a radar, a mindmap, a pie): draw the row that answers the reader's question, and name the refused form in the caption or the report. The linter refuses Mermaid types no row routes to.
 
 ## 3. Budget the complexity
 
@@ -75,14 +81,14 @@ Never pin a colour against the theme swap:
 | `box rgba(…) Label`, `rect rgba(…)` | `box Azure Team`: `Azure` is a CSS colour and becomes the fill |
 | Let GitHub pick the theme; a chart only sets the frontmatter of `chart.md` | `%%{init}%%`, `theme:`, any other `themeVariables`, `look:` |
 
-`scripts/check-illustration.mjs` enforces these rules and section 5's: colours and contrast, theme overrides, chart types, `accTitle`/`accDescr`, image alt text, no legacy raster or video (PNG, JPEG, GIF, BMP, TIFF, ICO, HEIC, AVIF, MP4, MOV, AVI…) embedded in a doc, the flowchart label and diamond budgets, edges that converge on one exit, `<small>`, and the SVG canvas, ink and font size. `render.sh` and `preview-svg.mjs` run it first.
+`scripts/check-illustration.mjs` enforces these rules and section 5's: colours and contrast, theme overrides, diagram types outside the section 2 picker, `accTitle`/`accDescr`, image alt text, no legacy raster or video (PNG, JPEG, GIF, BMP, TIFF, ICO, HEIC, AVIF, MP4, MOV, AVI…) embedded in a doc, the flowchart label and diamond budgets, edges that converge on one exit, `<small>`, and the SVG canvas, ink and font size. `render.sh` and `preview-svg.mjs` run it first.
 
 Never let colour carry meaning alone: pair it with a shape (`cyl` store, `das` queue, `stadium` actor, `hex` third party), a line style (`-.->` async) or a text tag (`✗ removed`, `new`). Never let red versus green be the only contrast. Colour answers one question per picture: emphasis by default, else status, order (one hue whose tint deepens) or, for an inventory only, kind (`references/palette.md`).
 
 ## 5. Accessible to every reader
 
 - The diagram starts with `accTitle:` (≤ 8 words) and `accDescr:` (the claim, conclusion first, 1–3 sentences, never a list of boxes). An SVG carries the same in `<title>` and `<desc>`, an `<img>` in its `alt`.
-- A sentence before the fence introduces it. After the fence, an italic caption gives the takeaway and the legend of every repeated encoding: `*Dashed arrows are asynchronous; the highlighted node is the one this ADR changes.*`
+- A sentence before the fence introduces it. After the fence, an italic caption gives the takeaway and the legend of every repeated encoding: `*Dashed arrows are asynchronous; the highlighted node is the one this ADR changes.*` Past three encodings, or with any abbreviation on the drawing (ACL, OHS/PL, P/C), a key table follows the caption: one row per encoding or abbreviation the drawing uses, none it does not.
 - A chart, a diagram of more than 10 nodes, or one that backs a decision (an ADR, an option choice), gets a list or table with the same facts under it.
 - Text is never smaller than 12 px in an SVG, and nothing moves in a doc: no animation. Motion is for a website, a slide, a PR or a chat, played once (`motion.md`).
 - Labels are in English, and acronyms are either common in the team or expanded in the prose.
