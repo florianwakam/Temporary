@@ -1,6 +1,6 @@
 {
   "title": "Quote request path through BillingAPI",
-  "description": "A partner request crosses APIM into BillingAPI, which prices from the Redis tariff cache and reaches Cosmos DB only on a cache miss. Quotes leave asynchronously through Service Bus to DataExport.",
+  "description": "A partner request crosses APIM into BillingAPI, which prices from the Redis tariff cache and reaches Cosmos DB only on a cache miss. Quotes leave asynchronously through Service Bus to FileExport.",
   "direction": "RIGHT",
   "zones": [
     { "id": "azure", "label": "Azure · Billing", "kind": "region" },
@@ -14,7 +14,7 @@
     { "id": "redis", "label": "Redis", "tech": "tariff cache", "role": "data", "icon": "cache", "zone": "data" },
     { "id": "cosmos", "label": "Cosmos DB", "tech": "tariffs", "role": "data", "zone": "data" },
     { "id": "bus", "label": "Service Bus", "tech": "topic", "role": "messaging", "zone": "messaging" },
-    { "id": "dataExport", "label": "DataExport", "tech": ".NET 11", "role": "compute", "icon": "export", "zone": "messaging" }
+    { "id": "fileExport", "label": "FileExport", "tech": ".NET 11", "role": "compute", "icon": "export", "zone": "messaging" }
   ],
   "edges": [
     { "from": "partner", "to": "apim", "label": "POST /quotes", "kind": "hot" },
@@ -22,7 +22,7 @@
     { "from": "billingApi", "to": "redis", "label": "reads (hit)", "kind": "hot" },
     { "from": "billingApi", "to": "cosmos", "label": "reads on miss", "kind": "async" },
     { "from": "billingApi", "to": "bus", "label": "publishes QuoteCreated", "kind": "async" },
-    { "from": "bus", "to": "dataExport", "label": "consumes", "kind": "async" }
+    { "from": "bus", "to": "fileExport", "label": "consumes", "kind": "async" }
   ],
   "outputs": ["svg"]
 }

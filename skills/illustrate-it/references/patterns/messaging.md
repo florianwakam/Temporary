@@ -81,16 +81,16 @@ A `flowchart LR`: one publisher, the topic as a queue shape (`das`), one subscri
 ```mermaid
 flowchart LR
   accTitle: QuoteCreated fan-out on Service Bus
-  accDescr: BillingAPI publishes QuoteCreated once to a Service Bus topic. Three subscriptions each deliver a copy, to DataExport, to the partner webhooks and to the AML screening, which consume it independently.
+  accDescr: BillingAPI publishes QuoteCreated once to a Service Bus topic. Three subscriptions each deliver a copy, to FileExport, to the partner webhooks and to the AML screening, which consume it independently.
 
   billingApi["BillingAPI<br/>publisher"]
   topic@{ shape: das, label: "Service Bus topic<br/>quote-events" }
-  dataExport["DataExport"]
+  fileExport["FileExport"]
   webhooks["Partner webhooks"]
   aml["AML screening"]
 
   billingApi -.->|"publishes QuoteCreated"| topic
-  topic -.->|"sub: export"| dataExport
+  topic -.->|"sub: export"| fileExport
   topic -.->|"sub: webhooks"| webhooks
   topic -.->|"sub: aml"| aml
 
@@ -109,7 +109,7 @@ For a reader who asks which service emits an event and who depends on it. Up to 
 ```mermaid
 flowchart LR
   accTitle: Quote events, their producers and their consumers
-  accDescr: BillingAPI publishes QuoteCreated and QuotePriced, AcmeApi publishes PolicyIssued. DataExport consumes all three; the AML screening consumes QuoteCreated and PolicyIssued; the partner webhooks consume only PolicyIssued.
+  accDescr: BillingAPI publishes QuoteCreated and QuotePriced, AcmeApi publishes PolicyIssued. FileExport consumes all three; the AML screening consumes QuoteCreated and PolicyIssued; the partner webhooks consume only PolicyIssued.
 
   subgraph producers["Producers"]
     direction TB
@@ -124,7 +124,7 @@ flowchart LR
   end
   subgraph consumers["Consumers"]
     direction TB
-    dataExport["DataExport"]
+    fileExport["FileExport"]
     aml["AML screening"]
     webhooks["Partner webhooks"]
   end
@@ -132,10 +132,10 @@ flowchart LR
   billingApi --> quoteCreated
   billingApi --> quotePriced
   acmeApi --> policyIssued
-  quoteCreated --> dataExport
+  quoteCreated --> fileExport
   quoteCreated --> aml
-  quotePriced --> dataExport
-  policyIssued --> dataExport
+  quotePriced --> fileExport
+  policyIssued --> fileExport
   policyIssued --> aml
   policyIssued --> webhooks
 
@@ -160,7 +160,7 @@ flowchart LR
 
 Past 6 events, the same map as a table: one row per event, P for the producer (publishes), C for each consumer (subscribes); say so in the sentence above the table. It stays greppable and reads in both themes without a drawing.
 
-| Event | BillingAPI | AcmeApi | DataExport | AML screening | Partner webhooks |
+| Event | BillingAPI | AcmeApi | FileExport | AML screening | Partner webhooks |
 |---|:-:|:-:|:-:|:-:|:-:|
 | QuoteCreated | P | | C | C | |
 | QuotePriced | P | | C | | |

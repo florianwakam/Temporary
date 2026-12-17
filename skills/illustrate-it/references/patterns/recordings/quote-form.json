@@ -5,7 +5,7 @@
   "viewport": { "width": 1280, "height": 720 },
   "pace": "human",
   "steps": [
-    { "action": "chapter", "title": "Bug: a price with a comma gives a NaN premium", "description": "Device quote form, partner portal" },
+    { "action": "chapter", "title": "Bug: a price with a comma gives a NaN premium", "description": "Device quote form, broker portal" },
     { "action": "select", "selector": "#model", "value": "pixel" },
     { "action": "type", "selector": "#price", "text": "799,90" },
     { "action": "click", "selector": "#quote" },

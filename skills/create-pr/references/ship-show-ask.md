@@ -1,7 +1,7 @@
 # RFC: Ship / Show / Ask
 
 Date: 2026-02-11
-Author(s): Quentin Pautrat
+Author(s): Engineer A
 Status: Adopted
 
 ## Executive Summary
@@ -144,7 +144,7 @@ Read in the other direction, this brings the standard closer to the article it c
 requirement for a pull request to be merged, and that people get to merge their own pull requests. Routing Ship and
 Show through a direct push was our own addition.
 
-Approved By: Tony AMIRAULT, Mathieu LIORET, Quentin PAUTRAT
+Approved By: Engineer B, Engineer C, Engineer A
 
 ## References and Resources
 

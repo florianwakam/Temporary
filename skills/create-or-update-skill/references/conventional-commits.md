@@ -4,12 +4,12 @@
 
 | Date       | Author          | Description                                                                 | Approved   |
 |------------|-----------------|-----------------------------------------------------------------------------|------------|
-| 2025-06-12 | Quentin PAUTRAT | Initial version                                                             | 2025-06-20 |
+| 2025-06-12 | Engineer A | Initial version                                                             | 2025-06-20 |
 | 2026-02-26 | Florian METOZ   | Added canonical type definitions; added Known Inconsistencies               | 2026-03-03 |
 | 2026-03-11 | Florian METOZ   | Clarified `build` covers AI agent/tooling files                             | 2026-03-12 |
-| 2026-04-01 | Kévin LE DU     | Clarified `!` placement: must follow scope, before `:`                      | 2026-04-02 |
+| 2026-04-01 | Engineer F     | Clarified `!` placement: must follow scope, before `:`                      | 2026-04-02 |
 | 2026-03-03 | Florian METOZ   | Clarified scope separator semantics: `/` for hierarchy, `,` for enumeration | 2026-04-14 |
-| 2026-09-15 | Arthur ISNARD   | Narrowed `build`; dependency version bumps are `chore`                      | 2026-09-17 |
+| 2026-09-15 | Engineer D   | Narrowed `build`; dependency version bumps are `chore`                      | 2026-09-17 |
 
 _Worth to note: Even tho Conventional Commits is already adopted I wrote this RFC as it was brand new. Why ? Because it provides a lot of useful informations about why it matters and how we could do differently/better, for knowledge purpose._
 
@@ -359,12 +359,12 @@ Comments: —
 
 | Approved By              |
 |--------------------------|
-| Arthur Isnard            |
+| Engineer D            |
 | Florian Metoz            |
-| François-Xavier Bouffant |
-| Kévin LE DU              |
-| Mathieu Lioret           |
-| Quentin Pautrat          |
+| Engineer E |
+| Engineer F              |
+| Engineer C           |
+| Engineer A          |
 
 ### Revision 2026-02-26 — Canonical type definitions — Approved on 2026-03-03
 
@@ -373,11 +373,11 @@ Comments: —
 | Approved By      |
 |------------------|
 | Florian METOZ    |
-| Gaël LAURENT     |
-| Kevin LE DÛ      |
-| Lin LI           |
-| Quentin PAUTRAT  |
-| Tony AMIRAULT    |
+| Engineer G     |
+| Engineer F      |
+| Engineer H           |
+| Engineer A  |
+| Engineer B    |
 
 ### Revision 2026-03-11 — Build type clarification for AI tooling — Approved on 2026-03-12
 
@@ -385,21 +385,21 @@ Comments: Approved in Engineering (2026-03-12) by Software Engineers and Platfor
 
 | Approved By                  |
 |------------------------------|
-| Alexis RECLUS                |
-| Antoine TEHIO                |
-| Arthur ISNARD                |
-| Dary DE JAHAM                |
+| Engineer I                |
+| Engineer J                |
+| Engineer D                |
+| Engineer K                |
 | Florian METOZ                |
-| François-Xavier BOUFFANT     |
-| Gaël LAURENT                 |
-| Geoffroy BOCCON-LIAUDET      |
-| Julien THOMAS                |
-| Kevin LE DÛ                  |
-| Lin LI                       |
-| Marc ALEXANDRE               |
-| Mathieu LIORET               |
-| Quentin PAUTRAT              |
-| Tony AMIRAULT                |
+| Engineer E     |
+| Engineer G                 |
+| Engineer L      |
+| Engineer M                |
+| Engineer F                  |
+| Engineer H                       |
+| Engineer N               |
+| Engineer C               |
+| Engineer A              |
+| Engineer B                |
 
 ### Revision 2026-04-01 — Clarified `!` placement — Approved on 2026-04-02
 
@@ -408,8 +408,8 @@ Comments: —
 | Approved By     |
 |-----------------|
 | Florian METOZ   |
-| Quentin PAUTRAT |
-| Tony AMIRAULT   |
+| Engineer A |
+| Engineer B   |
 
 ### Revision 2026-03-03 — Clarified scope separator semantics — Approved on 2026-04-14
 
@@ -417,11 +417,11 @@ Comments: Approved by Software Engineers (no opposition on Slack message, 2026-0
 
 | Approved By     |
 |-----------------|
-| Arthur ISNARD   |
-| Dary DE JAHAM   |
+| Engineer D   |
+| Engineer K   |
 | Florian METOZ   |
-| Mathieu LIORET  |
-| Quentin PAUTRAT |
+| Engineer C  |
+| Engineer A |
 
 ### Revision 2026-09-15 — Narrowed `build`; dependency bumps are `chore` — Approved on 2026-09-17
 
@@ -429,7 +429,7 @@ Comments: Follows the review of PR #2538 and the #software-engineering thread of
 
 | Approved By     |
 |-----------------|
-| Arthur ISNARD   |
+| Engineer D   |
 | Florian METOZ   |
-| Mathieu LIORET  |
-| Tony AMIRAULT   |
+| Engineer C  |
+| Engineer B   |

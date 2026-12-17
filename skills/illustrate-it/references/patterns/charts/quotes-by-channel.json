@@ -4,7 +4,7 @@
   "subtitle": "October, % of all quotes",
   "description": "The API carries 70% of quotes; the portal and batch imports share the rest.",
   "unit": "%",
-  "categories": ["API", "Partner portal", "Batch import"],
+  "categories": ["API", "Broker portal", "Batch import"],
   "series": [{ "name": "Share", "values": [70, 20, 10] }],
   "focus": ["API"]
 }

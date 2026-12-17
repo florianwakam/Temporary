@@ -14,5 +14,7 @@ Talks and the skills behind them, shared outside the company. Every name that wo
 | the company             | `Acme`                                                    |
 | the team and its API    | `Billing`, `BillingApi` (a quote-pricing API)             |
 | the repository          | `acme/monorepo`                                           |
+| the other internal systems | `ContractApi`, `FileExport`, the `Broker portal`      |
+| colleagues               | `Engineer A` to `Engineer O`                              |
 
 The rules, the structure and the examples are untouched; only the names changed. The decks render from their `slides.html` with headless Chrome, then convert to WebP — the command is at the end of each deck README.

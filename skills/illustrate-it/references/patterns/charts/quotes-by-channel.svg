@@ -49,14 +49,14 @@
   <rect class="canvas" x="0.5" y="0.5" width="719" height="183" rx="8"/>
   <text class="title" x="16" y="30">Share of quotes by channel</text>
   <text class="muted" x="16" y="50">October, % of all quotes</text>
-  <text class="end" x="116.80000000000001" y="86">API</text>
-  <rect class="bar-focus" x="128.8" y="72" width="545.5999999999999" height="18" rx="2"/>
-  <text class="value" x="682.3999999999999" y="86">70%</text>
-  <text class="end" x="116.80000000000001" y="118">Partner portal</text>
-  <rect class="bar" x="128.8" y="104" width="155.88571428571424" height="18" rx="2"/>
-  <text class="value" x="292.68571428571425" y="118">20%</text>
-  <text class="end" x="116.80000000000001" y="150">Batch import</text>
-  <rect class="bar" x="128.8" y="136" width="77.94285714285712" height="18" rx="2"/>
-  <text class="value" x="214.74285714285713" y="150">10%</text>
-  <line class="axis" x1="128.8" y1="68" x2="128.8" y2="158"/>
+  <text class="end" x="109.60000000000001" y="86">API</text>
+  <rect class="bar-focus" x="121.60000000000001" y="72" width="552.8" height="18" rx="2"/>
+  <text class="value" x="682.4" y="86">70%</text>
+  <text class="end" x="109.60000000000001" y="118">Broker portal</text>
+  <rect class="bar" x="121.60000000000001" y="104" width="157.94285714285712" height="18" rx="2"/>
+  <text class="value" x="287.54285714285714" y="118">20%</text>
+  <text class="end" x="109.60000000000001" y="150">Batch import</text>
+  <rect class="bar" x="121.60000000000001" y="136" width="78.97142857142855" height="18" rx="2"/>
+  <text class="value" x="208.57142857142856" y="150">10%</text>
+  <line class="axis" x1="121.60000000000001" y1="68" x2="121.60000000000001" y2="158"/>
 </svg>

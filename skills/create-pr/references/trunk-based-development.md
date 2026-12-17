@@ -1,7 +1,7 @@
 # RFC: Trunk-based development
 
 Date: 2025-05-07
-Author(s): Quentin Pautrat
+Author(s): Engineer A
 Status: Adopted
 
 ## Executive Summary
@@ -277,7 +277,7 @@ The workflow example, the branching principle and the enforcement mechanism were
 open question on committing straight to the trunk is marked resolved rather than deleted: the reasoning that kept it
 open is still worth reading, and what closed it was a constraint on `main`, not a reversal of that reasoning.
 
-Approved By: Tony AMIRAULT, Mathieu LIORET, Quentin PAUTRAT
+Approved By: Engineer B, Engineer C, Engineer A
 
 ## Amendment of 2026-10-07
 
