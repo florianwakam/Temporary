@@ -8,7 +8,7 @@ The palette uses Okabe & Ito hues, which stay distinct under the common forms of
 
 ## One colour axis per picture
 
-Colour answers one question per picture. Pick the axis from the claim; everything off the axis stays grey, and the component kind is told by its shape (`cyl` store, `das` queue, `stadium` actor, `hex` third party), never by its colour.
+Colour answers one question per picture. Pick the axis from the claim; everything off the axis stays grey, and the component kind is told by its shape (`cyl` store, `das` queue, `stadium` actor, `hex` third party), never by its colour, except in a change diagram, where the hue tells the kind and the border the change (`patterns/change.md`).
 
 | Axis | The claim is about | Classes |
 |---|---|---|
@@ -16,6 +16,7 @@ Colour answers one question per picture. Pick the axis from the claim; everythin
 | Status | what passes, warns, fails, is new or removed | `good`, `added`, `warning`, `risk` |
 | Order | a level, a maturity, a stage, a severity | `step1` to `step4` |
 | Kind | an inventory, where the kind is the point | `store`, `async`, `external` |
+| Kind and change | what a PR adds, changes or removes (`patterns/change.md`) | kinds `actor`, `host`, `code` purple `#8957E5`, `domain` teal `#0E8A8A`, `data`, `config`, each with its shape; changes `added`, `changed`, `removed`, `same` set only the border |
 | Role | an architecture showcase for a slide, a website or a chat (`patterns/architecture.md`) | `arch.mjs` roles: `compute` blue, `data` green, `messaging` amber, `external` pink dashed, `gateway` grey; the focus by its stroke and pill |
 
 | Class | Meaning | Stroke (contrast on white / dark) | Pair with |
@@ -24,9 +25,10 @@ Colour answers one question per picture. Pick the axis from the claim; everythin
 | `default` | Neutral component | `#8B949E` (3.1 / 6.2) | its shape |
 | `focus` | The point of the picture | `#0072B2` (5.2 / 3.7) | thick stroke, its path in blue |
 | `good` | Passes, healthy | `#009E73` (3.4 / 5.5) | `✓` tag |
-| `added` | New in this change | `#009E73` (3.4 / 5.5) | dashed thick stroke + `new` tag |
+| `added` | New in this change | `#009E73` (3.4 / 5.5) | thick solid stroke + `＋` badge |
 | `warning` | Degraded, waiting, at risk | `#B07D00` (3.6 / 5.2) | `⚠` tag |
-| `risk` | Fails, removed, incident | `#D55E00` (3.9 / 4.9) | thick stroke + `✗` or `removed` tag |
+| `risk` | Fails, rejected, incident | `#D55E00` (3.9 / 4.9) | thick stroke + `✗` or `removed` tag |
+| `removed` | Gone in this change | `#8B949E` (3.1 / 6.2), dotted | `❌` badge; an edge into it ends in a cross `--x` |
 | `step1`–`step4` | Ordered levels, low to high | `#0072B2` (5.2 / 3.7), tint deepens | `L1`…`L4` in the label |
 | `store` | Database, cache (kind axis) | `#009E73` (3.4 / 5.5) | `cyl` |
 | `async` | Queue, topic, bus (kind axis) | `#B07D00` (3.6 / 5.2) | `das`, `-.->` |
@@ -41,9 +43,10 @@ Paste the classes you use at the end of a `flowchart` or `stateDiagram-v2`. `sta
   classDef context fill:#8B949E0D,stroke:#8B949E,stroke-width:1px,rx:6,ry:6
   classDef focus fill:#0072B233,stroke:#0072B2,stroke-width:2.5px,rx:6,ry:6
   classDef good fill:#009E7326,stroke:#009E73,stroke-width:1.5px,rx:6,ry:6
-  classDef added fill:#009E731A,stroke:#009E73,stroke-width:2.5px,stroke-dasharray:6 3,rx:6,ry:6
+  classDef added fill:#009E731A,stroke:#009E73,stroke-width:2.5px,rx:6,ry:6
   classDef warning fill:#B07D0026,stroke:#B07D00,stroke-width:1.5px,rx:6,ry:6
   classDef risk fill:#D55E0026,stroke:#D55E00,stroke-width:2.5px,rx:6,ry:6
+  classDef removed fill:none,stroke:#8B949E,stroke-width:1.5px,stroke-dasharray:2 3,rx:6,ry:6
   classDef step1 fill:#0072B20D,stroke:#0072B2,stroke-width:1px,rx:6,ry:6
   classDef step2 fill:#0072B21F,stroke:#0072B2,stroke-width:1.5px,rx:6,ry:6
   classDef step3 fill:#0072B230,stroke:#0072B2,stroke-width:1.5px,rx:6,ry:6
@@ -75,5 +78,6 @@ An SVG paints its own `.canvas`, equal to the GitHub page, so it reads in any vi
 | Ink, all text on a tint | `#1f2328` | `#e6edf3` | 15.8 / 16.0 |
 | Secondary text, on the canvas only | `#59636e` | `#9198a1` | 6.1 / 6.5 |
 | Lines, arrows, pins | `#59636e` | `#9198a1` | 6.1 / 6.5 |
+| Seyès paper, decorative: squares, rulings, margin (`arch.mjs`) | `#b4b9e6`, `#e1e3f5`, `#eab0c0` | `#343a66`, `#1d2140`, `#5c2f3d` | — |
 
 Never put the canvas on a subtle grey (`#f6f8fa`): the neutral stroke drops to 2.9:1 on it.

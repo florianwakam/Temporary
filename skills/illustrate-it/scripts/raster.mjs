@@ -1,14 +1,15 @@
 import { writeFileSync } from "node:fs";
+import { importTool } from "./mise-tool.mjs";
+
+const INSTALL = "mise exec -C .agents/skills/illustrate-it -- playwright install chromium-headless-shell";
 
 const DARK_BLOCK = /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{([\s\S]*?)\n\s*\}/;
 const WEBP_QUALITY = 0.9;
 
 export const themed = (svg, theme) => svg.replace(DARK_BLOCK, theme === "dark" ? "$1" : "");
 
-const INSTALL = "npx --prefix .agents/skills/illustrate-it/scripts playwright install chromium-headless-shell";
-
 export const launchBrowser = async () => {
-  const { chromium } = await import("playwright");
+  const { chromium } = await importTool("playwright");
   try {
     return await chromium.launch();
   } catch {

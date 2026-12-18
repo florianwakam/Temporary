@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, describe, it } from "node:test";
 import { lint } from "./check-illustration.mjs";
+import { importTool } from "./mise-tool.mjs";
 
 const CHART = join(dirname(fileURLToPath(import.meta.url)), "chart.mjs");
 const directory = mkdtempSync(join(tmpdir(), "chart-"));
@@ -808,9 +809,9 @@ describe("eventstorming", () => {
 
 describe("webp", () => {
   it("writes one WebP per theme, only when asked", async (t) => {
-    const { chromium } = await import("playwright");
+    const { chromium } = await importTool("playwright");
     const installed = await chromium.launch().then((browser) => browser.close().then(() => true), () => false);
-    if (!installed) return t.skip("the Playwright browser is not installed: npx --prefix .agents/skills/illustrate-it/scripts playwright install chromium-headless-shell");
+    if (!installed) return t.skip("the Playwright browser is not installed: mise exec -C .agents/skills/illustrate-it -- playwright install chromium-headless-shell");
     const plain = render(quoteStorm);
     assert.equal(plain.status, 0, plain.stderr);
     assert.doesNotMatch(plain.stdout, /\.webp/);

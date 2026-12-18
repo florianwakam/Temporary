@@ -76,3 +76,23 @@ describe("diagram types", () => {
     assert.ok(!lintDoc(["```mermaid", "```"].join("\n")).some((problem) => /routes to/.test(problem)));
   });
 });
+
+describe("change diagram palette", () => {
+  it("accepts the code and domain kinds of a change diagram", () => {
+    const problems = lintDoc(
+      [
+        "```mermaid",
+        "flowchart LR",
+        "  accTitle: Get quote",
+        "  accDescr: The use case reads the new Postgres reader.",
+        '  useCase[["Get a quote<br/>GetQuoteUseCase"]] -->|"＋ reads"| rule{{"Cleaned input<br/>CleanedPayload"}}',
+        "  classDef code fill:#8957E526,stroke:#8957E5,stroke-width:1.5px,rx:6,ry:6",
+        "  classDef domain fill:#0E8A8A26,stroke:#0E8A8A,stroke-width:1.5px,rx:6,ry:6",
+        "  class useCase code",
+        "  class rule domain",
+        "```",
+      ].join("\n"),
+    );
+    assert.deepEqual(problems, []);
+  });
+});
